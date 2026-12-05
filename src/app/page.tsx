@@ -1,69 +1,108 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import type { AnalyzeResponse } from "@/lib/types";
+import Footer from "@/components/Footer";
+import LoadingState from "@/components/LoadingState";
+import Navbar from "@/components/Navbar";
+import Results from "@/components/Results";
+import SearchBar from "@/components/SearchBar";
+import UploadForm from "@/components/UploadForm";
+
+type Mode = "ticker" | "upload";
+
+const MODES: { id: Mode; label: string }[] = [
+  { id: "ticker", label: "Sök ticker" },
+  { id: "upload", label: "Ladda upp rapporter" },
+];
 
 export default function Home() {
+  const [mode, setMode] = useState<Mode>("ticker");
+  // `id` gives each analysis its own <Results> instance, so its sliders start at zero.
+  const [result, setResult] = useState<{ id: number; response: AnalyzeResponse } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function analyze(request: () => Promise<Response>) {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await request();
+      const json = await res.json().catch(() => ({ error: `Servern svarade ${res.status}.` }));
+      if (!res.ok) throw new Error(json.error ?? "Något gick fel.");
+      setResult((previous) => ({ id: (previous?.id ?? 0) + 1, response: json as AnalyzeResponse }));
+    } catch (err) {
+      setResult(null);
+      setError(err instanceof Error ? err.message : "Något gick fel.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const searchTicker = (ticker: string) =>
+    analyze(() =>
+      fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ticker }),
+      }),
+    );
+
+  const uploadReports = (files: File[], companyName: string) => {
+    const form = new FormData();
+    files.forEach((file) => form.append("files", file));
+    if (companyName) form.append("companyName", companyName);
+    return analyze(() => fetch("/api/upload-analyze", { method: "POST", body: form }));
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Navbar />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+        {!result && (
+          <div className="mx-auto max-w-2xl pt-14 pb-8 text-center sm:pt-20">
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Vad är aktien värd?</h1>
+            <p className="mt-3 text-muted">
+              Sju klassiska värderingsmodeller, en viktad konsensus och en omvänd DCF som visar vad marknaden prisar
+              in. Sök en ticker, eller ladda upp årsredovisningar för vilket bolag som helst.
+            </p>
+          </div>
+        )}
+
+        <div className={result ? "pt-8 pb-10" : "pb-12"}>
+          <div className="mb-5 flex justify-center">
+            <div className="inline-flex rounded-lg border bg-surface p-1" role="group" aria-label="Typ av värdering">
+              {MODES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  onClick={() => setMode(id)}
+                  className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors ${
+                    mode === id ? "bg-accent text-white dark:text-canvas" : "text-muted hover:text-fg"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {mode === "ticker" ? (
+            <SearchBar onSearch={searchTicker} loading={loading} />
+          ) : (
+            <UploadForm onSubmit={uploadReports} loading={loading} />
+          )}
+        </div>
+
+        {error && (
+          <p role="alert" className="mx-auto mb-10 max-w-xl rounded-xl border border-negative bg-negative-soft px-4 py-3 text-center text-sm text-negative">
+            {error}
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        )}
+
+        {loading ? <LoadingState mode={mode} /> : result && <Results key={result.id} result={result.response} />}
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
