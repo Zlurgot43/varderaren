@@ -2,11 +2,16 @@
 // single-stage multiples and the chart projections, so all of them describe
 // the same growth path.
 
+import { clamp } from "@/lib/valuation/assumptions";
+
 /** Explicit forecast horizon, long enough for any growth spurt to fade before the terminal value. */
 export const FORECAST_YEARS = 10;
 
 /** Smallest allowed gap between a discount rate and a perpetual growth rate. */
 export const MIN_SPREAD = 0.01;
+
+/** Yearly payout as a share of earnings: from raising one year's earnings in new capital to paying out two. */
+export const PAYOUT_BOUNDS = [-1, 2] as const;
 
 /**
  * Half-life, in years, of growth above the terminal rate. High growth
@@ -48,6 +53,9 @@ export function compoundGrowth(nearTerm: number, terminal: number): number {
  * Leave it out for a stream that is already after reinvestment, such as free
  * cash flow.
  *
+ * The payout is bounded to PAYOUT_BOUNDS: with a near-zero return, g / return
+ * explodes and would have a shrinking company pay out decades of earnings.
+ *
  * Null when the discount rate doesn't exceed terminal growth by MIN_SPREAD.
  */
 export function presentValue(
@@ -58,7 +66,8 @@ export function presentValue(
   returnOnReinvestment?: number,
 ): number | null {
   if (discountRate - terminal < MIN_SPREAD) return null;
-  const payout = (nextGrowth: number) => (returnOnReinvestment == null ? 1 : 1 - nextGrowth / returnOnReinvestment);
+  const payout = (nextGrowth: number) =>
+    returnOnReinvestment == null ? 1 : clamp(1 - nextGrowth / returnOnReinvestment, ...PAYOUT_BOUNDS);
 
   const path = growthPath(nearTerm, terminal);
   let earnings = base;

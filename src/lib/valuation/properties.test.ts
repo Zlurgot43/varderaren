@@ -82,7 +82,8 @@ describe("consensus", () => {
         const base = runValuation(company(inputs), [], assumptions).consensus.fairValue;
         const stricter = runValuation(company(inputs), [], assumptions, { discountDeltaPp: bump }).consensus.fairValue;
         if (base == null || stricter == null) return;
-        expect(stricter).toBeLessThanOrEqual(base + 1e-9);
+        // Floating-point slack, scaled to the balance-sheet figures the value is netted from.
+        expect(stricter).toBeLessThanOrEqual(base + 1e-6);
       }),
     );
   });
