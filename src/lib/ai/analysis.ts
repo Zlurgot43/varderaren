@@ -81,7 +81,7 @@ export async function generateAnalysis(
     zodSchema: AnalysisSchema,
     maxOutputTokens: 3000,
     temperature: 0.5,
-    timeoutMs: 30_000,
+    timeoutMs: 45_000,
     systemInstruction: SYSTEM_INSTRUCTION,
     parts: [{ text: lines.filter((line) => line != null).join("\n") }],
   });

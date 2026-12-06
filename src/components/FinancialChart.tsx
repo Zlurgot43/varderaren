@@ -118,6 +118,56 @@ export default function FinancialChart({ title, unit, series }: { title: string;
           </li>
         ))}
       </ul>
+
+      <details className="mt-3 text-xs">
+        <summary className="cursor-pointer font-medium text-accent select-none">Visa som tabell</summary>
+        <ChartTable title={title} years={years} series={series} />
+      </details>
     </Card>
+  );
+}
+
+/** The chart's numbers as a table, for screen readers and anyone who wants exact values. */
+function ChartTable({ title, years, series }: { title: string; years: string[]; series: ChartSeries[] }) {
+  const valueAt = (s: ChartSeries, year: string) =>
+    (s.data.historical.find((p) => p.year === year) ?? s.data.projected.find((p) => p.year === year))?.value;
+  const isForecast = (year: string) => series.every((s) => !s.data.historical.some((p) => p.year === year));
+
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <table className="num w-full text-right">
+        <caption className="sr-only">{title}</caption>
+        <thead>
+          <tr className="border-b text-faint">
+            <th scope="col" className="py-1.5 text-left font-medium">
+              År
+            </th>
+            {series.map((s) => (
+              <th key={s.label} scope="col" className="py-1.5 pl-3 font-medium">
+                {s.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {years.map((year) => (
+            <tr key={year} className={isForecast(year) ? "text-faint" : ""}>
+              <th scope="row" className="py-1 text-left font-normal">
+                {year}
+                {isForecast(year) && " (prognos)"}
+              </th>
+              {series.map((s) => {
+                const value = valueAt(s, year);
+                return (
+                  <td key={s.label} className="py-1 pl-3">
+                    {value != null ? formatCompact(value) : "—"}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

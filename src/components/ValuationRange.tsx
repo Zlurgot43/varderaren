@@ -79,7 +79,7 @@ export default function ValuationRange({
               {row.label}
               {row.detail && <span className="num ml-1.5 text-[11px] text-faint">{row.detail}</span>}
             </div>
-            <div className="relative h-6 sm:h-8">
+            <div className="relative h-6 sm:h-8" aria-hidden="true">
               {ticks.map((tick) => (
                 <span key={tick} className="absolute inset-y-0 w-px bg-chart-grid" style={{ left: x(tick) }} />
               ))}

@@ -49,7 +49,7 @@ export async function identifyPeers(data: FinancialData): Promise<PeerCompany[]>
     zodSchema: PeerSchema,
     // Deterministic, so the same company gets the same peers (the choice is also cached for a day).
     temperature: 0,
-    timeoutMs: 25_000,
+    timeoutMs: 40_000,
     systemInstruction: SYSTEM_INSTRUCTION,
     parts: [
       {

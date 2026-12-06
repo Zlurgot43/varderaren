@@ -3,7 +3,7 @@
 // `/api/v3/*` endpoints are retired), and the free plan covers US listings
 // only. All amounts are in whole currency units.
 
-import type { FinancialData, GrowthField, YearlyFinancials } from "@/lib/types";
+import type { FinancialData, YearlyFinancials } from "@/lib/types";
 import { NotInFreePlanError, NotValuableError } from "@/lib/errors";
 import { computeCagr } from "@/lib/valuation/cagr";
 

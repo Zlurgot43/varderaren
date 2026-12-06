@@ -3,8 +3,8 @@ import { DEMO_TICKERS, demoEvents, findSnapshot, isDemoMode } from "@/lib/demo";
 import { failure, jsonError, ndjson, rateLimited } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
-/** Data fetch plus two time-boxed AI calls (25 s and 30 s). */
-export const maxDuration = 60;
+/** Data fetch plus two time-boxed AI calls (40 s and 45 s); the valuation streams out before either. */
+export const maxDuration = 120;
 
 /**
  * POST { ticker } → a stream of AnalysisEvents (newline-delimited JSON), or

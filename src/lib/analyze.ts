@@ -19,6 +19,7 @@ import { runValuation } from "@/lib/valuation/consensus";
 const PRICE_TTL_MS = 10 * 60 * 1000;
 /** Which companies are comparable changes slowly; keeping the AI's choice makes repeat runs agree. */
 const PEER_CHOICE_TTL_MS = 24 * 60 * 60 * 1000;
+const SHOW_CACHE_AGE_AFTER_MS = 60 * 1000;
 
 /** Caches under `key` when there is one (a ticker); uploads are computed every time. */
 async function cached<T>(key: string | undefined, ttlMs: number, compute: () => Promise<T>): Promise<T> {
@@ -30,7 +31,9 @@ export async function loadCompany(ticker: string): Promise<CompanyAnalysis> {
     const data = await fetchFinancialData(ticker);
     return { data, assumptions: await getAssumptions(data.market) };
   });
-  return { ...result.value, cachedAt: result.fresh ? undefined : result.computedAt };
+  // Only worth mentioning once the data is noticeably old (a joined in-flight request is brand new).
+  const age = Date.now() - result.computedAt;
+  return { ...result.value, cachedAt: age > SHOW_CACHE_AGE_AFTER_MS ? result.computedAt : undefined };
 }
 
 async function findPeers(data: FinancialData, ticker?: string): Promise<{ peers: PeerCompany[]; note?: string }> {
@@ -52,9 +55,9 @@ export async function* analysisEvents(company: CompanyAnalysis, ticker?: string)
 
   try {
     const valuation = runValuation(company.data, peers, company.assumptions);
-    const analysis = await cached(ticker && cacheKey("analysis", ticker), PRICE_TTL_MS, () =>
-      generateAnalysis(company.data, valuation, company.assumptions),
-    );
+    // A text written without peers isn't cached: the next run may get them and value differently.
+    const key = ticker && !note ? cacheKey("analysis", ticker) : undefined;
+    const analysis = await cached(key, PRICE_TTL_MS, () => generateAnalysis(company.data, valuation, company.assumptions));
     yield { type: "analysis", analysis };
   } catch (err) {
     yield { type: "analysisError", error: errorMessage(err) };
