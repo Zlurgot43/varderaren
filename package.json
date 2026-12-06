@@ -13,7 +13,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "record-demo": "node scripts/record-demo.mjs"
+    "record-demo": "node scripts/record-demo.mjs",
+    "test:upstream": "vitest run --mode upstream"
   },
   "dependencies": {
     "next": "16.3.2",
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
+    "fast-check": "^4.11.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^3.2.7"

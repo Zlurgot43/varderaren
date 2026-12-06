@@ -1,0 +1,145 @@
+{
+  "orderbookId": "5269",
+  "name": "Volvo B",
+  "isin": "SE0000115446",
+  "instrumentId": "5429",
+  "sectors": [
+    {
+      "sectorId": "125",
+      "sectorName": "Lastbilar & Tunga Fordon"
+    },
+    {
+      "sectorId": "6",
+      "sectorName": "Industriella Varor & Tjänster"
+    },
+    {
+      "sectorId": "29",
+      "sectorName": "Industri"
+    }
+  ],
+  "tradable": "BUYABLE_AND_SELLABLE",
+  "listing": {
+    "shortName": "VOLV B",
+    "tickerSymbol": "VOLV B",
+    "countryCode": "SE",
+    "currency": "SEK",
+    "marketPlaceCode": "XSTO",
+    "marketPlaceName": "Stockholmsbörsen",
+    "marketListName": "Large Cap Stockholm",
+    "tickSizeListId": "2294",
+    "marketTradesAvailable": true
+  },
+  "marketPlace": {
+    "marketOpen": false,
+    "timeLeftMs": 68634921,
+    "openingTime": "09:00:00",
+    "todayClosingTime": "17:30:00",
+    "normalClosingTime": "17:30:00",
+    "currentStatus": "CLOSED",
+    "marketStateSchedule": [
+      {
+        "status": "OPEN",
+        "start": "09:00:00",
+        "end": "17:30:00"
+      },
+      {
+        "status": "CLOSED",
+        "start": "17:30:00",
+        "end": "09:00:00"
+      }
+    ]
+  },
+  "historicalClosingPrices": {
+    "oneDay": 343.5,
+    "oneWeek": 333,
+    "oneMonth": 316.8,
+    "threeMonths": 348.5,
+    "sixMonths": 321.5,
+    "startOfYear": 295.9,
+    "oneYear": 296.6,
+    "threeYears": 250.1,
+    "fiveYears": 197.18,
+    "tenYears": 103.1,
+    "start": 1.97,
+    "startDate": "1982-06-14",
+    "marketMaker": {}
+  },
+  "keyIndicators": {
+    "numberOfOwners": 211063,
+    "shortSellingRatio": 0.0094,
+    "reportDate": "2026-10-23",
+    "directYield": 0.0246,
+    "ordinaryDirectYield": 0.0246,
+    "totalDirectYield": 0.0376,
+    "volatility": 0.2162,
+    "beta": 1.15,
+    "priceEarningsRatio": 17.98,
+    "priceSalesRatio": 1.46,
+    "priceBookRatio": 3.67,
+    "evEbitRatio": 17.91,
+    "interestCoverageRatio": 29.9083,
+    "returnOnEquity": 0.2041,
+    "returnOnTotalAssets": 0.0553,
+    "returnOnCapitalEmployed": 0.1233,
+    "equityRatio": 0.271,
+    "capitalTurnover": 0.6801,
+    "operatingProfitMargin": 0.1068,
+    "grossMargin": 0.2573,
+    "netMargin": 0.1062,
+    "marketCapital": {
+      "value": 702371023270,
+      "currency": "SEK"
+    },
+    "equityPerShare": {
+      "value": 94.14,
+      "currency": "SEK"
+    },
+    "turnoverPerShare": {
+      "value": 236.23,
+      "currency": "SEK"
+    },
+    "earningsPerShare": {
+      "value": 19.21,
+      "currency": "SEK"
+    },
+    "operatingCashFlow": {
+      "value": 51467000000,
+      "currency": "SEK"
+    },
+    "dividend": {
+      "exDate": "2026-04-09",
+      "paymentDate": "2026-04-15",
+      "amount": 8.5,
+      "currencyCode": "SEK",
+      "exDateStatus": "HISTORICAL"
+    },
+    "dividendsPerYear": 1,
+    "nextReport": {
+      "date": "2027-01-27",
+      "reportType": "ANNUAL",
+      "isConfirmed": true
+    },
+    "previousReport": {
+      "date": "2026-10-23",
+      "reportType": "INTERIM",
+      "isConfirmed": true
+    }
+  },
+  "quote": {
+    "buy": 345.8,
+    "sell": 346,
+    "last": 345.3,
+    "highest": 346.7,
+    "lowest": 339.4,
+    "change": 1.8,
+    "changePercent": 0.52,
+    "spread": 0.06,
+    "timeOfLast": 1796401785000,
+    "totalValueTraded": 1174638490.7,
+    "totalVolumeTraded": 3405158,
+    "updated": 1796403600746,
+    "volumeWeightedAveragePrice": 345,
+    "isRealTime": false
+  },
+  "type": "STOCK"
+}

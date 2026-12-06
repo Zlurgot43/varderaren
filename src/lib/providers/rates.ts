@@ -5,6 +5,7 @@
 // Sweden: the 10-year government bond yield from Riksbanken's open API.
 // When a source is down, the static defaults in MARKET_DEFAULTS are used.
 
+import { z } from "zod";
 import type { Market, ValuationAssumptions } from "@/lib/types";
 import { getOrSet } from "@/lib/cache";
 import { fmpGet } from "@/lib/providers/fmp";
@@ -19,6 +20,8 @@ interface RiskFreeRate {
   source: string;
 }
 
+const RiksbankObservation = z.object({ date: z.string(), value: z.number() });
+
 async function usRiskFreeRate(): Promise<RiskFreeRate> {
   const [latest] = await fmpGet<{ date: string; year20?: number }[]>("/treasury-rates");
   if (latest?.year20 == null) throw new Error("Ingen 20-årsränta i svaret.");
@@ -31,15 +34,19 @@ async function usRiskFreeRate(): Promise<RiskFreeRate> {
 async function seRiskFreeRate(): Promise<RiskFreeRate> {
   const res = await fetch("https://api.riksbank.se/swea/v1/Observations/Latest/SEGVB10YC", { cache: "no-store" });
   if (!res.ok) throw new Error(`Riksbanken svarade ${res.status}.`);
-  const { date, value } = (await res.json()) as { date: string; value: number };
-  if (!Number.isFinite(value)) throw new Error("Ingen ränta i svaret.");
+  const { date, value } = RiksbankObservation.parse(await res.json());
   return { rate: value / 100, source: `10-årig svensk statsobligation, ${date} (Riksbanken)` };
+}
+
+/** The live rate, or an error; getAssumptions adds the cache and the fallback. */
+export function fetchRiskFreeRate(market: Market): Promise<RiskFreeRate> {
+  return market === "US" ? usRiskFreeRate() : seRiskFreeRate();
 }
 
 export async function getAssumptions(market: Market): Promise<ValuationAssumptions> {
   const defaults = MARKET_DEFAULTS[market];
   try {
-    const { value } = await getOrSet(`risk-free:${market}`, CACHE_TTL_MS, market === "US" ? usRiskFreeRate : seRiskFreeRate);
+    const { value } = await getOrSet(`risk-free:${market}`, CACHE_TTL_MS, () => fetchRiskFreeRate(market));
     return { ...defaults, riskFreeRate: value.rate, riskFreeSource: value.source };
   } catch {
     return defaults;

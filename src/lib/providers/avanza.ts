@@ -10,6 +10,7 @@
 // debt/cash split without logging in. The models that need those inputs are
 // excluded instead of being fed guesses.
 
+import { z, type ZodType } from "zod";
 import type { FinancialData, Market } from "@/lib/types";
 import { NotValuableError } from "@/lib/errors";
 
@@ -19,15 +20,47 @@ const HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
 };
 
-interface SearchHit {
-  type: string;
+// Schemas for the parts of Avanza's responses the app reads. Parsing with
+// them turns a silent format change into a clear error, and the contract
+// tests and the daily upstream check run the same schemas.
+
+const SearchHitSchema = z.object({
+  type: z.string(),
   /** e.g. "Volvo B (VOLV B)", or just "SEB A" when the name is the symbol */
-  title: string;
-  orderBookId: string;
-  flagCode: string;
-  marketPlaceName?: string;
-  price?: { last?: string; currency?: string };
-}
+  title: z.string(),
+  orderBookId: z.string(),
+  flagCode: z.string(),
+  marketPlaceName: z.string().optional(),
+  price: z.object({ last: z.string().optional(), currency: z.string().optional() }).optional(),
+});
+type SearchHit = z.infer<typeof SearchHitSchema>;
+
+export const SearchResponseSchema = z.object({ hits: z.array(SearchHitSchema).default([]) });
+
+const Amount = z.object({ value: z.number() }).optional();
+
+export const StockGuideSchema = z.object({
+  name: z.string(),
+  /** Most specific first, e.g. [Telekomutrustning, Telekommunikation, Teknologi]. */
+  sectors: z.array(z.object({ sectorName: z.string() })).optional(),
+  listing: z.object({ currency: z.string() }),
+  keyIndicators: z.object({
+    beta: z.number().optional(),
+    returnOnEquity: z.number().optional(),
+    netMargin: z.number().optional(),
+    directYield: z.number().optional(),
+    marketCapital: Amount,
+    equityPerShare: Amount,
+    turnoverPerShare: Amount,
+    earningsPerShare: Amount,
+  }),
+  quote: z.object({ last: z.number(), changePercent: z.number() }),
+});
+
+export const StockDetailsSchema = z.object({
+  stock: z.object({ numberOfShares: z.number().optional() }).optional(),
+  company: z.object({ totalNumberOfShares: z.number().optional() }).optional(),
+});
 
 export interface StockMatch {
   name: string;
@@ -38,37 +71,12 @@ export interface StockMatch {
   currency?: string;
 }
 
-interface Amount {
-  value: number;
-}
-
-interface StockGuide {
-  name: string;
-  /** Most specific first, e.g. [Telekomutrustning, Telekommunikation, Teknologi]. */
-  sectors?: { sectorName: string }[];
-  listing: { currency: string };
-  keyIndicators: {
-    beta?: number;
-    returnOnEquity?: number;
-    netMargin?: number;
-    directYield?: number;
-    marketCapital?: Amount;
-    equityPerShare?: Amount;
-    turnoverPerShare?: Amount;
-    earningsPerShare?: Amount;
-  };
-  quote: { last: number; changePercent: number };
-}
-
-interface StockDetails {
-  stock?: { numberOfShares?: number };
-  company?: { totalNumberOfShares?: number };
-}
-
-async function avanzaJson<T>(path: string, init?: RequestInit): Promise<T> {
+async function avanzaJson<T>(path: string, schema: ZodType<T>, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, { headers: HEADERS, cache: "no-store", ...init });
   if (!res.ok) throw new Error(`Avanza ${path} misslyckades (${res.status}).`);
-  return res.json() as Promise<T>;
+  const parsed = schema.safeParse(await res.json());
+  if (!parsed.success) throw new Error(`Avanza har ändrat formatet på ${path}: ${parsed.error.issues[0]?.message ?? "okänt fel"}.`);
+  return parsed.data;
 }
 
 /** "VOLV-B.ST" → "VOLV B", the form Avanza's search and titles use. */
@@ -84,7 +92,7 @@ function toAvanzaSymbol(ticker: string): string {
  * near miss is visible.
  */
 async function searchHits(query: string): Promise<SearchHit[]> {
-  const { hits = [] } = await avanzaJson<{ hits?: SearchHit[] }>("/search/filtered-search", {
+  const { hits } = await avanzaJson("/search/filtered-search", SearchResponseSchema, {
     method: "POST",
     body: JSON.stringify({ query, searchFilter: { types: ["STOCK"] } }),
   });
@@ -127,8 +135,8 @@ async function findOrderBookId(ticker: string, market: Market): Promise<string> 
 export async function fetchAvanzaData(ticker: string, market: Market = "SE"): Promise<FinancialData> {
   const id = await findOrderBookId(ticker, market);
   const [guide, details] = await Promise.all([
-    avanzaJson<StockGuide>(`/market-guide/stock/${id}`),
-    avanzaJson<StockDetails>(`/market-guide/stock/${id}/details`).catch(() => null),
+    avanzaJson(`/market-guide/stock/${id}`, StockGuideSchema),
+    avanzaJson(`/market-guide/stock/${id}/details`, StockDetailsSchema).catch(() => null),
   ]);
 
   const ki = guide.keyIndicators;

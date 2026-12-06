@@ -1,0 +1,29 @@
+{
+  "symbol": "AAPL",
+  "name": "Apple Inc.",
+  "exchange": "NASDAQ",
+  "mic_code": "XNGS",
+  "currency": "USD",
+  "datetime": "2026-12-04",
+  "timestamp": 1796394600,
+  "last_quote_at": 1796417940,
+  "open": "349.76001",
+  "high": "350.92001",
+  "low": "344.26999",
+  "close": "345.87000",
+  "volume": "34364000",
+  "previous_close": "346.85001",
+  "change": "-0.98001099",
+  "percent_change": "-0.28254605",
+  "average_volume": "45692160",
+  "is_market_open": false,
+  "fifty_two_week": {
+    "low": "243.42000",
+    "high": "360.82999",
+    "low_change": "102.45000",
+    "high_change": "-14.95999",
+    "low_change_percent": "42.087749",
+    "high_change_percent": "-4.14599",
+    "range": "243.419998 - 360.829987"
+  }
+}

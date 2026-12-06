@@ -1,0 +1,25 @@
+name: Upstream data sources
+
+# Avanza's endpoints are undocumented and can change without notice. This
+# checks every morning that the data sources still answer in the format the
+# app expects, so a break shows up here (and in GitHub's failure email)
+# before it shows up for a user.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:upstream
+        env:
+          # Optional repository secret; without it the FMP check is skipped.
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}

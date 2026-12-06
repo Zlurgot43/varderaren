@@ -1,0 +1,1642 @@
+{
+  "stock": {
+    "preferred": false,
+    "depositoryReceipt": false,
+    "numberOfShares": 1593414603
+  },
+  "company": {
+    "companyId": "144",
+    "description": "Volvo är verksamt inom fordonsindustrin och fokuserar på utveckling, tillverkning och distribution av lastbilar, bussar, anläggningsmaskiner och marina motorer. Bolagets produkter riktar sig till kommersiella och industriella kunder. Verksamheten är global med störst närvaro i Europa, Nordamerika och Asien. Volvo grundades år 1927 och har sitt huvudkontor i Göteborg.",
+    "ceo": "Martin Lundstedt",
+    "chairman": "Pär Boman",
+    "totalNumberOfShares": 2033452084,
+    "homepage": "https://www.volvogroup.com/en/investors.html",
+    "countryCode": "SE"
+  },
+  "companyEvents": {
+    "events": [
+      {
+        "date": "2026-04-24",
+        "type": "INTERIM_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2027-01-27",
+        "type": "ANNUAL_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2027-07-16",
+        "type": "INTERIM_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2026-04-08",
+        "type": "GENERAL_MEETING",
+        "isConfirmed": true
+      },
+      {
+        "date": "2026-10-23",
+        "type": "INTERIM_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2027-04-23",
+        "type": "INTERIM_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2026-01-28",
+        "type": "ANNUAL_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2026-07-17",
+        "type": "INTERIM_REPORT",
+        "isConfirmed": true
+      },
+      {
+        "date": "2027-04-07",
+        "type": "GENERAL_MEETING",
+        "isConfirmed": true
+      },
+      {
+        "date": "2027-10-22",
+        "type": "INTERIM_REPORT",
+        "isConfirmed": true
+      }
+    ]
+  },
+  "companyOwners": {
+    "owners": [
+      {
+        "name": "Industrivärden",
+        "percentOfCapital": 9.7,
+        "percentOfVotes": 28.3
+      },
+      {
+        "name": "Geely Holding",
+        "percentOfCapital": 4.4,
+        "percentOfVotes": 14.7
+      },
+      {
+        "name": "Alecta",
+        "percentOfCapital": 1.8,
+        "percentOfVotes": 3.7
+      },
+      {
+        "name": "State of Wisconsin Investment Board",
+        "percentOfCapital": 0.5,
+        "percentOfVotes": 1.6
+      },
+      {
+        "name": "AFA Insurance",
+        "percentOfCapital": 0.8,
+        "percentOfVotes": 2.3
+      },
+      {
+        "name": "Vanguard",
+        "percentOfCapital": 4,
+        "percentOfVotes": 2.7
+      },
+      {
+        "name": "Norges Bank Investment Management",
+        "percentOfCapital": 1.3,
+        "percentOfVotes": 2.4
+      },
+      {
+        "name": "AP4 Fund",
+        "percentOfCapital": 0.7,
+        "percentOfVotes": 1.6
+      },
+      {
+        "name": "Swedbank Robur Funds",
+        "percentOfCapital": 4.2,
+        "percentOfVotes": 1.5
+      },
+      {
+        "name": "AMF Insurance & Funds",
+        "percentOfCapital": 2.7,
+        "percentOfVotes": 5.4
+      }
+    ],
+    "updated": "2026-09-30"
+  },
+  "brokerTradeSummaries": [],
+  "dividends": {
+    "events": [],
+    "pastEvents": [
+      {
+        "exDate": "2026-04-09",
+        "paymentDate": "2026-04-15",
+        "amount": 4.5,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2026-04-09",
+        "paymentDate": "2026-04-15",
+        "amount": 8.5,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2025-04-03",
+        "paymentDate": "2025-04-09",
+        "amount": 8,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2025-04-03",
+        "paymentDate": "2025-04-09",
+        "amount": 10.5,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2024-03-28",
+        "paymentDate": "2024-04-05",
+        "amount": 7.5,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2024-03-28",
+        "paymentDate": "2024-04-05",
+        "amount": 10.5,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2023-04-05",
+        "paymentDate": "2023-04-13",
+        "amount": 7,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2023-04-05",
+        "paymentDate": "2023-04-13",
+        "amount": 7,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2022-04-07",
+        "paymentDate": "2022-04-13",
+        "amount": 6.5,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2022-04-07",
+        "paymentDate": "2022-04-13",
+        "amount": 6.5,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2021-06-30",
+        "paymentDate": "2021-07-06",
+        "amount": 9.5,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2021-04-01",
+        "paymentDate": "2021-04-09",
+        "amount": 9,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      },
+      {
+        "exDate": "2021-04-01",
+        "paymentDate": "2021-04-09",
+        "amount": 6,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2020-06-22",
+        "amount": 0,
+        "currencyCode": "SEK",
+        "dividendType": "ORDINARY"
+      },
+      {
+        "exDate": "2019-04-04",
+        "paymentDate": "2019-04-10",
+        "amount": 5,
+        "currencyCode": "SEK",
+        "dividendType": "BONUS"
+      }
+    ]
+  },
+  "tradingTerms": {
+    "collateralValue": 0.8,
+    "marginRequirement": 1.3,
+    "shortSellable": true,
+    "superInterestApproved": true
+  },
+  "fundExposures": [
+    {
+      "orderbookId": "1870",
+      "name": "Swedbank Robur Sverige A",
+      "exposure": 0.0873,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "2340468",
+      "name": "Swedbank Robur Sverige Selektiv B",
+      "exposure": 0.0871,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "2340467",
+      "name": "Swedbank Robur Sverige Selektiv A",
+      "exposure": 0.0871,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "283139",
+      "name": "Cliens Sverige Fokus A",
+      "exposure": 0.0864,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1919",
+      "name": "D&G Aktiefond",
+      "exposure": 0.0848,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1948",
+      "name": "Case Högutdelande Bolag A",
+      "exposure": 0.0824,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1013074",
+      "name": "Cicero Sverige A",
+      "exposure": 0.0815,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "508255",
+      "name": "Handelsbanken Sverige Selektiv",
+      "exposure": 0.0781,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "87987",
+      "name": "SEB Swedish Value Fund A (SEK)",
+      "exposure": 0.0771,
+      "instrumentType": "FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1907",
+      "name": "SEB Sweden Equity C (SEK)",
+      "exposure": 0.0765,
+      "instrumentType": "FUND",
+      "countryCode": "LU",
+      "hasPosition": false
+    }
+  ],
+  "etfExposures": [
+    {
+      "orderbookId": "5510",
+      "name": "XACT OMXS30 ESG (UCITS ETF)",
+      "exposure": 0.0784371,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "5649",
+      "name": "XACT Sverige (UCITS ETF)",
+      "exposure": 0.0508765,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "159464",
+      "name": "XACT Norden (UCITS ETF)",
+      "exposure": 0.0429488,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "2660795",
+      "name": "iShares Europe Infrastructure Builders UCITS ETF EUR (Acc)",
+      "exposure": 0.0404043,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "DE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1063863",
+      "name": "Amundi MSCI Nordic UCITS ETF - EUR (C)",
+      "exposure": 0.0344749,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "DE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "2247856",
+      "name": "Xtrackers MSCI Nordic UCITS ETF 1C",
+      "exposure": 0.0324147,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "SE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1064253",
+      "name": "Xtrackers MSCI Nordic UCITS ETF 1D",
+      "exposure": 0.0324147,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "DE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1063879",
+      "name": "Xtrackers Future Mobility UCITS ETF 1C",
+      "exposure": 0.0268105,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "DE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1063542",
+      "name": "iShares STOXX Europe 600 Industrial Goods & Services UCITS ETF (DE)",
+      "exposure": 0.0241669,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "DE",
+      "hasPosition": false
+    },
+    {
+      "orderbookId": "1662676",
+      "name": "JPM Climate Change Solutions UCITS ETF - USD (acc)",
+      "exposure": 0.0211421,
+      "instrumentType": "EXCHANGE_TRADED_FUND",
+      "countryCode": "DE",
+      "hasPosition": false
+    }
+  ],
+  "esgView": {
+    "companyEqualityView": {
+      "womenOnBoard": 35.7143,
+      "womenInSeniorManagment": 33.33,
+      "womenInWorkforce": 22.81,
+      "womenOnBoardYear": 2025,
+      "womenInSeniorManagmentYear": 2025,
+      "womenInWorkforceYear": 2025
+    },
+    "sustainabilityDevelopmentGoals": [
+      {
+        "year": 2025,
+        "value": 1.35,
+        "name": "SUSTAINABLE_CITIES_AND_COMMUNITIES",
+        "title": "Hållbara städer och samhällen"
+      },
+      {
+        "year": 2025,
+        "value": 1.35,
+        "name": "RESPONSIBLE_CONSUMPTION_AND_PRODUCTION",
+        "title": "Hållbar konsumtion och produktion"
+      },
+      {
+        "year": 2025,
+        "value": 1.35,
+        "name": "CLIMATE_ACTION",
+        "title": "Bekämpa klimatförändringarna"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "ZERO_HUNGER",
+        "title": "Ingen hunger"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "GOOD_HEALTH_AND_WELLBEING",
+        "title": "Hälsa och välbefinnande"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "QUALITY_EDUCATION",
+        "title": "God utbildning för alla"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "CLEAN_WATER_AND_SANITATION",
+        "title": "Rent vatten och sanitet för alla"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "AFFORDABLE_AND_CLEAN_ENERGY",
+        "title": "Hållbar energi för alla"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "INDUSTRY_INNOVATION_AND_INFRASTRUCTURE",
+        "title": "Hållbar industri, innovationer och infrastruktur"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "REDUCED_INEQUALITY",
+        "title": "Minskad ojämlikhet"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "LIFE_BELOW_WATER",
+        "title": "Hav och marina resurser"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "LIFE_ON_LAND",
+        "title": "Ekosystem och biologisk mångfald"
+      }
+    ],
+    "productInvolvements": [
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "SMALL_ARMS",
+        "title": "Handeldvapen"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "ADULT_ENTERTAINMENT",
+        "title": "Pornografi"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "ALCOHOL",
+        "title": "Alkohol"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "FUR_AND_SPECIALTY_LEATHER",
+        "title": "Päls- och läderindustri"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "GMO",
+        "title": "Genmodifierade organismer"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "GAMBLING",
+        "title": "Spel och kasino"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "MILITARY_CONTRACTING",
+        "title": "Militärindustri"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "NUCLEAR",
+        "title": "Kärnkraft"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "PESTICIDES",
+        "title": "Bekämpningsmedel"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "PALM_OIL",
+        "title": "Palmolja"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "THERMAL_COAL",
+        "title": "Kolkraft"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "TOBACCO",
+        "title": "Tobak"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "OIL_SANDS_EXTRACTION_INVOLVEMENT",
+        "title": "Utvinning av oljesand"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "ARTIC_OIL_AND_GAS_EXPLORATION_INVOLVEMET",
+        "title": "Arktisk olja och gasproduktion"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "SHALE_ENERGY",
+        "title": "Skifferenergi"
+      },
+      {
+        "year": 2025,
+        "value": 0,
+        "name": "OIL_AND_GAS",
+        "title": "Olja och gas"
+      }
+    ]
+  },
+  "trades": [],
+  "orderDepth": {
+    "receivedTime": 1796401785687,
+    "levels": [
+      {
+        "buySide": {
+          "price": 345.8,
+          "volume": 783,
+          "priceString": "345.8"
+        },
+        "sellSide": {
+          "price": 346,
+          "volume": 802,
+          "priceString": "346.0"
+        }
+      }
+    ]
+  },
+  "insiderTransactionsView": {
+    "transactions": []
+  },
+  "companyReports": [
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q3",
+        "financialYear": 2026
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2026
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q3 2026 visade på en stark lönsamhetsutveckling<sup>1</sup>. Nettoomsättningen ökade med 8% till 119,5 miljarder kronor, drivet av en organisk försäljningstillväxt på 7%<sup>2</sup>. Det justerade rörelseresultatet förbättrades avsevärt till 14,7 miljarder kronor, motsvarande en marginal på 12,3%<sup>3</sup>. Detta berodde främst på starkare serviceverksamhet, prisrealisering och ökade volymer, samt positiva valutaeffekter<sup>4</sup>.\nTrots detta minskade orderingången för anläggningsmaskiner med 31% på grund av avyttringen av SDLG<sup>5</sup>. Bolaget fortsätter att fokusera på kostnads- och affärsdisciplin samt investeringar i produkter och teknologier<sup>6</sup>.",
+        "highlights": [
+          "Den finansiella nettoställningen i Industriverksamheten minskade till 43,8 miljarder kronor från 45,4 miljarder kronor<sup>19</sup> jämfört med föregående år.",
+          "Den organiska försäljningstillväxten uppgick till 7%<sup>8</sup>, driven av en 8% ökning i fordonsförsäljning och 5% ökning i serviceförsäljning.",
+          "Det justerade rörelseresultatet ökade med 26% till 14.693 Mkr (11.707 Mkr)<sup>9</sup>, vilket resulterade i en förbättrad justerad rörelsemarginal på 12,3% (10,6%)<sup>10</sup>. Denna förbättring drevs av starkare serviceverksamhet, återbetalning av IEEPA-tullar, prisrealisering och ökade volymer, samt en positiv valutapåverkan på 970 Mkr<sup>11</sup>.",
+          "Det operativa kassaflödet i Industriverksamheten förbättrades avsevärt till 7.195 Mkr från -1.739 Mkr<sup>13</sup>, främst tack vare ett högre rörelseresultat och lägre uppbyggnad av rörelsekapital<sup>14</sup>.",
+          "Leveranserna av anläggningsmaskiner minskade med 34% till 7.435 enheter (11.198)<sup>17</sup>, till följd av avyttringen av SDLG<sup>18</sup>.",
+          "Nettoomsättningen ökade med 8% till 119,5 miljarder kronor<sup>7</sup>, jämfört med 110,7 miljarder kronor föregående år.",
+          "Nettoorderingången för anläggningsmaskiner minskade med 31% till 7.250 enheter (10.546)<sup>15</sup>, främst på grund av avyttringen av SDLG under 2025<sup>16</sup>.",
+          "Resultatet per aktie steg med 42,6% till 5,29 kronor (3,71)<sup>12</sup>, vilket indikerar en betydande vinstökning för aktieägarna.",
+          "Ränteintäkterna och liknande resultatposter minskade med 3% till 369 Mkr (380 Mkr)<sup>20</sup>.",
+          "Soliditeten minskade något till 27,1% från 27,5%<sup>21</sup>."
+        ],
+        "footnotes": [
+          "Sida 3, KONCERNCHEFENS KOMMENTAR",
+          "Sida 2, I KORTHET",
+          "Sida 2, I KORTHET",
+          "Sida 5, Rörelseresultat; Sida 2, I KORTHET",
+          "Sida 2, I KORTHET; Sida 12, Orderingång och leveranser",
+          "Sida 3, KONCERNCHEFENS KOMMENTAR",
+          "Sida 2, I KORTHET",
+          "Sida 2, I KORTHET; Sida 5, Nettoomsättning",
+          "Sida 2, I KORTHET",
+          "Sida 2, I KORTHET",
+          "Sida 5, Rörelseresultat; Sida 2, I KORTHET",
+          "Sida 2, I KORTHET; Sida 5, Resultat per aktie, kronor",
+          "Sida 2, I KORTHET",
+          "Sida 2, I KORTHET; Sida 6, Operativt kassaflöde i Industriverksamheten",
+          "Sida 2, I KORTHET",
+          "Sida 2, I KORTHET; Sida 12, Orderingång och leveranser",
+          "Sida 2, I KORTHET; Sida 12, Orderingång och leveranser",
+          "Sida 2, I KORTHET; Sida 12, Orderingång och leveranser",
+          "Sida 2, I KORTHET; Sida 7, Finansiell nettoställning exkl. pensioner och liknande förpliktelser samt leasingskulder, Industriverksamheten, Mdr kr",
+          "Sida 5, Ränteintäkter och liknande resultatposter",
+          "Sida 2, I KORTHET; Sida 39, Soliditet"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "536668",
+        "eventTitle": "Q3 2026",
+        "eventDate": "2026-10-23T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/f63b34a0cf29a6ae531180a92486a61d-2026-10-23-05-28-58.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/48fb3377d80141bc381a3c818678b8ba-2026-10-23-08-03-32.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q3",
+        "fiscalYear": "2026",
+        "reportUrl": "https://files.quartr.com/reports/f3e9652d4d5d3381778796c7574b4def-2026-10-23-05-24-18.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1710,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2026
+        },
+        "eventType": "Q3",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q3-2026-306f3a4cad5000d9/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q2",
+        "financialYear": 2026
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2026
+        },
+        "summary": "Volvokoncernens Q2 2026-rapport visar på en solid finansiell utveckling, driven av organisk försäljningstillväxt och förbättrad lönsamhet<sup>1</sup>. Nettoomsättningen ökade med 3% till 126,3 miljarder kronor, med en organisk tillväxt på 7%<sup>2</sup>. Justerat rörelseresultat steg med 10% till 14,8 miljarder kronor, vilket resulterade i en justerad rörelsemarginal på 11,7%<sup>3</sup>. Detta återspeglar en stark serviceverksamhet och gynnsam produktmix<sup>4</sup>. Trots detta påverkades resultatet negativt av högre tull- och materialkostnader samt en förlikning med CARB<sup>5</sup>. Det operativa kassaflödet i industriverksamheten fördubblades till 5,8 miljarder kronor<sup>6</sup>, men den finansiella nettopositionen minskade på grund av utdelningar<sup>7</sup>.",
+        "highlights": [
+          "Förbättrat rörelseresultat: Justerat rörelseresultat steg med 10% till 14,8 miljarder kronor<sup>11</sup>, vilket gav en justerad rörelsemarginal på 11,7%<sup>12</sup>, tack vare stark serviceverksamhet och gynnsam produktmix<sup>13</sup>.",
+          "Lägre lönsamhet Volvo Penta: Volvo Pentas justerade rörelsemarginal sjönk till 16,7% från 20,7%<sup>26</sup>, påverkad av lägre volymer och högre kostnader<sup>27</sup>.",
+          "Minskad finansiell nettoposition: Finansiell nettoposition i Industriverksamheten minskade till 34,7 miljarder kronor<sup>23</sup> från 56,8 miljarder kronor i Q1 2026<sup>24</sup>, främst på grund av utdelningar till aktieägarna<sup>25</sup>.",
+          "Minskad orderingång anläggningsmaskiner: Nettoorderingången för anläggningsmaskiner minskade med 52% till 8 096 enheter<sup>21</sup>, främst på grund av avyttringen av SDLG<sup>22</sup>.",
+          "Omsättningstillväxt: Nettoomsättningen ökade med 3% till 126,3 miljarder kronor<sup>8</sup>, med en organisk försäljningstillväxt på 7%<sup>9</sup>, drivet av ökad fordons- och serviceförsäljning<sup>10</sup>.",
+          "Påverkade av tullar och kostnader: Högre nettotullkostnader i USA samt ökade frakt- och materialkostnader påverkade rörelseresultatet negativt<sup>28</sup>.",
+          "Påverkade rörelseresultat: Rörelseresultatet påverkades negativt av 1,305 Mkr i Q2 2026<sup>19</sup>, inklusive en negativ effekt på 1,829 Mkr från CARB-förlikningen<sup>20</sup>.",
+          "Stark vinst per aktie: Resultatet per aktie ökade med 40% till 5,10 kronor<sup>14</sup>, vilket indikerar förbättrad lönsamhet.",
+          "Ökad lastbilsorderingång: Nettoorderingången för lastbilar ökade med 33% till 63 412 fordon<sup>17</sup>, drivet av stark efterfrågan i Nordamerika<sup>18</sup>.",
+          "Ökat operativt kassaflöde: Operativt kassaflöde i Industriverksamheten fördubblades till 5,8 miljarder kronor<sup>15</sup>, främst på grund av högre rörelseresultat och lägre uppbyggnad av rörelsekapital<sup>16</sup>."
+        ],
+        "footnotes": [
+          "Sida 3",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 3",
+          "Sida 3, Sida 5",
+          "Sida 3, Sida 5",
+          "Sida 3, Sida 6",
+          "Sida 3, Sida 7",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 3",
+          "Sida 5",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 3",
+          "Sida 3",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 3",
+          "Sida 6",
+          "Sida 2, Sida 3",
+          "Sida 3",
+          "Sida 2, Sida 5",
+          "Sida 4, Sida 5",
+          "Sida 2, Sida 12",
+          "Sida 12",
+          "Sida 2, Sida 3, Sida 7",
+          "Sida 7",
+          "Sida 7",
+          "Sida 3",
+          "Sida 3",
+          "Sida 5"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "536667",
+        "eventTitle": "Q2 2026",
+        "eventDate": "2026-07-17T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/f146850b5673999a24eec8bbc81ce070-2026-07-17-05-37-30.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/85db6d5ce4babe9b2d58a06983d8816b-2026-07-17-08-01-04.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q2",
+        "fiscalYear": "2026",
+        "reportUrl": "https://files.quartr.com/reports/ad47f3e4d8b28855c33862b464941530-2026-07-17-05-20-31.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1711,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2026
+        },
+        "eventType": "Q2",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q2-2026-f834a764efc828a1/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q1",
+        "financialYear": 2026
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2026
+        },
+        "summary": "Volvokoncernen rapporterade ett utmanande första kvartal 2026 med en minskad nettoomsättning på 9% till 110,8 miljarder kronor<sup>1</sup>. Detta berodde främst på lägre marknadsvolymer i Amerika och Asien samt negativa valutaeffekter<sup>2</sup>. Trots detta uppvisade koncernen en stabil justerad rörelsemarginal på 11,0%<sup>3</sup>, tack vare stark serviceförsäljning och kostnadskontroll<sup>4</sup>. Det operativa kassaflödet minskade dock betydligt<sup>5</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten minskade till 24,5% (31,8%)<sup>22</sup>.",
+          "Den justerade rörelsemarginalen förbättrades till 11,0% (10,9%)<sup>8</sup>, stödd av god utveckling inom serviceverksamheten och kostnadskontroll<sup>9</sup>.",
+          "Det justerade rörelseresultatet minskade till 12 167 Mkr (13 258)<sup>17</sup>, påverkat negativt av ökade nettotullkostnader i USA, fraktkostnader och underabsorption<sup>18</sup>.",
+          "Det operativa kassaflödet i Industriverksamheten sjönk till 432 Mkr (1 309)<sup>19</sup>, främst på grund av ett lägre rörelseresultat<sup>20</sup>.",
+          "Nettoomsättningen minskade med 9% till 110,8 miljarder kronor (121,8)<sup>15</sup>, främst på grund av lägre försäljning i Amerika och Asien<sup>16</sup>.",
+          "Orderingången för lastbilar ökade med 14% till 62 755 fordon<sup>10</sup>, främst på grund av stark efterfrågan i Nord- och Sydamerika<sup>11</sup>.",
+          "Organisk försäljningstillväxt uppgick till 2%<sup>6</sup>, drivet av en stark serviceförsäljning som ökade med 6%<sup>7</sup>.",
+          "Resultatet per aktie uppgick till 4,09 kronor (4,86)<sup>21</sup>.",
+          "Soliditeten ökade till 28,0% (27,5%)<sup>12</sup>.",
+          "Volvo Pentas justerade rörelseresultat ökade till 1 044 Mkr (915 Mkr)<sup>13</sup>, med en förbättrad marginal på 19,8% (18,3%)<sup>14</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, 5",
+          "Sida 3, 5",
+          "Sida 2, 5",
+          "Sida 3, 5",
+          "Sida 2, 6",
+          "Sida 2, 5",
+          "Sida 3, 5",
+          "Sida 2, 5",
+          "Sida 3, 5",
+          "Sida 2, 3, 9, 10",
+          "Sida 3, 9",
+          "Sida 7, 19",
+          "Sida 15",
+          "Sida 15",
+          "Sida 2, 5",
+          "Sida 3, 5",
+          "Sida 2, 5",
+          "Sida 5",
+          "Sida 2, 6",
+          "Sida 6",
+          "Sida 2, 5",
+          "Sida 2, 3"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "403457",
+        "eventTitle": "Q1 2026",
+        "eventDate": "2026-04-24T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/95b2e-2026-04-24-05-22-29.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/b5615-2026-04-24-08-17-12.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q1",
+        "fiscalYear": "2026",
+        "reportUrl": "https://files.quartr.com/reports/b4778-2026-04-24-05-33-20.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 2073,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2026
+        },
+        "eventType": "Q1",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q1-2026-f69bb4e61f3d5fab/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q4",
+        "financialYear": 2025
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q4",
+          "financialYear": 2025
+        },
+        "summary": "Volvokoncernens finansiella resultat för helåret 2025 präglades av en cyklisk nedgång med lägre volymer av nya fordon och maskiner<sup>1</sup>. Nettoomsättningen minskade med 9% till 479,2 miljarder kronor<sup>2</sup>, och det justerade rörelseresultatet sjönk med 22% till 51,2 miljarder kronor<sup>3</sup>. Detta påverkades av ökade kostnader och underabsorption i USA<sup>4</sup>. Trots detta bibehölls en stabil justerad rörelsemarginal på 10,7%<sup>5</sup>. Styrelsen föreslår en ordinarie utdelning på 8,50 kronor per aktie<sup>6</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten minskade till 25,3% för helåret 2025<sup>24</sup>, en nedgång från 35,8% föregående år<sup>25</sup>.",
+          "Justerad rörelsemarginal för helåret 2025 uppgick till 10,7%<sup>7</sup>, vilket indikerar en fortsatt god lönsamhet trots lägre volymer<sup>8</sup>.",
+          "Justerat rörelseresultat för helåret 2025 sjönk med 22% till 51,2 miljarder kronor<sup>18</sup>, påverkat av ökade tariff- och materialkostnader samt underabsorption i det amerikanska tillverkningssystemet<sup>19</sup>.",
+          "Nettoomsättningen för helåret 2025 minskade med 9% till 479,2 miljarder kronor<sup>16</sup>, främst på grund av lägre volymer av nya fordon och maskiner<sup>17</sup>.",
+          "Nettoorderingången för bussar ökade med 28% under Q4 2025 till 1 677 enheter<sup>14</sup>, drivet av alla regioner och övergången till elfordon<sup>15</sup>.",
+          "Operativt kassaflöde i Industriverksamheten minskade med 51,8% för helåret 2025 till 21,837 Mkr<sup>20</sup>, huvudsakligen på grund av lägre rörelseresultat och ökade investeringar<sup>21</sup>.",
+          "Resultatet per aktie för helåret 2025 minskade med 31,6% till 16,94 kronor<sup>22</sup>, vilket återspeglar det lägre rörelseresultatet<sup>23</sup>.",
+          "Serviceförsäljningen inom Industriverksamheten ökade med 5% justerat för valuta och avyttringen av SDLG under Q4 2025<sup>9</sup>, vilket bidrog positivt till rörelseresultatet<sup>10</sup>.",
+          "Styrelsen föreslår en ordinarie utdelning på 8,50 kronor per aktie<sup>11</sup>, en ökning från föregående år<sup>12</sup>, samt en extra utdelning på 4,50 kronor per aktie<sup>13</sup>."
+        ],
+        "footnotes": [
+          "Sida 3, KONCERNCHEFENS KOMMENTAR",
+          "Sida 2, Helåret 2025",
+          "Sida 2, Helåret 2025",
+          "Sida 5, Rörelseresultat",
+          "Sida 2, Helåret 2025",
+          "Sida 2, Helåret 2025",
+          "Sida 2, Helåret 2025",
+          "Sida 3, KONCERNCHEFENS KOMMENTAR",
+          "Sida 5, Nettoomsättning",
+          "Sida 5, Rörelseresultat",
+          "Sida 2, Helåret 2025",
+          "Sida 36, KONTAKTUPPGIFTER",
+          "Sida 2, Helåret 2025",
+          "Sida 14, Nettoorderingång och leveranser",
+          "Sida 14, Fortsatt stark utveckling",
+          "Sida 2, Helåret 2025",
+          "Sida 3, KONCERNCHEFENS KOMMENTAR",
+          "Sida 2, Helåret 2025",
+          "Sida 5, Rörelseresultat",
+          "Sida 2, Helåret 2025",
+          "Sida 6, Operativt kassaflöde i Industriverksamheten",
+          "Sida 2, Helåret 2025",
+          "Sida 2, Helåret 2025",
+          "Sida 2, Helåret 2025",
+          "Sida 2, Helåret 2025"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "367869",
+        "eventTitle": "Q4 2025",
+        "eventDate": "2026-01-28T08:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/5a3ba-2026-01-28.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/5905d-2026-01-28-09-30-08.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q4",
+        "fiscalYear": "2025",
+        "reportUrl": "https://files.quartr.com/reports/2bbf1-2026-01-28-06-20-20.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1834,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q4",
+          "financialYear": 2025
+        },
+        "eventType": "Q4",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q4-2025-aecd1a9ae916f0c7/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q3",
+        "financialYear": 2025
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2025
+        },
+        "summary": "Volvokoncernens Q3 2025 visade en nettoomsättning på 110,7 miljarder kronor, en minskning med 5% jämfört med föregående år, men en ökning med 1% justerat för valuta<sup>1</sup>. Detta drevs av svårare marknadsförhållanden i Nordamerika och Sydamerika, delvis uppvägt av en stark serviceverksamhet<sup>2</sup>. Det justerade rörelseresultatet minskade med 17% till 11,7 miljarder kronor, påverkat av ökade tariff- och tillverkningskostnader samt lägre fordonsvolymer<sup>3</sup>. Operativt kassaflöde var negativt på grund av ökat rörelsekapital och investeringar<sup>4</sup>.",
+        "highlights": [
+          "Anläggningsmaskiner uppvisade en justerad rörelsemarginal på 14,4%<sup>8</sup>, en ökning från 13,6%<sup>9</sup>, drivet av en positiv produktmix och förbättrad serviceaffär<sup>10</sup>.",
+          "Försäljningen av SDLG hade en positiv effekt på rörelseresultatet med 811 Mkr<sup>11</sup>, vilket exkluderades från det justerade rörelseresultatet<sup>12</sup>.",
+          "Justerat rörelseresultat sjönk med 17% till 11,7 miljarder kronor<sup>17</sup>, vilket resulterade i en lägre justerad rörelsemarginal på 10,6% (12,0)<sup>18</sup>, påverkat av ökade tariff- och tillverkningskostnader samt lägre fordonsvolymer<sup>19</sup>.",
+          "Nettoomsättningen minskade med 5% till 110,7 miljarder kronor<sup>15</sup>, främst på grund av svårare marknadsförhållanden i Nordamerika och Sydamerika<sup>16</sup>.",
+          "Nettoomsättningen ökade med 1% justerat för valuta till 110,7 miljarder kronor<sup>5</sup>, vilket indikerar underliggande tillväxt trots en rapporterad minskning.",
+          "Nettoorderingången för lastbilar minskade med 14%<sup>26</sup>, påverkad av avvaktande kunder i Nordamerika och höjda räntor i Brasilien<sup>27</sup>.",
+          "Operativt kassaflöde i Industriverksamheten var negativt med -1,739 Mkr<sup>20</sup>, en betydande minskning från 3,069 Mkr föregående år<sup>21</sup>, huvudsakligen på grund av ökat rörelsekapital och ökade investeringar<sup>22</sup>.",
+          "Resultat per aktie minskade till 3,71 kronor<sup>23</sup> från 4,93 kronor<sup>24</sup>, vilket återspeglar det lägre periodens resultat<sup>25</sup>.",
+          "Serviceförsäljningen ökade med 4% justerat för valuta<sup>6</sup>, vilket bidrog till att stabilisera lönsamheten trots lägre fordonsvolymer<sup>7</sup>.",
+          "Volvo Penta bibehöll en stark utveckling med en valutajusterad nettoomsättning som ökade med 13% till 5,0 miljarder kronor<sup>13</sup> och en justerad rörelsemarginal på 18,6%<sup>14</sup>."
+        ],
+        "footnotes": [
+          "Sida 2",
+          "Sida 3",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 6",
+          "Sida 2",
+          "Sida 3",
+          "Sida 3",
+          "Sida 12",
+          "Sida 12",
+          "Sida 13",
+          "Sida 4",
+          "Sida 5",
+          "Sida 15",
+          "Sida 15",
+          "Sida 2",
+          "Sida 3",
+          "Sida 2",
+          "Sida 2",
+          "Sida 3, Sida 5",
+          "Sida 2",
+          "Sida 2",
+          "Sida 6",
+          "Sida 2",
+          "Sida 2",
+          "Sida 5",
+          "Sida 2",
+          "Sida 3"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "234089",
+        "eventTitle": "Q3 2025",
+        "eventDate": "2025-10-17T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/67607-2025-10-17-05-07-21.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/e0dea-2025-10-17-08-42-38.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q3",
+        "fiscalYear": "2025",
+        "reportUrl": "https://files.quartr.com/reports/77b48-2025-10-17-05-22-20.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 2049,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2025
+        },
+        "eventType": "Q3",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q3-2025-482f6c9dfaeadfdc/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q2",
+        "financialYear": 2025
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2025
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q2 2025 visar en nedgång i omsättning och lönsamhet, främst drivet av lägre volymer och ogynnsamma marknadsförhållanden<sup>1</sup>. Nettoomsättningen minskade med 12%, eller 5% valutajusterat, till 122,9 miljarder kronor<sup>2</sup>. Justerat rörelseresultat sjönk med 30,4% till 13,5 miljarder kronor, påverkat av lägre volymer och ökade tariffkostnader<sup>3</sup>. Operativt kassaflöde minskade betydligt på grund av lägre rörelseresultat och ökade investeringar<sup>4</sup>. Bolaget anpassar sig till lägre efterfrågan, särskilt i Nordamerika<sup>5</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten sjönk till 25,7%<sup>23</sup> från 41,3%, vilket indikerar minskad kapitaleffektivitet<sup>24</sup>.",
+          "Financial Services kreditportfölj växte med 5% valutajusterat<sup>15</sup>, vilket bidrog positivt till koncernens finansiella ställning<sup>16</sup>.",
+          "Justerat rörelseresultat sjönk med 30,4% till 13,5 miljarder kronor<sup>19</sup>, påverkat av lägre volymer, ogynnsam mix och ökade tariffkostnader<sup>20</sup>.",
+          "Leveranserna av anläggningsmaskiner ökade med 11%<sup>11</sup>, drivet av ökade volymer i Kina och Afrika<sup>12</sup>.",
+          "Leveranserna av lastbilar minskade med 10%<sup>25</sup>, främst på grund av svagare efterfrågan i Nordamerika och anpassning av produktionskapacitet<sup>26</sup>.",
+          "Nettoomsättningen minskade med 12% till 122,9 miljarder kronor<sup>17</sup>, främst på grund av lägre fordonsförsäljning och en minskning i samtliga regioner<sup>18</sup>.",
+          "Nettoorderingången för anläggningsmaskiner ökade med 24%<sup>6</sup>, vilket indikerar starkare efterfrågan inom detta segment<sup>7</sup>.",
+          "Nettoorderingången för lastbilar var stabil<sup>8</sup>, på samma nivå som föregående år<sup>9</sup>, vilket visar en bibehållen efterfrågan trots marknadsutmaningar<sup>10</sup>.",
+          "Operativt kassaflöde i Industriverksamheten minskade betydligt till 2,948 Mkr<sup>21</sup> från 9,060 Mkr, huvudsakligen på grund av lägre rörelseresultat och ökade investeringar<sup>22</sup>.",
+          "Volvo Pentas justerade rörelsemarginal förbättrades till 20,7% (19,5%)<sup>13</sup>, med stöd av en stark industrimotorverksamhet<sup>14</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, Sida 5",
+          "Sida 2",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 6",
+          "Sida 3",
+          "Sida 12",
+          "Sida 12",
+          "Sida 2",
+          "Sida 2",
+          "Sida 3",
+          "Sida 12",
+          "Sida 12",
+          "Sida 3, Sida 15",
+          "Sida 3, Sida 15",
+          "Sida 16",
+          "Sida 16",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 6",
+          "Sida 6",
+          "Sida 2",
+          "Sida 2",
+          "Sida 3",
+          "Sida 3"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "234088",
+        "eventTitle": "Q2 2025",
+        "eventDate": "2025-07-17T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/a0b31-2025-07-17-05-15-34.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/e396c-2025-11-04-04-18-30.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q2",
+        "fiscalYear": "2025",
+        "reportUrl": "https://files.quartr.com/reports/da0d8-2025-07-17-05-03-21.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1709,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2025
+        },
+        "eventType": "Q2",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q2-2025-afc77231e38dfdda/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q1",
+        "financialYear": 2025
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2025
+        },
+        "summary": "Volvokoncernens finansiella resultat för första kvartalet 2025 visade en total nettoomsättning på 121,8 miljarder kronor, en minskning med 7% jämfört med föregående år, främst drivet av lägre fordonsförsäljning<sup>1</sup>. Det justerade rörelseresultatet sjönk med 27% till 13,3 miljarder kronor, påverkat av lägre volymer och negativ produktmix inom lastbilar och anläggningsmaskiner<sup>2</sup>. Trots detta uppvisade bussverksamheten en stark resultatförbättring tack vare prisrealisering och omstrukturering<sup>3</sup>. Det operativa kassaflödet minskade betydligt, huvudsakligen på grund av det lägre rörelseresultatet<sup>4</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten minskade till 31,8%<sup>23</sup> från 37,7%<sup>24</sup>.",
+          "Bussverksamhetens justerade rörelseresultat ökade med 39% till 360 Mkr<sup>5</sup>, drivet av prisrealisering och omstrukturering av affärsmodellen<sup>6</sup>.",
+          "Financial Services justerade rörelseresultat ökade med 1% till 1 019 Mkr<sup>11</sup>, till följd av fortsatt lönsam portföljtillväxt<sup>12</sup>.",
+          "Justerat rörelseresultat sjönk med 27% till 13,3 miljarder kronor<sup>17</sup>, påverkat av lägre volymer och negativ produktmix inom lastbilar och anläggningsmaskiner<sup>18</sup>.",
+          "Nettoomsättningen minskade med 7% till 121,8 miljarder kronor<sup>15</sup>, främst på grund av lägre fordonsförsäljning<sup>16</sup>.",
+          "Operativt kassaflöde i Industriverksamheten minskade betydligt till 1,3 miljarder kronor<sup>19</sup> från 8,9 miljarder kronor, huvudsakligen på grund av det lägre rörelseresultatet<sup>20</sup>.",
+          "Orderingången för anläggningsmaskiner ökade med 24% till 17 176 maskiner<sup>9</sup>, med förbättringar på samtliga marknader förutom Sydamerika<sup>10</sup>.",
+          "Orderingången för lastbilar ökade med 13% till 55 227 enheter<sup>7</sup>, vilket indikerar en stark efterfrågan<sup>8</sup>.",
+          "Rörelsemarginalen för lastbilar minskade från 14,5% till 10,3%<sup>21</sup>, påverkad av övergången till den nya lastbilsplattformen i Nordamerika och underabsorption i tillverkningen<sup>22</sup>.",
+          "Serviceaffären fortsatte att växa med 2% justerat för valuta<sup>13</sup>, vilket bidrog positivt till lönsamheten<sup>14</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 3, Sida 14",
+          "Sida 2, Sida 6",
+          "Sida 8, Sida 14",
+          "Sida 14",
+          "Sida 9, Sida 10",
+          "Sida 9",
+          "Sida 12",
+          "Sida 12",
+          "Sida 8, Sida 16",
+          "Sida 16",
+          "Sida 3, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 5, Sida 10, Sida 13",
+          "Sida 2, Sida 6",
+          "Sida 6",
+          "Sida 8, Sida 10",
+          "Sida 10",
+          "Sida 2",
+          "Sida 2"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "234087",
+        "eventTitle": "Q1 2025",
+        "eventDate": "2025-04-23T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/33a64-2025-04-23-05-51-26.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/07cb8-2025-04-23-08-11-08.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q1",
+        "fiscalYear": "2025",
+        "reportUrl": "https://files.quartr.com/reports/bf962-2025-04-23-05-34-21.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1969,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2025
+        },
+        "eventType": "Q1",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q1-2025-0bddc89ee41fede1/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q4",
+        "financialYear": 2024
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q4",
+          "financialYear": 2024
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q4 och helåret 2024 visar en blandad bild<sup>1</sup>. Nettoomsättningen minskade med 6% i Q4 och 5% för helåret, främst på grund av lägre volymer och negativ produktmix<sup>2</sup>. Det justerade rörelseresultatet sjönk med 24% i Q4, påverkat av högre FoU-kostnader och valutakurser<sup>3</sup>.\nTrots detta uppvisade koncernen ett starkt operativt kassaflöde på 24,3 miljarder kronor i Q4, drivet av en större reduktion av rörelsekapitalet och minskade inkomstskatter<sup>4</sup>. Den finansiella nettoställningen stärktes till 85,9 miljarder kronor<sup>5</sup>. Orderingången för lastbilar och anläggningsmaskiner ökade, medan leveranserna minskade<sup>6</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten minskade marginellt till 35,8% för helåret<sup>25</sup>, från 36,7% föregående år<sup>26</sup>.",
+          "Den finansiella nettoställningen i Industriverksamheten stärktes till 85,9 miljarder kronor vid årets slut<sup>9</sup>, främst till följd av det positiva operativa kassaflödet<sup>10</sup>.",
+          "Forsknings- och utvecklingskostnaderna ökade med 16,6% i Q4 till 8,2 miljarder kronor<sup>23</sup>, vilket återspeglar höga FoU-utgifter<sup>24</sup>.",
+          "Justerat rörelseresultat sjönk med 24% i Q4 till 14,0 miljarder kronor<sup>19</sup>, påverkat av lägre volymer, högre FoU-kostnader och negativa valutakurseffekter<sup>20</sup>.",
+          "Leveranserna av lastbilar minskade med 11% i Q4 till 58 706 enheter<sup>21</sup>, främst på grund av lägre leveranser av lätta lastbilar till följd av ett modellbyte<sup>22</sup>.",
+          "Nettoomsättningen minskade med 6% i Q4 till 138,4 miljarder kronor<sup>17</sup>, främst på grund av lägre fordonsförsäljning och en negativ produktmix<sup>18</sup>.",
+          "Nettoorderingången för anläggningsmaskiner ökade med 19% i Q4 till 15 298 enheter<sup>13</sup>, drivet av ökningar i Europa, Afrika, Oceanien och Sydamerika<sup>14</sup>.",
+          "Nettoorderingången för lastbilar ökade med 24% i Q4 till 61 200 fordon<sup>11</sup>, främst drivet av större flottor i Östeuropa och efterfrågan på bygg- och anläggningslastbilar i USA<sup>12</sup>.",
+          "Operativt kassaflöde i Industriverksamheten ökade med 7,1% till 24,27 miljarder kronor i Q4<sup>7</sup>, drivet av en större reduktion av rörelsekapitalet och minskade inkomstskatter<sup>8</sup>.",
+          "Styrelsen föreslår en ordinarie utdelning på 8,00 kronor per aktie<sup>15</sup>, en ökning från 7,50 kronor per aktie föregående år<sup>16</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, 3",
+          "Sida 2, 5",
+          "Sida 2, 5",
+          "Sida 2, 6",
+          "Sida 3, 7",
+          "Sida 2",
+          "Sida 2, 6",
+          "Sida 6",
+          "Sida 3, 7",
+          "Sida 7",
+          "Sida 2, 9, 33",
+          "Sida 3, 9",
+          "Sida 2, 12",
+          "Sida 12",
+          "Sida 2, 32",
+          "Sida 32",
+          "Sida 2, 5",
+          "Sida 5",
+          "Sida 2, 5",
+          "Sida 2, 5",
+          "Sida 2, 9, 34",
+          "Sida 9",
+          "Sida 5",
+          "Sida 3",
+          "Sida 2, 5",
+          "Sida 2, 5"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "224005",
+        "eventTitle": "Q4 2024",
+        "eventDate": "2025-01-29T08:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/20d25-2025-01-29-06-58-21.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/2fde8-2025-01-29-09-46-11.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q4",
+        "fiscalYear": "2024",
+        "reportUrl": "https://files.quartr.com/reports/f4f12-2025-11-12-04-09-56.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1923,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q4",
+          "financialYear": 2024
+        },
+        "eventType": "Q4",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q4-2024-0f67d77f859b2d36/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q3",
+        "financialYear": 2024
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2024
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q3 2024 visade en minskad nettoomsättning med 12% till 117,0 miljarder kronor, främst drivet av lägre volymer och negativ valutapåverkan<sup>1</sup>. Det justerade rörelseresultatet minskade med 27% till 14,1 miljarder kronor, påverkat av lägre volymer och högre FoU-kostnader<sup>2</sup>.\nTrots detta förbättrades avkastningen på sysselsatt kapital i industriverksamheten till 38,3%<sup>3</sup>. Det operativa kassaflödet var positivt med 3,1 miljarder kronor, och den finansiella nettoställningen stärktes till 62,9 miljarder kronor<sup>4</sup>. Orderingången för lastbilar minskade med 8% på grund av makroekonomisk osäkerhet<sup>5</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten förbättrades till 38,3%<sup>6</sup> från 33,7%<sup>7</sup>, vilket indikerar effektivare kapitalanvändning<sup>8</sup>.",
+          "Den finansiella nettoställningen i Industriverksamheten stärktes med 3,6 miljarder kronor till 62,9 miljarder kronor<sup>9</sup>, drivet av positivt operativt kassaflöde och avyttringen av Arquus<sup>10</sup>.",
+          "Den justerade rörelsemarginalen minskade till 12,0%<sup>22</sup> från 14,4%<sup>23</sup>, vilket indikerar en försämrad lönsamhet<sup>24</sup>.",
+          "Det justerade rörelseresultatet sjönk med 27% till 14,1 miljarder kronor<sup>20</sup>, påverkat av lägre volymer, negativ mix och högre FoU-kostnader<sup>21</sup>.",
+          "Inkomstskatterna minskade till -3.500 Mkr<sup>15</sup> från -4.543 Mkr<sup>16</sup>, trots en högre skattesats<sup>17</sup>.",
+          "Nettoomsättningen minskade med 12% till 117,0 miljarder kronor<sup>18</sup>, främst på grund av lägre volymer och negativ valutapåverkan<sup>19</sup>.",
+          "Nettoorderingången för lastbilar minskade med 8% till 43.234 enheter<sup>28</sup>, vilket speglar en försiktighet bland kunder på grund av makroekonomisk osäkerhet<sup>29</sup>.",
+          "Operativt kassaflöde i Industriverksamheten var positivt med 3.069 Mkr<sup>11</sup>, delvis uppvägt av lägre uppbyggnad av rörelsekapital och minskade betalda inkomstskatter<sup>12</sup>.",
+          "Resultatet per aktie minskade till 4,93 kronor<sup>25</sup> från 6,93 kronor<sup>26</sup>, en nedgång på nästan 29%<sup>27</sup>.",
+          "Serviceförsäljningen ökade med 4%<sup>13</sup>, vilket bidrog till att hålla uppe omsättningen trots minskad fordonsförsäljning<sup>14</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, Sida 3, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 3, Sida 7",
+          "Sida 2, Sida 3",
+          "Sida 2",
+          "Sida 2",
+          "Sida 3",
+          "Sida 3, Sida 7",
+          "Sida 7",
+          "Sida 2, Sida 6",
+          "Sida 6",
+          "Sida 5",
+          "Sida 3, Sida 5",
+          "Sida 5",
+          "Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 3, Sida 5",
+          "Sida 2, Sida 8",
+          "Sida 5",
+          "Sida 2",
+          "Sida 2",
+          "Sida 2",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 10",
+          "Sida 3"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "115930",
+        "eventTitle": "Q3 2024",
+        "eventDate": "2024-10-18T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/e259e-2024-10-18-05-58-26.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/8777b-2024-10-18-08-13-33.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q3",
+        "fiscalYear": "2024",
+        "reportUrl": "https://files.quartr.com/reports/a73d7-2024-10-18-05-11-21.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1968,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2024
+        },
+        "eventType": "Q3",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q3-2024-d0a55a5a70c943a8/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q2",
+        "financialYear": 2024
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2024
+        },
+        "summary": "Volvokoncernen rapporterade en stabil nettoomsättning för Q2 2024, oförändrad justerat för valuta, men det justerade rörelseresultatet minskade till 19,4 miljarder kronor<sup>1</sup>. Detta berodde främst på lägre volymer och högre FoU-kostnader<sup>2</sup>. Trots detta ökade det rapporterade rörelseresultatet markant till 20,3 miljarder kronor<sup>3</sup>.\nAvkastningen på sysselsatt kapital förbättrades avsevärt till 41,3%<sup>4</sup>. Det operativa kassaflödet minskade dock till 9,1 miljarder kronor, påverkat av ökat rörelsekapital och utdelningar<sup>5</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten förbättrades avsevärt till 41,3% (30,2%)<sup>8</sup>, vilket visar på effektivare kapitalanvändning<sup>9</sup>.",
+          "Den finansiella nettoställningen i Industriverksamheten minskade till 59,3 miljarder kronor (88,7 miljarder kronor Q1 2024)<sup>20</sup>, huvudsakligen på grund av utdelning till aktieägare<sup>21</sup>.",
+          "Den justerade rörelsemarginalen minskade till 13,9% (15,4%)<sup>16</sup>, påverkat av lägre volymer och högre kostnader<sup>17</sup>.",
+          "Det justerade rörelseresultatet minskade till 19,446 Mkr (21,859 Mkr)<sup>14</sup>, främst på grund av lägre volymer och högre FoU-kostnader<sup>15</sup>.",
+          "Det operativa kassaflödet i Industriverksamheten minskade till 9,060 Mkr (12,553 Mkr)<sup>18</sup>, en effekt av ökat rörelsekapital och lägre uppbyggnad av leverantörsskulder<sup>19</sup>.",
+          "Det rapporterade rörelseresultatet ökade till 20,339 Mkr (14,589 Mkr)<sup>10</sup>, drivet av exkludering av negativa effekter från föregående år<sup>11</sup>.",
+          "Resultat per aktie ökade till 7,65 kronor (5,30)<sup>6</sup>, vilket indikerar förbättrad lönsamhet<sup>7</sup>.",
+          "Serviceomsättningen ökade med 5% justerat för valuta<sup>12</sup>, vilket bidrog positivt till nettoomsättningen<sup>13</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, Sida 5",
+          "Sida 3, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 6, Sida 7",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 3",
+          "Sida 2, Sida 5",
+          "Sida 2",
+          "Sida 3, Sida 5",
+          "Sida 3, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 6",
+          "Sida 6",
+          "Sida 3, Sida 7",
+          "Sida 7"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "115929",
+        "eventTitle": "Q2 2024",
+        "eventDate": "2024-07-18T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/8f023-2024-07-18-05-25-25.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/7fe75-2024-07-18-08-16-10.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q2",
+        "fiscalYear": "2024",
+        "reportUrl": "https://files.quartr.com/reports/f3f76-2024-07-18-05-34-21.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1880,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2024
+        },
+        "eventType": "Q2",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q2-2024-2c61c75fdee59601/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q1",
+        "financialYear": 2024
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2024
+        },
+        "summary": "Volvokoncernens Q1 2024 visade en stabil nettoomsättning, oförändrad justerat för valuta, trots lägre fordonsförsäljning<sup>1</sup>. Det justerade rörelseresultatet minskade något till 18,2 miljarder kronor, påverkat av lägre volymer och ökade kostnader<sup>2</sup>. Dock förbättrades det operativa kassaflödet och avkastningen på sysselsatt kapital avsevärt<sup>3</sup>. Lastbilsorderingången minskade på grund av normalisering av marknaden<sup>4</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten förbättrades till 37,7% från 30,3%<sup>7</sup>, vilket indikerar effektiv kapitalanvändning<sup>8</sup>.",
+          "Financial Services justerade rörelseresultat ökade till 1.009 Mkr från 871 Mkr<sup>13</sup>, drivet av lönsam tillväxt i kreditportföljen<sup>14</sup>.",
+          "Finansiell nettoställning i Industriverksamheten ökade till 88,7 miljarder kronor från 77,7 miljarder kronor<sup>11</sup>, främst drivet av positivt operativt kassaflöde<sup>12</sup>.",
+          "Justerad rörelsemarginal minskade till 13,8% från 14,0%<sup>17</sup>, i linje med det lägre justerade rörelseresultatet<sup>18</sup>.",
+          "Justerat rörelseresultat minskade med 2% till 18.159 Mkr<sup>15</sup>, påverkat av lägre volymer och ökade rörelsekostnader<sup>16</sup>.",
+          "Leveranserna av lastbilar minskade med 10% till 55.470 enheter<sup>21</sup>, vilket återspeglar lägre volymer<sup>22</sup>.",
+          "Nettoorderingången för lastbilar minskade med 19% till 48.701 enheter<sup>19</sup>, på grund av normalisering av marknaden och minskad produktionskapacitet i Europa<sup>20</sup>.",
+          "Operativt kassaflöde i Industriverksamheten ökade med 77,8% till 8,9 miljarder kronor (5,0)<sup>5</sup>, drivet av högre resultat och god lagerhantering<sup>6</sup>.",
+          "Resultat per aktie ökade till 6,92 kronor från 6,35 kronor<sup>9</sup>, vilket återspeglar en förbättrad nettovinst<sup>10</sup>.",
+          "Soliditeten minskade till 22,8% från 26,8%<sup>23</sup>, vilket indikerar en minskning i eget kapital relativt tillgångar<sup>24</sup>."
+        ],
+        "footnotes": [
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 2, Sida 3",
+          "Sida 3, Sida 9",
+          "Sida 2, Sida 6",
+          "Sida 6",
+          "Sida 2, Sida 3",
+          "Sida 3",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 7",
+          "Sida 7",
+          "Sida 2, Sida 16",
+          "Sida 16",
+          "Sida 2, Sida 5, Sida 8",
+          "Sida 5",
+          "Sida 2, Sida 5",
+          "Sida 5",
+          "Sida 2, Sida 9, Sida 10",
+          "Sida 3, Sida 9",
+          "Sida 2, Sida 9, Sida 10",
+          "Sida 9",
+          "Sida 7",
+          "Sida 7"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "115928",
+        "eventTitle": "Q1 2024",
+        "eventDate": "2024-04-17T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/3901f-2024-04-17-06-46-06.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/88b0f-2024-04-17-08-18-36.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q1",
+        "fiscalYear": "2024",
+        "reportUrl": "https://files.quartr.com/reports/e3dbb-2024-04-17-05-32-20.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 1738,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2024
+        },
+        "eventType": "Q1",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q1-2024-9c5d21becd1c0c95/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q4",
+        "financialYear": 2023
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q4",
+          "financialYear": 2023
+        },
+        "summary": "Volvokoncernen uppvisade stark finansiell utveckling under fjärde kvartalet och helåret 2023, drivet av ökad nettoomsättning och förbättrad lönsamhet<sup>1</sup>. Nettoomsättningen ökade med 10% i Q4 och 17% för helåret, främst genom prisrealisering och volymtillväxt<sup>2</sup>. Det justerade rörelseresultatet förbättrades avsevärt, vilket ledde till en högre rörelsemarginal och starkt operativt kassaflöde<sup>3</sup>.\nOrderingången påverkades dock negativt av en normalisering av efterfrågan och makroekonomisk svaghet<sup>4</sup>. Styrelsen föreslår en betydande utdelning<sup>5</sup>.",
+        "highlights": [
+          "Det justerade rörelseresultatet för helåret 2023 förbättrades med 54% till 77,6 miljarder kronor<sup>8</sup>, vilket resulterade i en justerad rörelsemarginal på 14,0%<sup>9</sup>.",
+          "Det justerade rörelseresultatet i Q4 2023 påverkades negativt av kostnader relaterade till en strejk hos Mack Trucks och lägre resultat från joint ventures<sup>22</sup>.",
+          "Det operativa kassaflödet i Industriverksamheten ökade med 29,7% för helåret 2023 till 45,8 miljarder kronor<sup>10</sup>, främst på grund av det förbättrade rörelseresultatet<sup>11</sup>.",
+          "Leveranserna av anläggningsmaskiner minskade med 27% i Q4 2023 till 15 351 enheter<sup>20</sup>, påverkat av försvagad efterfrågan i Kina och Europa samt avmattning i Brasilien<sup>21</sup>.",
+          "Nettoomsättningen för helåret 2023 ökade med 17% till 552,8 miljarder kronor<sup>6</sup>, drivet av prisrealisering och volymtillväxt<sup>7</sup>.",
+          "Nettoorderingången för anläggningsmaskiner minskade med 26% i Q4 2023 till 12 907 enheter<sup>18</sup>, främst på grund av lägre efterfrågan i Kina och försiktighet i Europa<sup>19</sup>.",
+          "Nettoorderingången för lastbilar minskade med 9% i Q4 2023 till 49 347 enheter<sup>16</sup>, till följd av en normalisering av efterfrågan och en svagare makroekonomi<sup>17</sup>.",
+          "Resultatet per aktie för helåret 2023 ökade med 52,3% till 24,50 kronor<sup>12</sup>, vilket återspeglar den förbättrade lönsamheten<sup>13</sup>.",
+          "Styrelsen föreslår en total utdelning om 18,00 kronor per aktie för helåret 2023<sup>14</sup>, en ökning från 7,00 kronor föregående år<sup>15</sup>.",
+          "Volvo Pentas justerade rörelsemarginal sjönk från 9,7% till 7,3% i Q4 2023<sup>23</sup>, påverkad av ökade material- och tillverkningskostnader<sup>24</sup>."
+        ],
+        "footnotes": [
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Tabell: Mkr där ej annat anges, Nettoomsättning; Sida 4, Finansiell sammanfattning, Nettoomsättning; Sida 3, Koncernchefens kommentar",
+          "Sida 2, Tabell: Mkr där ej annat anges, Justerat rörelseresultat och Operativt kassaflöde i Industriverksamheten",
+          "Sida 3, Koncernchefens kommentar; Sida 11, Anläggningsmaskiner, Orderingång och leveranser",
+          "Sida 2, Tabell: Mkr där ej annat anges, Helår, Styrelsen föreslår",
+          "Sida 2, Tabell: Mkr där ej annat anges, Nettoomsättning, Helår 2023",
+          "Sida 3, Koncernchefens kommentar; Sida 4, Finansiell sammanfattning, Nettoomsättning",
+          "Sida 2, Tabell: Mkr där ej annat anges, Justerat rörelseresultat, Helår 2023",
+          "Sida 2, Tabell: Mkr där ej annat anges, Justerad rörelsemarginal, %, Helår 2023",
+          "Sida 2, Tabell: Mkr där ej annat anges, Operativt kassaflöde i Industriverksamheten, Helår 2023",
+          "Sida 5, Operativt kassaflöde i Industriverksamheten",
+          "Sida 2, Tabell: Mkr där ej annat anges, Resultat per aktie, kronor, Helår 2023",
+          "Sida 2, Tabell: Mkr där ej annat anges, Periodens resultat, Helår 2023",
+          "Sida 2, Tabell: Mkr där ej annat anges, Helår, Styrelsen föreslår",
+          "Sida 30, Förslag till ordinarie utdelning",
+          "Sida 2, Tabell: Mkr där ej annat anges, Nettoorderingång, antal lastbilar, Fjärde kvartalet 2023",
+          "Sida 3, Koncernchefens kommentar; Sida 8, Lastbilar, Marknadsutveckling",
+          "Sida 2, Tabell: Mkr där ej annat anges, Nettoorderingång, antal anläggningsmaskiner, Fjärde kvartalet 2023",
+          "Sida 11, Anläggningsmaskiner, Orderingång och leveranser",
+          "Sida 2, Tabell: Mkr där ej annat anges, Leveranser, antal anläggningsmaskiner, Fjärde kvartalet 2023",
+          "Sida 11, Anläggningsmaskiner, Orderingång och leveranser",
+          "Sida 4, Finansiell sammanfattning, Rörelseresultat",
+          "Sida 14, Volvo Penta, Tabell: Justerad rörelsemarginal, %, Fjärde kvartalet 2023",
+          "Sida 14, Volvo Penta, Nettoomsättning och rörelseresultat"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "85986",
+        "eventTitle": "Q4 2023",
+        "eventDate": "2024-01-26T08:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/daf0f-2024-01-26-06-52-49.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/0068c-2024-01-26-09-26-24.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q4",
+        "fiscalYear": "2023",
+        "reportUrl": "https://files.quartr.com/reports/88d63-2024-01-26-06-36-22.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 2350,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q4",
+          "financialYear": 2023
+        },
+        "eventType": "Q4",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q4-2023-47d78e68a596337e/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q3",
+        "financialYear": 2023
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2023
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q3 2023 visar en stark förbättring, drivet av ökad nettoomsättning och förbättrade marginaler<sup>1</sup>. Nettoomsättningen ökade med 15% till 132,4 miljarder kronor, med en justerad rörelsemarginal på 14,4%<sup>2</sup>. Detta återspeglar framgångsrik prisrealisering som motverkat kostnadsinflation<sup>3</sup>.\nDock minskade det operativa kassaflödet i industriverksamheten till 5,6 miljarder kronor, främst på grund av en uppbyggnad av rörelsekapital<sup>4</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten ökade till 33,7% (27,4%)<sup>11</sup>, vilket visar på effektiv kapitalanvändning<sup>12</sup>.",
+          "Bruttomarginalen förbättrades till 27,5% (23,8%)<sup>13</sup>, vilket återspeglar framgångsrik prisrealisering<sup>14</sup>.",
+          "Justerat rörelseresultat förbättrades avsevärt till 19.114 Mkr (11.869 Mkr)<sup>7</sup>, vilket resulterade i en justerad rörelsemarginal på 14,4% (10,3%)<sup>8</sup>.",
+          "Nettoomsättningen ökade med 15% till 132,4 miljarder kronor (114,9 Mkr)<sup>5</sup>, drivet av stark försäljning i nästan samtliga regioner<sup>6</sup>.",
+          "Nettoorderingången för anläggningsmaskiner minskade med 27% till 10.288 enheter (14.018)<sup>19</sup>, drivet av lägre efterfrågan i Europa och Kina<sup>20</sup>.",
+          "Nettoorderingången för lastbilar minskade med 27% till 47.202 fordon (64.689)<sup>17</sup>, vilket återspeglar en gradvis normalisering av efterfrågan<sup>18</sup>.",
+          "Operativt kassaflöde i Industriverksamheten minskade till 5.609 Mkr (14.611 Mkr)<sup>15</sup>, främst på grund av en högre uppbyggnad av rörelsekapital<sup>16</sup>.",
+          "Resultat per aktie ökade till 6,93 kronor (4,24 kronor)<sup>9</sup>, vilket indikerar förbättrad lönsamhet<sup>10</sup>.",
+          "Rörelseresultatet påverkades negativt av en förlust på 794 Mkr från försäljningen av koncernens ryska enheter<sup>21</sup>."
+        ],
+        "footnotes": [
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 23, tabell 'Nyckeltal, Volvokoncernen, %'",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, tabell 'Mkr där ej annat anges'",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det tredje kvartalet i sammandrag"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "63052",
+        "eventTitle": "Q3 2023",
+        "eventDate": "2023-10-18T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/9a8e4-2023-10-18-06-57-26.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/255cb-2023-10-18-08-31-12.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q3",
+        "fiscalYear": "2023",
+        "reportUrl": "https://files.quartr.com/reports/133b1-2023-10-18-05-21-20.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 2286,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q3",
+          "financialYear": 2023
+        },
+        "eventType": "Q3",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q3-2023-8f63ff39a79566f4/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q2",
+        "financialYear": 2023
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2023
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q2 2023 visade stark tillväxt och förbättrad lönsamhet<sup>1</sup>. Nettoomsättningen ökade med 18% till 140,8 miljarder kronor, drivet av försäljningsökningar inom alla affärsområden<sup>2</sup>.\nDet justerade rörelseresultatet förbättrades avsevärt till 21,7 miljarder kronor, främst genom prisrealisering och fördelaktig produktmix<sup>3</sup>. Operativt kassaflöde var starkt, men orderingången minskade för lastbilar och anläggningsmaskiner på grund av restriktiv orderläggning och försvagad efterfrågan<sup>4</sup>.",
+        "highlights": [
+          "Avkastningen på sysselsatt kapital i Industriverksamheten steg till 30,2% från 26,8%<sup>13</sup>, vilket indikerar förbättrad kapitaleffektivitet<sup>14</sup>.",
+          "Den justerade rörelsemarginalen förbättrades till 15,4% från 11,6%<sup>9</sup>, vilket återspeglar förbättrad lönsamhet<sup>10</sup>.",
+          "Det justerade rörelseresultatet förbättrades avsevärt med 8,0 miljarder kronor till 21,7 miljarder kronor<sup>7</sup>, främst genom prisrealisering och fördelaktig varumärkes- och produktmix<sup>8</sup>.",
+          "Det operativa kassaflödet i Industriverksamheten ökade kraftigt till 12,553 Mkr från 7,199 Mkr<sup>11</sup>, främst drivet av förbättrad intjäning<sup>12</sup>.",
+          "Det rapporterade rörelseresultatet påverkades negativt av en avsättning för omstruktureringskostnader i Nova Bus (1,270 Mkr) och kostnader relaterade till EU-kommissionens förlikningsbeslut (6,000 Mkr)<sup>19</sup>.",
+          "Högre material- och FoU-kostnader samt lägre produktionseffektivitet motverkade delvis det förbättrade justerade rörelseresultatet<sup>20</sup>.",
+          "Nettoomsättningen ökade med 18% till 140,8 miljarder kronor<sup>5</sup>, drivet av försäljningsökningar inom alla affärsområden och i nästan samtliga regioner<sup>6</sup>.",
+          "Nettoorderingången för anläggningsmaskiner sjönk med 41% till 12,421 enheter<sup>17</sup>, påverkad av försvagad efterfrågan på vissa marknader och restriktiv orderläggning<sup>18</sup>.",
+          "Nettoorderingången för lastbilar minskade med 10% till 48,308 enheter<sup>15</sup>, till följd av fortsatt restriktiv orderläggning och försiktigare kunder<sup>16</sup>."
+        ],
+        "footnotes": [
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det andra kvartalet i sammandrag; Sida 4, Finansiell sammanfattning",
+          "Sida 3, Koncernchefens kommentar; Sida 4, Finansiell sammanfattning",
+          "Sida 2, Det andra kvartalet i sammandrag; Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 4, Finansiell sammanfattning",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 4, Finansiell sammanfattning",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 5, Operativt kassaflöde i Industriverksamheten",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 3, Koncernchefens kommentar",
+          "Sida 2, Det andra kvartalet i sammandrag",
+          "Sida 4, Finansiell sammanfattning"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "50389",
+        "eventTitle": "Q2 2023",
+        "eventDate": "2023-07-19T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/26ad0-2023-07-19-11-42-05.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/live_f_Volvo_Q2_2023.NQQND7OCSGV4_normalized.mp3?ref=QXZhbnph",
+        "fiscalPeriod": "Q2",
+        "fiscalYear": "2023",
+        "reportUrl": "https://files.quartr.com/reports/ed8a5-2023-07-19-05-48-28.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 2379,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q2",
+          "financialYear": 2023
+        },
+        "eventType": "Q2",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/conference-calls/volvo-q2-2023-683a3a6612123ad7/1.png?ref=QXZhbnph"
+      }
+    },
+    {
+      "reportPeriodAndYear": {
+        "reportPeriod": "Q1",
+        "financialYear": 2023
+      },
+      "companyReportSummary": {
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2023
+        },
+        "summary": "Volvokoncernens finansiella resultat för Q1 2023 uppvisade stark tillväxt, med nettoomsättningen som ökade med 25% till 131,4 miljarder kronor<sup>1</sup>. Detta drevs av ökad försäljning i alla affärsområden och regioner, samt en stark efterfrågan på förnyelse av åldrande flottor<sup>2</sup>. Det justerade rörelseresultatet förbättrades avsevärt till 18,4 miljarder kronor, motsvarande en marginal på 14,0%<sup>3</sup>. Operativt kassaflöde förbättrades markant till 5,0 miljarder kronor<sup>4</sup>. Dock påverkades lönsamheten av högre material- och FoU-kostnader<sup>5</sup>.",
+        "highlights": [
+          "En negativ effekt på 1,3 miljarder kronor relaterad till omstruktureringskostnader i Bussar påverkade det justerade rörelseresultatet<sup>18</sup>.",
+          "Financial Services justerade rörelseresultat minskade något till 871 Mkr<sup>21</sup>, påverkat av en minskad marginal mellan in- och utlåningsräntor<sup>22</sup>.",
+          "Inkomstskatterna ökade till 3,863 Mkr<sup>19</sup>, med en högre skattesats på 23% jämfört med föregående år<sup>20</sup>.",
+          "Justerat rörelseresultat förbättrades med 45% till 18,4 miljarder kronor<sup>8</sup>, vilket resulterade i en justerad rörelsemarginal på 14,0%<sup>9</sup>, främst på grund av prisrealisering och fördelaktig produktmix<sup>10</sup>.",
+          "Nettoomsättningen ökade med 25% till 131,4 miljarder kronor<sup>6</sup>, drivet av ökad försäljning i alla affärsområden och regioner<sup>7</sup>.",
+          "Nettoorderingången för anläggningsmaskiner minskade med 35%<sup>23</sup>, främst på grund av låg orderingång i Kina efter förköp och mer avvaktande kunder i Europa<sup>24</sup>.",
+          "Nettoorderingången för lastbilar ökade med 32% till 60 040 enheter<sup>15</sup>, drivet av fortsatt uppdämt behov av att ersätta åldrande flottor<sup>16</sup>.",
+          "Operativt kassaflöde i industriverksamheten vände från -5,4 miljarder kronor till 5,0 miljarder kronor<sup>11</sup>, främst tack vare en lägre säsongsmässig uppbyggnad av rörelsekapital<sup>12</sup>.",
+          "Resultat per aktie ökade med 84% till 6,35 kronor<sup>13</sup>, vilket återspeglar det förbättrade periodens resultat<sup>14</sup>.",
+          "Rörelsekostnaderna ökade på grund av högre material-, forsknings- och utvecklingskostnader samt försäljningskostnader<sup>17</sup>."
+        ],
+        "footnotes": [
+          "Sida 2",
+          "Sida 3",
+          "Sida 2",
+          "Sida 2",
+          "Sida 4",
+          "Sida 2",
+          "Sida 3",
+          "Sida 7",
+          "Sida 2",
+          "Sida 4",
+          "Sida 2",
+          "Sida 5",
+          "Sida 2",
+          "Sida 5",
+          "Sida 2",
+          "Sida 3",
+          "Sida 4",
+          "Sida 2",
+          "Sida 4",
+          "Sida 5",
+          "Sida 15",
+          "Sida 15",
+          "Sida 11",
+          "Sida 11"
+        ]
+      },
+      "earningsCallEvent": {
+        "eventId": "36439",
+        "eventTitle": "Q1 2023",
+        "eventDate": "2023-04-20T07:00:00Z",
+        "pdfUrl": "https://files.quartr.com/conference-calls/02d2c-2023-04-20-05-15-40.pdf?ref=QXZhbnph",
+        "audioUrl": "https://files.quartr.com/audio-files/811fe-2023-04-20-08-35-20.mpeg?ref=QXZhbnph",
+        "fiscalPeriod": "Q1",
+        "fiscalYear": "2023",
+        "reportUrl": "https://files.quartr.com/reports/e51dc-2023-04-20-05-21-23.pdf?ref=QXZhbnph",
+        "qnaTimestamp": 2132,
+        "reportPeriodAndYear": {
+          "reportPeriod": "Q1",
+          "financialYear": 2023
+        },
+        "eventType": "Q1",
+        "secondaryEventType": "Earnings call",
+        "slidesPreviewUrl": "https://cdn.quartr.com/images/reports/02d2c-2023-04-20-05-15-40.pdf/1.png?ref=QXZhbnph"
+      }
+    }
+  ]
+}
