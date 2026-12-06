@@ -33,7 +33,7 @@ export default function Results({ result }: { result: AnalyzeResponse }) {
   return (
     <div className="space-y-8">
       <StockHeader data={data} />
-      <ValuationSummary data={data} valuation={valuation} assumptions={assumptions} adjusted={adjusted} />
+      <ValuationSummary data={data} valuation={valuation} adjusted={adjusted} peersPending={false} />
       <SensitivityPanel
         data={data}
         assumptions={assumptions}

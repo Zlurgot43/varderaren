@@ -35,7 +35,10 @@ export interface FinancialData {
   epsTtm?: number;
   revenuePerShare?: number;
   ebitdaTtm?: number;
+  /** Operating cash flow minus capital expenditure: after interest, so the equity holders' view. */
   fcfTtm?: number;
+  /** Interest expense, as a positive number. */
+  interestExpense?: number;
 
   bookValuePerShare?: number;
   totalDebt?: number;
@@ -71,6 +74,7 @@ export interface YearlyFinancials {
   eps?: number;
   fcf?: number;
   operatingCashFlow?: number;
+  interestExpense?: number;
   totalDebt?: number;
   totalCash?: number;
   totalEquity?: number;
@@ -109,6 +113,8 @@ export interface ModelResult {
   referenceReason?: string;
   /** The inputs behind the value, in plain language. */
   inputsNote?: string;
+  /** The calculation with the actual numbers filled in, one step per line. */
+  calculation?: string[];
   baseWeight: number;
   /** Share of the consensus after excluded and reference models are dropped. */
   normalizedWeight: number;
@@ -119,6 +125,27 @@ export interface ConsensusResult {
   upsidePct: number | null;
   signal: Signal | null;
   includedModels: ModelId[];
+  /** Lowest and highest value among the weighted models: how much they disagree. */
+  range: { low: number; high: number } | null;
+}
+
+/**
+ * Which set of weights applies. Banks and insurers ("bank") and property and
+ * investment companies ("netAssetValue") are valued mainly on book value.
+ */
+export type SectorProfileId = "general" | "technology" | "bank" | "netAssetValue";
+
+/** The reverse DCF, translated into what the share price assumes about earnings. */
+export interface MarketExpectation {
+  eps: number;
+  /** Year-1 EPS growth at which the EPS DCF equals the share price. */
+  impliedNearTerm: number;
+  /** That growth path as one compound annual rate over the forecast horizon, and the EPS it ends at. */
+  impliedCagr: number;
+  impliedEps: number;
+  /** The same for the growth the models assume. */
+  modelCagr: number;
+  modelEps: number;
 }
 
 export interface GrowthEstimate {
@@ -138,10 +165,11 @@ export interface ValuationResult {
   models: ModelResult[];
   consensus: ConsensusResult;
   capital: CostOfCapital;
+  profile: { id: SectorProfileId; note?: string };
   /** The near-term EPS growth the models assume; null without positive earnings. */
   epsGrowth: GrowthEstimate | null;
-  /** Reverse DCF: the near-term EPS growth at which the EPS-based DCF equals the current price. */
-  impliedEpsGrowth: number | null;
+  /** Null without a share price, positive earnings, or growth that creates value. */
+  expectation: MarketExpectation | null;
 }
 
 export interface PeerCompany {

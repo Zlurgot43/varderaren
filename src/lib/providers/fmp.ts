@@ -78,6 +78,7 @@ interface FmpIncomeStatement {
   epsDiluted?: number;
   incomeTaxExpense?: number;
   incomeBeforeTax?: number;
+  interestExpense?: number;
 }
 
 interface FmpBalanceSheet {
@@ -286,6 +287,7 @@ export async function fetchFmpData(ticker: string): Promise<FinancialData> {
     revenuePerShare: inc?.revenue != null && sharesOutstanding ? inc.revenue / sharesOutstanding : undefined,
     ebitdaTtm: inc?.ebitda,
     fcfTtm: freeCashFlow(cf),
+    interestExpense: inc?.interestExpense != null ? Math.abs(inc.interestExpense) : undefined,
 
     bookValuePerShare: equity != null && sharesOutstanding ? equity / sharesOutstanding : undefined,
     totalDebt: totalDebt(bs),

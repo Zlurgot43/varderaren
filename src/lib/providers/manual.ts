@@ -52,6 +52,7 @@ export function buildManualFinancialData(extracted: ExtractedCompanyData, compan
     revenuePerShare: perShare(latest.revenue),
     ebitdaTtm: latest.ebitda,
     fcfTtm: latest.fcf,
+    interestExpense: latest.interestExpense,
 
     bookValuePerShare: perShare(latest.totalEquity),
     totalDebt: latest.totalDebt,

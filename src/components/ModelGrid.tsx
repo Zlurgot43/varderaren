@@ -1,5 +1,5 @@
 import type { ModelResult } from "@/lib/types";
-import { formatCurrency, formatPercent, formatPlainPercent } from "@/lib/format";
+import { formatPercent, formatPlainPercent, formatValue } from "@/lib/format";
 import { Card, SectionHeading, SignalBadge, changeTone } from "@/components/ui";
 
 function ModelCard({ model, currency, hasMarketPrice }: { model: ModelResult; currency: string; hasMarketPrice: boolean }) {
@@ -18,7 +18,7 @@ function ModelCard({ model, currency, hasMarketPrice }: { model: ModelResult; cu
       <div className="flex items-end justify-between gap-3">
         <div>
           <p className="text-xs text-faint">{hasMarketPrice ? "Riktkurs" : "Värde per aktie"}</p>
-          <p className="num text-xl font-semibold">{formatCurrency(model.fairValue, currency)}</p>
+          <p className="num text-xl font-semibold">{formatValue(model.fairValue, currency)}</p>
         </div>
         {model.upsidePct != null && (
           <p className={`num text-sm font-medium ${changeTone(model.upsidePct)}`}>{formatPercent(model.upsidePct)}</p>
@@ -28,6 +28,16 @@ function ModelCard({ model, currency, hasMarketPrice }: { model: ModelResult; cu
       <p className="text-sm leading-relaxed text-muted">{model.methodology}</p>
       {model.inputsNote && <p className="text-xs leading-relaxed text-faint">{model.inputsNote}</p>}
       {model.referenceReason && <p className="text-xs leading-relaxed text-faint">{model.referenceReason}</p>}
+      {model.calculation && (
+        <details className="group text-xs">
+          <summary className="cursor-pointer font-medium text-accent select-none">Visa uträkning</summary>
+          <ol className="num mt-2 list-decimal space-y-1 rounded-lg bg-sunken py-2.5 pr-3 pl-7 leading-relaxed text-muted">
+            {model.calculation.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </details>
+      )}
     </Card>
   );
 }

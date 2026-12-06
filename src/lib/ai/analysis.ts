@@ -52,7 +52,7 @@ export async function generateAnalysis(
     })
     .join("\n");
 
-  const { consensus, capital, epsGrowth, impliedEpsGrowth } = valuation;
+  const { consensus, capital, epsGrowth, expectation, profile } = valuation;
   const lines = [
     `Bolag: ${data.companyName}${data.ticker ? ` (${data.ticker})` : ""}`,
     `Sektor: ${[data.sector, data.industry].filter(Boolean).join(" / ") || "okänd"}`,
@@ -62,15 +62,16 @@ export async function generateAnalysis(
     listed && data.marketCap ? `Marknadsvärde: ${formatNumber(data.marketCap / 1e9)} miljarder ${data.currency}` : null,
     `ROE: ${pct(data.roe)}. Nettomarginal: ${pct(data.netMargin)}. Beta: ${formatNumber(data.beta, 2)}.`,
     `Avkastningskrav på eget kapital: ${pct(capital.costOfEquity)}. WACC: ${pct(capital.wacc)}. Riskfri ränta: ${pct(assumptions.riskFreeRate)}.`,
-    epsGrowth ? `Antagen vinsttillväxt år 1: ${pct(epsGrowth.rate)} (${epsGrowth.source}), avtar mot ${pct(assumptions.terminalGrowth)} över tio år.` : null,
-    impliedEpsGrowth != null
-      ? `Omvänd DCF: dagens kurs motsvarar en vinsttillväxt år 1 på ${pct(impliedEpsGrowth)} med samma avtagande förlopp.`
+    epsGrowth ? `Antagen vinsttillväxt år 1: ${pct(epsGrowth.rate)} (${epsGrowth.source}), avtar mot ${pct(assumptions.terminalGrowth)}.` : null,
+    expectation
+      ? `Omvänd DCF: dagens kurs förutsätter att vinsten per aktie växer i snitt ${pct(expectation.impliedCagr)} per år i tio år (från ${money(expectation.eps)} till ${money(expectation.impliedEps)}). Modellerna räknar med i snitt ${pct(expectation.modelCagr)} per år.`
       : null,
+    profile.note ? `Bolagstyp: ${profile.note}` : null,
     "",
     "Värderingsmodeller:",
     models,
     "",
-    `Viktad konsensus: ${money(consensus.fairValue)}${listed ? ` (${formatPercent(consensus.upsidePct)} mot kursen)` : ""}, baserad på ${consensus.includedModels.length} modeller.`,
+    `Viktad konsensus: ${money(consensus.fairValue)}${listed ? ` (${formatPercent(consensus.upsidePct)} mot kursen)` : ""}, baserad på ${consensus.includedModels.length} modeller${consensus.range ? `, som spänner ${money(consensus.range.low)}–${money(consensus.range.high)}` : ""}.`,
   ];
 
   return structuredGenerate({

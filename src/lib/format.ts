@@ -31,6 +31,16 @@ export function formatCurrency(value: number | null | undefined, currency: strin
   }
 }
 
+/**
+ * A value per share at the precision a valuation can support: whole units
+ * from 100 up ("1 234 kr", "345 kr"), then one or two decimals.
+ */
+export function formatValue(value: number | null | undefined, currency: string): string {
+  if (!isFiniteNumber(value)) return MISSING;
+  const abs = Math.abs(value);
+  return formatCurrency(value, currency, abs >= 100 ? 0 : abs >= 10 ? 1 : 2);
+}
+
 export function formatNumber(value: number | null | undefined, digits = 1): string {
   if (!isFiniteNumber(value)) return MISSING;
   return formatter({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);

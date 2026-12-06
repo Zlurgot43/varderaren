@@ -24,8 +24,8 @@ export const MARKET_DEFAULTS: Record<Market, ValuationAssumptions> = {
     market: "SE",
     riskFreeRate: 0.03,
     riskFreeSource: "schablon (10-årig svensk statsobligation, dec 2026)",
-    equityRiskPremium: 0.059,
-    equityRiskPremiumSource: "PwC Riskpremiestudien 2025",
+    equityRiskPremium: 0.057,
+    equityRiskPremiumSource: "PwC Riskpremiestudien 2026",
     terminalGrowth: 0.02,
     debtSpread: 0.015,
     aaaSpread: 0.006,
@@ -47,6 +47,11 @@ export function costOfEquity(assumptions: ValuationAssumptions, beta: number | u
   return assumptions.riskFreeRate + b * assumptions.equityRiskPremium;
 }
 
+/** The company's own effective tax rate where reported (bounded to 0–50 %), otherwise the statutory rate. */
+export function taxRate(data: FinancialData, assumptions: ValuationAssumptions): number {
+  return data.effectiveTaxRate != null ? clamp(data.effectiveTaxRate, 0, 0.5) : assumptions.statutoryTaxRate;
+}
+
 /** Floor for a discount rate shifted down by the sensitivity slider. */
 const MIN_RATE = 0.001;
 
@@ -65,8 +70,7 @@ export function costOfCapital(data: FinancialData, assumptions: ValuationAssumpt
   let equityOnly = true;
   if (totalDebt != null && isPositive(marketCap)) {
     const debt = Math.max(totalDebt, 0);
-    const taxRate = data.effectiveTaxRate != null ? clamp(data.effectiveTaxRate, 0, 0.5) : assumptions.statutoryTaxRate;
-    const kdAfterTax = (assumptions.riskFreeRate + assumptions.debtSpread) * (1 - taxRate);
+    const kdAfterTax = (assumptions.riskFreeRate + assumptions.debtSpread) * (1 - taxRate(data, assumptions));
     wacc = (marketCap * ke + debt * kdAfterTax) / (marketCap + debt);
     equityOnly = false;
   }
