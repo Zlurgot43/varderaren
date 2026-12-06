@@ -78,7 +78,7 @@ This is an educational tool, not financial advice.
 
 ## Getting started
 
-Requires Node.js 20 or later.
+Requires Node.js 22 or later.
 
 ```bash
 npm install
