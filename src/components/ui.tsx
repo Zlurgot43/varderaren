@@ -29,6 +29,16 @@ export function SignalBadge({ signal }: { signal: Signal | null }) {
   );
 }
 
+/** A short placeholder line with a spinner, for parts of the page still loading. */
+export function Pending({ children }: { children: ReactNode }) {
+  return (
+    <div role="status" className="flex items-center gap-2 rounded-xl border border-dashed px-5 py-4 text-sm text-muted">
+      <span className="size-4 shrink-0 animate-spin rounded-full border-2 border-line-strong border-t-accent" aria-hidden="true" />
+      {children}
+    </div>
+  );
+}
+
 /** Text color for a signed change: green up, red down. */
 export function changeTone(value: number | null | undefined): string {
   if (value == null || value === 0) return "text-muted";

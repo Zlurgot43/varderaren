@@ -1,0 +1,177 @@
+{
+  "recordedAt": "2026-12-06",
+  "data": {
+    "ticker": "AAPL",
+    "companyName": "Apple Inc.",
+    "market": "US",
+    "currency": "USD",
+    "sector": "Technology",
+    "industry": "Consumer Electronics",
+    "price": 345.87,
+    "hasMarketPrice": true,
+    "priceChangePct": -0.28254605,
+    "marketCap": 5026252014000,
+    "sharesOutstanding": 14532200000,
+    "beta": 1.071,
+    "epsTtm": 8.98,
+    "revenuePerShare": 32.9498630627159,
+    "ebitdaTtm": 172660000000,
+    "fcfTtm": 136056000000,
+    "interestExpense": 0,
+    "bookValuePerShare": 7.713422606350036,
+    "totalDebt": 80111000000,
+    "totalCash": 56722000000,
+    "roe": 1.17915480895328,
+    "netMargin": 0.27603511864236874,
+    "payoutRatio": 0.11894079818422545,
+    "effectiveTaxRate": 0.169947939235228,
+    "revenueGrowth": 0.07406633232175852,
+    "epsGrowth": 0.11365067251740912,
+    "ebitdaGrowth": 0.09658084771860675,
+    "fcfGrowth": 0.09658084771860675,
+    "growthBasis": {
+      "revenueGrowth": "analytikerprognos",
+      "epsGrowth": "analytikerprognos",
+      "ebitdaGrowth": "analytikerprognos",
+      "fcfGrowth": "analytikerprognos för EBITDA"
+    },
+    "analystPriceTarget": {
+      "low": 245,
+      "high": 400,
+      "median": 352.5
+    },
+    "history": [
+      {
+        "fiscalYear": "2022",
+        "revenue": 394328000000,
+        "ebitda": 133138000000,
+        "netIncome": 99803000000,
+        "eps": 6.11,
+        "fcf": 111443000000,
+        "operatingCashFlow": 122151000000
+      },
+      {
+        "fiscalYear": "2023",
+        "revenue": 383285000000,
+        "ebitda": 129188000000,
+        "netIncome": 96995000000,
+        "eps": 6.13,
+        "fcf": 99584000000,
+        "operatingCashFlow": 110543000000
+      },
+      {
+        "fiscalYear": "2024",
+        "revenue": 391035000000,
+        "ebitda": 134930000000,
+        "netIncome": 93736000000,
+        "eps": 6.08,
+        "fcf": 108807000000,
+        "operatingCashFlow": 118254000000
+      },
+      {
+        "fiscalYear": "2025",
+        "revenue": 416161000000,
+        "ebitda": 144427000000,
+        "netIncome": 112010000000,
+        "eps": 7.46,
+        "fcf": 98767000000,
+        "operatingCashFlow": 111482000000
+      },
+      {
+        "fiscalYear": "2026",
+        "revenue": 478834000000,
+        "ebitda": 172660000000,
+        "netIncome": 132175000000,
+        "eps": 8.98,
+        "fcf": 136056000000,
+        "operatingCashFlow": 145097000000
+      }
+    ],
+    "dataQuality": {
+      "source": "Financial Modeling Prep, realtidskurs från Twelve Data",
+      "notes": []
+    }
+  },
+  "assumptions": {
+    "market": "US",
+    "riskFreeRate": 0.0542,
+    "riskFreeSource": "20-årig amerikansk statsobligation, 2026-12-04",
+    "equityRiskPremium": 0.05,
+    "equityRiskPremiumSource": "Kroll, rekommendation sep 2026",
+    "terminalGrowth": 0.025,
+    "debtSpread": 0.015,
+    "aaaSpread": 0.006,
+    "statutoryTaxRate": 0.21
+  },
+  "peers": [
+    {
+      "ticker": "HPQ",
+      "name": "HP Inc.",
+      "rationale": "Direkt konkurrent inom konsumentelektronik som persondatorer och tillbehör.",
+      "resolved": true,
+      "pe": 11.931818181818182,
+      "evEbitda": null,
+      "ps": 0.46269095182138664
+    },
+    {
+      "ticker": "DELL",
+      "name": "Dell Technologies Inc.",
+      "rationale": "Tillverkar hårdvara och konsumentelektronik såsom bärbara datorer och skärmar.",
+      "resolved": true,
+      "pe": 20.36525229357798,
+      "evEbitda": null,
+      "ps": 1.5033650793650795
+    },
+    {
+      "ticker": "GARMN",
+      "name": "Garmin Ltd.",
+      "rationale": "Konkurrerar direkt inom bärbar teknik och smartklockor (wearables).",
+      "resolved": false,
+      "unresolvedReason": "GARMN ingår inte i Financial Modeling Prep:s gratisnivå."
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corporation",
+      "rationale": "Konkurrerar inom operativsystem, hårdvara (Surface) och digitala ekosystemtjänster.",
+      "resolved": true,
+      "pe": 25.069637883008358,
+      "evEbitda": 16.35392807405587,
+      "ps": 10.070502562989883
+    },
+    {
+      "ticker": "SONY",
+      "name": "Sony Group Corporation",
+      "rationale": "Globalt konsumentelektronikbolag med stark närvaro inom premiumhårdvara och underhållningstjänster.",
+      "resolved": false,
+      "unresolvedReason": "SONY redovisar i JPY men handlas i USD. Valutaomräkning stöds inte, så bolaget kan inte värderas."
+    },
+    {
+      "ticker": "LOGI",
+      "name": "Logitech International S.A.",
+      "rationale": "Tillverkar tillbehör och kringenheter för datorer och konsumentelektronik.",
+      "resolved": true,
+      "pe": 17.601785714285715,
+      "evEbitda": null,
+      "ps": 2.8300315819695663
+    }
+  ],
+  "analysis": {
+    "summary": "Apple Inc. handlas för närvarande till 345,87 US$, vilket är avsevärt högre än det viktade konsensusvärdet på 155,50 US$ (-55,0 % mot kursen). Bolaget uppvisar mycket starka lönsamhetsmått med en ROE på 117,9 % och en nettomarginal på 27,6 %. Dagens aktiekurs återspeglar dock höga marknadsförväntningar; en omvänd DCF visar att nuvarande pris kräver en genomsnittlig vinsttillväxt per aktie på 17,4 % per år i tio år, medan värderingsmodellerna bygger på en mer dämpad tillväxt på i snitt 5,4 % per år.",
+    "strengths": [
+      "Exceptionellt hög avkastning på eget kapital (ROE) på 117,9 %.",
+      "Stark nettomarginal på 27,6 % vilket visar på hög lönsamhet.",
+      "Hög tillväxt i vinst per aktie på 11,4 % år 1 enligt analytikerprognos."
+    ],
+    "risks": [
+      "Aktiekursen på 345,87 US$ ligger betydligt över samtliga värderingsmodellers estimat.",
+      "Den omvända DCF-analysen indikerar höga marknadsförväntningar om 17,4 % årlig vinsttillväxt i 10 år.",
+      "Ett relativt högt avkastningskrav på eget kapital (10,8 %) och WACC (10,7 %) i relation till den antagna långsiktiga tillväxten."
+    ],
+    "valuationComments": [
+      "Det råder en relativt stor samstämmighet bland de viktade modellerna, vilka spänner från DCF på vinst (137,18 US$) till relativvärdering (170,47 US$), där samtliga indikerar en övervärdering på mellan -50,7 % och -60,3 %.",
+      "Relativvärderingen ger det högsta värdet bland de viktade modellerna (170,47 US$) baserat på jämförelsebolagens median-P/E på 19,0x, medan kassaflödesbaserad DCF hamnar lägre på 137,18 US$.",
+      "Referensmodellerna (P/B-värdering och Graham-formeln) bekräftar bilden av en hög värdering, där P/B-värderingen ger det lägsta värdet på 115,70 US$ trots den höga ROE-nivån."
+    ],
+    "conclusion": "Analysen visar på en tydlig skillnad mellan marknadens prissättning och de teoretiska värderingsmodellerna för Apple Inc. Medan bolagets underliggande fundamenta och lönsamhet är mycket starka, förutsätter den nuvarande aktiekursen en betydligt högre tillväxttakt än vad analytikernas basprognoser utgår ifrån."
+  }
+}

@@ -21,10 +21,21 @@ const HEADERS = {
 
 interface SearchHit {
   type: string;
-  /** e.g. "Volvo B (VOLV B)" */
+  /** e.g. "Volvo B (VOLV B)", or just "SEB A" when the name is the symbol */
   title: string;
   orderBookId: string;
   flagCode: string;
+  marketPlaceName?: string;
+  price?: { last?: string; currency?: string };
+}
+
+export interface StockMatch {
+  name: string;
+  /** In the app's own format: "VOLV-B.ST" for Stockholm, "AAPL" for the US. */
+  ticker: string;
+  market: Market;
+  exchange?: string;
+  currency?: string;
 }
 
 interface Amount {
@@ -72,15 +83,43 @@ function toAvanzaSymbol(ticker: string): string {
  * best fuzzy hit is accepted as a last resort; the UI shows its name, so a
  * near miss is visible.
  */
-async function findOrderBookId(ticker: string, market: Market): Promise<string> {
-  const symbol = toAvanzaSymbol(ticker);
+async function searchHits(query: string): Promise<SearchHit[]> {
   const { hits = [] } = await avanzaJson<{ hits?: SearchHit[] }>("/search/filtered-search", {
     method: "POST",
-    body: JSON.stringify({ query: symbol, searchFilter: { types: ["STOCK"] } }),
+    body: JSON.stringify({ query, searchFilter: { types: ["STOCK"] } }),
   });
-  const onMarket = hits.filter((hit) => hit.type === "STOCK" && hit.flagCode === market);
+  return hits.filter((hit) => hit.type === "STOCK");
+}
+
+/** "Volvo B (VOLV B)" → { name: "Volvo B", symbol: "VOLV B" }; "SEB A" → both "SEB A". */
+function parseTitle(title: string): { name: string; symbol: string } {
+  const match = title.match(/^(.*)\(([^)]+)\)\s*$/);
+  return match ? { name: match[1].trim(), symbol: match[2].trim() } : { name: title, symbol: title };
+}
+
+/** Stocks matching a name or ticker, limited to the exchanges the app can value (Stockholm and the US). */
+export async function searchStocks(query: string): Promise<StockMatch[]> {
+  const hits = await searchHits(query);
+  return hits
+    .filter((hit): hit is SearchHit & { flagCode: Market } => hit.flagCode === "SE" || hit.flagCode === "US")
+    .map((hit) => {
+      const { name, symbol } = parseTitle(hit.title);
+      const base = symbol.toUpperCase().replace(/\s+/g, "-");
+      return {
+        name,
+        ticker: hit.flagCode === "SE" ? `${base}.ST` : base,
+        market: hit.flagCode,
+        exchange: hit.marketPlaceName,
+        currency: hit.price?.currency,
+      };
+    });
+}
+
+async function findOrderBookId(ticker: string, market: Market): Promise<string> {
+  const symbol = toAvanzaSymbol(ticker);
+  const onMarket = (await searchHits(symbol)).filter((hit) => hit.flagCode === market);
   const hit =
-    onMarket.find((h) => h.title.toUpperCase().endsWith(`(${symbol})`)) ?? (market === "SE" ? onMarket[0] : undefined);
+    onMarket.find((h) => parseTitle(h.title).symbol.toUpperCase() === symbol) ?? (market === "SE" ? onMarket[0] : undefined);
   if (!hit) throw new NotValuableError(`Hittade ingen aktie med tickern ${ticker.trim().toUpperCase()} hos Avanza.`);
   return hit.orderBookId;
 }

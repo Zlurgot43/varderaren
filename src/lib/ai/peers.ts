@@ -47,7 +47,8 @@ export async function identifyPeers(data: FinancialData): Promise<PeerCompany[]>
   const { peers } = await structuredGenerate({
     schema: PEER_GEMINI_SCHEMA,
     zodSchema: PeerSchema,
-    temperature: 0.3,
+    // Deterministic, so the same company gets the same peers (the choice is also cached for a day).
+    temperature: 0,
     timeoutMs: 25_000,
     systemInstruction: SYSTEM_INSTRUCTION,
     parts: [

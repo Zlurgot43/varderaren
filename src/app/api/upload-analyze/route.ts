@@ -1,30 +1,33 @@
-import { NextResponse } from "next/server";
-import { analyzeCompany } from "@/lib/analyze";
+import { analysisEvents } from "@/lib/analyze";
 import { extractCompanyFinancials } from "@/lib/ai/extract";
-import { errorMessage, NotValuableError } from "@/lib/errors";
+import { isDemoMode } from "@/lib/demo";
+import { NotValuableError, errorMessage } from "@/lib/errors";
+import { jsonError, ndjson, rateLimited } from "@/lib/http";
 import { buildManualFinancialData } from "@/lib/providers/manual";
+import { getAssumptions } from "@/lib/providers/rates";
 import { MAX_FILE_MB, MAX_FILES } from "@/lib/uploadLimits";
 
 export const dynamic = "force-dynamic";
 /** Reading several long reports plus two more AI calls can take a minute or two. */
 export const maxDuration = 120;
 
-function badRequest(error: string) {
-  return NextResponse.json({ error }, { status: 400 });
-}
-
+/** POST multipart PDFs → the same event stream as /api/analyze. */
 export async function POST(request: Request) {
+  if (isDemoMode()) return jsonError("Att läsa årsredovisningar kräver en Gemini-nyckel (GEMINI_API_KEY), se README.", 503);
+  const limited = rateLimited(request, "upload", 10, 60 * 60 * 1000);
+  if (limited) return limited;
+
   const form = await request.formData().catch(() => null);
-  if (!form) return badRequest("Förfrågan måste skickas som formulärdata.");
+  if (!form) return jsonError("Förfrågan måste skickas som formulärdata.", 400);
 
   const files = form.getAll("files").filter((entry): entry is File => entry instanceof File);
   const companyName = String(form.get("companyName") ?? "").trim() || undefined;
 
-  if (!files.length) return badRequest("Inga filer bifogades.");
-  if (files.length > MAX_FILES) return badRequest(`Högst ${MAX_FILES} filer åt gången.`);
+  if (!files.length) return jsonError("Inga filer bifogades.", 400);
+  if (files.length > MAX_FILES) return jsonError(`Högst ${MAX_FILES} filer åt gången.`, 400);
   for (const file of files) {
-    if (file.size > MAX_FILE_MB * 1024 * 1024) return badRequest(`${file.name} är större än ${MAX_FILE_MB} MB.`);
-    if (file.type && file.type !== "application/pdf") return badRequest(`${file.name} är inte en PDF.`);
+    if (file.size > MAX_FILE_MB * 1024 * 1024) return jsonError(`${file.name} är större än ${MAX_FILE_MB} MB.`, 400);
+    if (file.type && file.type !== "application/pdf") return jsonError(`${file.name} är inte en PDF.`, 400);
   }
 
   try {
@@ -36,9 +39,8 @@ export async function POST(request: Request) {
       })),
     );
     const data = buildManualFinancialData(await extractCompanyFinancials(uploads), companyName);
-    return NextResponse.json(await analyzeCompany(data));
+    return ndjson(analysisEvents({ data, assumptions: await getAssumptions(data.market) }));
   } catch (err) {
-    const status = err instanceof NotValuableError ? 422 : 502;
-    return NextResponse.json({ error: errorMessage(err, "Dokumenten kunde inte analyseras.") }, { status });
+    return jsonError(errorMessage(err, "Dokumenten kunde inte analyseras."), err instanceof NotValuableError ? 422 : 502);
   }
 }

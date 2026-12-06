@@ -1,5 +1,5 @@
 import type { AnalysisText } from "@/lib/types";
-import { Card, SectionHeading } from "@/components/ui";
+import { Card, Pending, SectionHeading } from "@/components/ui";
 
 function Points({ title, items, marker, tone }: { title: string; items: string[]; marker: string; tone: string }) {
   return (
@@ -19,11 +19,21 @@ function Points({ title, items, marker, tone }: { title: string; items: string[]
   );
 }
 
-export default function AnalysisSection({ analysis, error }: { analysis: AnalysisText | null; error?: string }) {
+export default function AnalysisSection({
+  analysis,
+  error,
+  pending,
+}: {
+  analysis: AnalysisText | null;
+  error?: string;
+  pending: boolean;
+}) {
   return (
     <section>
       <SectionHeading aside="Skriven av Google Gemini utifrån beräkningarna ovan">AI-analys</SectionHeading>
-      {analysis ? (
+      {pending ? (
+        <Pending>Analysen skrivs…</Pending>
+      ) : analysis ? (
         <Card className="space-y-6 p-5 sm:p-7">
           <p className="leading-relaxed">{analysis.summary}</p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

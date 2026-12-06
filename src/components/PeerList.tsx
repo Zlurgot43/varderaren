@@ -1,6 +1,6 @@
 import type { PeerCompany } from "@/lib/types";
 import { formatMultiple } from "@/lib/format";
-import { Card, SectionHeading } from "@/components/ui";
+import { Card, Pending, SectionHeading } from "@/components/ui";
 
 const MULTIPLES = [
   { key: "pe", label: "P/E" },
@@ -11,7 +11,16 @@ const MULTIPLES = [
 /** Only positive multiples are meaningful (and used by the relative valuation). */
 const show = (value: number | null | undefined) => (value != null && value > 0 ? formatMultiple(value) : "—");
 
-export default function PeerList({ peers }: { peers: PeerCompany[] }) {
+/** `peers` is null while they are still being selected and priced. */
+export default function PeerList({ peers }: { peers: PeerCompany[] | null }) {
+  if (peers === null) {
+    return (
+      <section>
+        <SectionHeading>Jämförelsebolag</SectionHeading>
+        <Pending>AI väljer jämförbara bolag och hämtar deras multiplar…</Pending>
+      </section>
+    );
+  }
   if (!peers.length) return null;
   const ordered = [...peers.filter((p) => p.resolved), ...peers.filter((p) => !p.resolved)];
 

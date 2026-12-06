@@ -1,32 +1,37 @@
-import { NextResponse } from "next/server";
-import type { AnalyzeResponse } from "@/lib/types";
-import { analyzeCompany } from "@/lib/analyze";
-import { cacheKey, getOrSet } from "@/lib/cache";
-import { errorMessage, NotValuableError } from "@/lib/errors";
-import { fetchFinancialData } from "@/lib/providers/resolve";
+import { analysisEvents, loadCompany } from "@/lib/analyze";
+import { DEMO_TICKERS, demoEvents, findSnapshot, isDemoMode } from "@/lib/demo";
+import { failure, jsonError, ndjson, rateLimited } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
 /** Data fetch plus two time-boxed AI calls (25 s and 30 s). */
 export const maxDuration = 60;
 
-/** Long enough that repeat searches are free, short enough that prices stay current. */
-const CACHE_TTL_MS = 10 * 60 * 1000;
-
+/**
+ * POST { ticker } → a stream of AnalysisEvents (newline-delimited JSON), or
+ * a JSON error before the stream starts when the company can't be found.
+ */
 export async function POST(request: Request) {
+  const limited = rateLimited(request, "analyze", 60, 60 * 60 * 1000);
+  if (limited) return limited;
+
   const body = (await request.json().catch(() => null)) as { ticker?: unknown } | null;
   const ticker = typeof body?.ticker === "string" ? body.ticker.trim() : "";
-  if (!ticker || ticker.length > 20) {
-    return NextResponse.json({ error: "Ange en giltig ticker, t.ex. AAPL eller VOLV-B.ST." }, { status: 400 });
+  if (!ticker || ticker.length > 20) return jsonError("Ange en giltig ticker, t.ex. AAPL eller VOLV-B.ST.", 400);
+
+  if (isDemoMode()) {
+    const snapshot = findSnapshot(ticker);
+    if (!snapshot) {
+      return jsonError(
+        `Demoläget innehåller ${DEMO_TICKERS.join(", ")}. Lägg till API-nycklar för att värdera andra bolag (se README).`,
+        404,
+      );
+    }
+    return ndjson(demoEvents(snapshot));
   }
 
   try {
-    const result = await getOrSet(cacheKey("analyze", ticker), CACHE_TTL_MS, async () =>
-      analyzeCompany(await fetchFinancialData(ticker)),
-    );
-    const response: AnalyzeResponse = { ...result.value, cachedAt: result.fresh ? undefined : result.computedAt };
-    return NextResponse.json(response);
+    return ndjson(analysisEvents(await loadCompany(ticker), ticker));
   } catch (err) {
-    const status = err instanceof NotValuableError ? 404 : 502;
-    return NextResponse.json({ error: errorMessage(err, "Okänt fel vid datahämtning.") }, { status });
+    return failure(err, "Okänt fel vid datahämtning.");
   }
 }

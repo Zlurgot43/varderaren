@@ -1,0 +1,99 @@
+{
+  "recordedAt": "2026-12-06",
+  "data": {
+    "ticker": "CAT",
+    "companyName": "Caterpillar",
+    "market": "US",
+    "currency": "USD",
+    "sector": "Industri",
+    "industry": "Lastbilar & Tunga Fordon",
+    "price": 586.44,
+    "hasMarketPrice": true,
+    "priceChangePct": -1.62,
+    "marketCap": 268584900429,
+    "sharesOutstanding": 457594174,
+    "beta": 1.31,
+    "epsTtm": 25.61,
+    "revenuePerShare": 169.96,
+    "bookValuePerShare": 46.95,
+    "roe": 0.5506,
+    "netMargin": 0.1931,
+    "payoutRatio": 0.24501788363920343,
+    "dataQuality": {
+      "source": "Avanza (publik webbdata, ej officiellt API)",
+      "notes": [
+        "CAT ingår inte i Financial Modeling Prep:s gratisnivå. Uppgifterna kommer därför från Avanza.",
+        "Avanzas publika webbdata är inofficiell och kan ändras utan förvarning.",
+        "Historik och analytikerprognoser saknas, så tillväxten skattas som hållbar tillväxttakt (ROE × återinvesteringsgrad).",
+        "EBITDA och skuld/kassa saknas, så DCF (fritt kassaflöde) och EV/EBITDA kan inte beräknas."
+      ]
+    }
+  },
+  "assumptions": {
+    "market": "US",
+    "riskFreeRate": 0.0542,
+    "riskFreeSource": "20-årig amerikansk statsobligation, 2026-12-04",
+    "equityRiskPremium": 0.05,
+    "equityRiskPremiumSource": "Kroll, rekommendation sep 2026",
+    "terminalGrowth": 0.025,
+    "debtSpread": 0.015,
+    "aaaSpread": 0.006,
+    "statutoryTaxRate": 0.21
+  },
+  "peers": [
+    {
+      "ticker": "DE",
+      "name": "Deere & Company",
+      "rationale": "Direkt konkurrent inom tunga anläggnings- och jordbruksmaskiner globalt.",
+      "resolved": true,
+      "pe": 37.12797783933517,
+      "evEbitda": null,
+      "ps": 3.765790065183187
+    },
+    {
+      "ticker": "VOLV-B.ST",
+      "name": "AB Volvo",
+      "rationale": "Ledande tillverkare av tunga fordon och anläggningsmaskiner med global närvaro.",
+      "resolved": true,
+      "pe": 17.97501301405518,
+      "evEbitda": null,
+      "ps": 1.4617110443212125
+    },
+    {
+      "ticker": "PCAR",
+      "name": "PACCAR Inc",
+      "rationale": "Stor tillverkare av tunga lastbilar och relaterade komponenter.",
+      "resolved": true,
+      "pe": 21.655238095238094,
+      "evEbitda": null,
+      "ps": 2.0581100651701663
+    },
+    {
+      "ticker": "CMI",
+      "name": "Cummins Inc.",
+      "rationale": "Tillverkar tunga motorer och drivsystem för anläggningsmaskiner och tunga fordon.",
+      "resolved": true,
+      "pe": 18.448275862068964,
+      "evEbitda": null,
+      "ps": 1.6988675491621394
+    }
+  ],
+  "analysis": {
+    "summary": "Caterpillar (CAT) handlas för närvarande till 586,44 US$, vilket ligger över det sammanvägda teoretiska värdet på 397,01 US$. Bolaget uppvisar mycket starka lönsamhetsmått som en ROE på 55,1 % och en nettomarginal på 19,3 %, men dagens aktiekurs ställer höga krav på den framtida tillväxten.",
+    "strengths": [
+      "Hög lönsamhet med en ROE på 55,1 %.",
+      "Stark nettomarginal på 19,3 %.",
+      "Relativvärderingen indikerar ett värde närmare aktiekursen (513,53 US$) baserat på branschens P/E-multipel på 20,1x."
+    ],
+    "risks": [
+      "Betydande skillnad mot DCF-modellen som ger ett värde på 294,76 US$ (-49,7 % mot kursen).",
+      "Marknaden kräver en hög genomsnittlig vinsttillväxt på 13,5 % per år i 10 år enligt den omvända DCF-modellen, jämfört med modellernas antagande om 4,0 %.",
+      "Systematisk risk i form av ett Beta på 1,31 och ett avkastningskrav på 12,0 %."
+    ],
+    "valuationComments": [
+      "De fundamentala modellerna (DCF, P/E och P/B) är samstämmiga och pekar på ett motiverat värde omkring 294,76 US$ till 300,42 US$.",
+      "Relativvärderingen sticker ut positivt på 513,53 US$, vilket visar att marknaden generellt värderar jämförbara bolag högre än vad de teoretiska modellerna gör utifrån avkastningskravet på 12,0 %."
+    ],
+    "conclusion": "Värderingsmodellerna visar en klyfta mellan Caterpillars starka historiska nyckeltal och den tillväxt som krävs för att motivera dagens aktiekurs. Medan fundamentala modeller pekar på en övervärdering, ger relativvärderingen stöd för en kurs närmare dagens nivåer."
+  }
+}

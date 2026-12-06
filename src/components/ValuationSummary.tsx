@@ -1,5 +1,5 @@
 import type { FinancialData, MarketExpectation, ValuationResult } from "@/lib/types";
-import { formatCurrency, formatPercent, formatPlainPercent as pct, formatValue } from "@/lib/format";
+import { formatCurrency, formatNumber, formatPercent, formatPlainPercent as pct, formatValue } from "@/lib/format";
 import { Card, SignalBadge, changeTone } from "@/components/ui";
 import ValuationRange from "@/components/ValuationRange";
 
@@ -86,8 +86,7 @@ export default function ValuationSummary({
             {range && modelCount > 1 && (
               <>
                 {" "}
-                som spänner <span className="num">{formatValue(range.low, data.currency)}</span>–
-                <span className="num">{formatValue(range.high, data.currency)}</span>
+                som spänner <span className="num">{formatNumber(range.low, 0)}–{formatValue(range.high, data.currency)}</span>
                 {spread != null && ` (±${pct(spread, 0)})`}
               </>
             )}

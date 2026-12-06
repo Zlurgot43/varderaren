@@ -1,7 +1,16 @@
 import type { FinancialData } from "@/lib/types";
 
-export default function DataSources({ data, cachedAt }: { data: FinancialData; cachedAt?: number }) {
-  const { source, notes } = data.dataQuality;
+export default function DataSources({
+  data,
+  cachedAt,
+  extraNotes = [],
+}: {
+  data: FinancialData;
+  cachedAt?: number;
+  extraNotes?: string[];
+}) {
+  const { source } = data.dataQuality;
+  const notes = [...data.dataQuality.notes, ...extraNotes];
 
   return (
     <details className="group rounded-xl border bg-sunken px-5 py-4 text-sm">

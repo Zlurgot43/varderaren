@@ -1,6 +1,8 @@
 // Domain types shared by the data providers, the valuation engine, the AI
 // layer and the UI.
 
+import type { AnalysisText } from "@/lib/ai/analysis";
+
 export type Market = "US" | "SE";
 
 export type ModelId = "dcf_eps" | "dcf_fcf" | "pe" | "ev_ebitda" | "relative" | "pb" | "graham";
@@ -184,21 +186,27 @@ export interface PeerCompany {
   ps?: number | null;
 }
 
-export interface AnalysisText {
-  summary: string;
-  strengths: string[];
-  risks: string[];
-  valuationComments: string[];
-  conclusion: string;
-}
+/** The written analysis; its shape is defined by the Zod schema that validates Gemini's response. */
+export type { AnalysisText };
 
-export interface AnalyzeResponse {
+/** The company data an analysis starts from, with the market assumptions it is valued under. */
+export interface CompanyAnalysis {
   data: FinancialData;
   assumptions: ValuationAssumptions;
-  peers: PeerCompany[];
-  valuation: ValuationResult;
-  analysis: AnalysisText | null;
-  analysisError?: string;
-  /** Set when the response was served from the cache: when it was first computed (epoch ms). */
+  /** Set when served from the cache: when the data was fetched (epoch ms). */
   cachedAt?: number;
+  /** Set in demo mode: when the bundled snapshot was recorded. */
+  recordedAt?: string;
 }
+
+/**
+ * One step of a streamed analysis, sent as newline-delimited JSON in this
+ * order. The page shows the valuation after the first event and fills in
+ * the relative valuation and the text as the rest arrive. The valuation
+ * itself is computed in the browser from these inputs.
+ */
+export type AnalysisEvent =
+  | ({ type: "company" } & CompanyAnalysis)
+  | { type: "peers"; peers: PeerCompany[]; note?: string }
+  | { type: "analysis"; analysis: AnalysisText }
+  | { type: "analysisError"; error: string };

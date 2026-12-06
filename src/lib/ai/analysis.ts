@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { structuredGenerate, type GeminiSchema } from "@/lib/ai/structured";
-import type { AnalysisText, FinancialData, ValuationAssumptions, ValuationResult } from "@/lib/types";
+import type { FinancialData, ValuationAssumptions, ValuationResult } from "@/lib/types";
 import { formatCurrency, formatNumber, formatPercent, formatPlainPercent as pct } from "@/lib/format";
 
 const AnalysisSchema = z.object({
@@ -10,6 +10,8 @@ const AnalysisSchema = z.object({
   valuationComments: z.array(z.string()).min(2).max(3),
   conclusion: z.string(),
 });
+
+export type AnalysisText = z.infer<typeof AnalysisSchema>;
 
 const ANALYSIS_GEMINI_SCHEMA: GeminiSchema = {
   type: "OBJECT",

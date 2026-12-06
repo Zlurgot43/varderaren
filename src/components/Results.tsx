@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { AnalyzeResponse } from "@/lib/types";
+import type { AnalysisState } from "@/hooks/useAnalysis";
+import type { CompanyAnalysis } from "@/lib/types";
 import { runValuation } from "@/lib/valuation/consensus";
 import AnalysisSection from "@/components/AnalysisSection";
 import ChartsSection from "@/components/ChartsSection";
@@ -14,30 +15,37 @@ import StockHeader from "@/components/StockHeader";
 import ValuationSummary from "@/components/ValuationSummary";
 
 /**
- * Renders one analysis. The sensitivity sliders re-run the valuation engine
- * in the browser on the data already fetched, so adjusting them is instant
- * and costs no API calls. The parent remounts this component (via `key`)
- * for each new analysis, which resets the sliders.
+ * Renders one analysis while it streams in. The valuation is computed here,
+ * in the browser, from the company data and peers, so the sensitivity
+ * sliders re-run it instantly without any API calls. The parent gives each
+ * analysis its own instance (via `key`), which resets the sliders.
  */
-export default function Results({ result }: { result: AnalyzeResponse }) {
-  const { data, assumptions, peers } = result;
+export default function Results({ state, company }: { state: AnalysisState; company: CompanyAnalysis }) {
+  const { data, assumptions } = company;
+  const peersPending = state.peers === null;
   const [growthDeltaPp, setGrowthDeltaPp] = useState(0);
   const [discountDeltaPp, setDiscountDeltaPp] = useState(0);
   const adjusted = growthDeltaPp !== 0 || discountDeltaPp !== 0;
 
+  const base = useMemo(() => runValuation(data, state.peers ?? [], assumptions), [data, state.peers, assumptions]);
   const valuation = useMemo(
-    () => (adjusted ? runValuation(data, peers, assumptions, { growthDeltaPp, discountDeltaPp }) : result.valuation),
-    [adjusted, data, peers, assumptions, growthDeltaPp, discountDeltaPp, result.valuation],
+    () => (adjusted ? runValuation(data, state.peers ?? [], assumptions, { growthDeltaPp, discountDeltaPp }) : base),
+    [adjusted, base, data, state.peers, assumptions, growthDeltaPp, discountDeltaPp],
   );
 
   return (
     <div className="space-y-8">
       <StockHeader data={data} />
-      <ValuationSummary data={data} valuation={valuation} adjusted={adjusted} peersPending={false} />
+      {company.recordedAt && (
+        <p className="rounded-lg bg-accent-soft px-4 py-2.5 text-sm text-accent-strong">
+          Demoläge: analysen sparades {company.recordedAt}, så kurser och nyckeltal är inte dagsaktuella.
+        </p>
+      )}
+      <ValuationSummary data={data} valuation={valuation} adjusted={adjusted} peersPending={peersPending} />
       <SensitivityPanel
         data={data}
         assumptions={assumptions}
-        base={result.valuation}
+        base={base}
         current={valuation}
         growthDeltaPp={growthDeltaPp}
         discountDeltaPp={discountDeltaPp}
@@ -46,12 +54,17 @@ export default function Results({ result }: { result: AnalyzeResponse }) {
           setDiscountDeltaPp(discount);
         }}
       />
-      <KeyMetrics data={data} valuation={result.valuation} />
+      <KeyMetrics data={data} valuation={base} />
       <ChartsSection data={data} assumptions={assumptions} growthDeltaPp={growthDeltaPp} />
-      <ModelGrid models={valuation.models} currency={data.currency} hasMarketPrice={data.hasMarketPrice} />
-      <PeerList peers={peers} />
-      <AnalysisSection analysis={result.analysis} error={result.analysisError} />
-      <DataSources data={data} cachedAt={result.cachedAt} />
+      <ModelGrid
+        models={valuation.models}
+        currency={data.currency}
+        hasMarketPrice={data.hasMarketPrice}
+        pending={peersPending ? ["relative"] : []}
+      />
+      <PeerList peers={state.peers} />
+      <AnalysisSection analysis={state.analysis} error={state.analysisError} pending={!state.analysis && !state.analysisError} />
+      <DataSources data={data} cachedAt={company.cachedAt} extraNotes={state.peersNote ? [state.peersNote] : []} />
     </div>
   );
 }

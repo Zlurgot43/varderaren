@@ -1,6 +1,6 @@
-import type { ModelResult } from "@/lib/types";
+import type { ModelId, ModelResult } from "@/lib/types";
 import { formatPercent, formatPlainPercent, formatValue } from "@/lib/format";
-import { Card, SectionHeading, SignalBadge, changeTone } from "@/components/ui";
+import { Card, Pending, SectionHeading, SignalBadge, changeTone } from "@/components/ui";
 
 function ModelCard({ model, currency, hasMarketPrice }: { model: ModelResult; currency: string; hasMarketPrice: boolean }) {
   return (
@@ -46,13 +46,17 @@ export default function ModelGrid({
   models,
   currency,
   hasMarketPrice,
+  pending,
 }: {
   models: ModelResult[];
   currency: string;
   hasMarketPrice: boolean;
+  /** Models still waiting for inputs (the relative valuation, until the peers arrive). */
+  pending: ModelId[];
 }) {
   const computed = models.filter((m) => !m.excluded);
-  const excluded = models.filter((m) => m.excluded);
+  const waiting = models.filter((m) => m.excluded && pending.includes(m.id));
+  const excluded = models.filter((m) => m.excluded && !pending.includes(m.id));
 
   return (
     <section>
@@ -64,6 +68,11 @@ export default function ModelGrid({
           <ModelCard key={model.id} model={model} currency={currency} hasMarketPrice={hasMarketPrice} />
         ))}
       </div>
+      {waiting.map((model) => (
+        <div key={model.id} className="mt-4">
+          <Pending>{model.label}: väntar på jämförelsebolagen…</Pending>
+        </div>
+      ))}
       {excluded.length > 0 && (
         <div className="mt-4 rounded-xl border border-dashed px-5 py-4">
           <p className="text-sm font-medium">Ej beräknade</p>
