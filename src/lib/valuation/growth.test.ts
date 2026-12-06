@@ -30,6 +30,13 @@ describe("growthFor", () => {
     expect(growthFor("revenue", company({ revenueGrowth: 0.6 }), assumptions).rate).toBeCloseTo(0.25);
   });
 
+  it("follows historical revenue growth when there is no forecast", () => {
+    const data = company({ revenueGrowth: 0.05, epsGrowth: undefined, ebitdaGrowth: undefined, fcfGrowth: undefined });
+    const estimate = growthFor("earnings", data, assumptions);
+    expect(estimate.rate).toBeCloseTo(0.05);
+    expect(estimate.source).toContain("approximerad med intäktstillväxt");
+  });
+
   it("falls back to sustainable growth, capped at 7 %", () => {
     const noForecasts = { revenueGrowth: undefined, epsGrowth: undefined, ebitdaGrowth: undefined, fcfGrowth: undefined };
     // ROE 10 % × retention 60 % = 6 %
@@ -39,7 +46,7 @@ describe("growthFor", () => {
   });
 
   it("treats an implausible collapse as missing data", () => {
-    const data = company({ epsGrowth: -0.5, ebitdaGrowth: undefined, roe: undefined });
+    const data = company({ epsGrowth: -0.5, ebitdaGrowth: undefined, revenueGrowth: undefined, roe: undefined });
     expect(growthFor("earnings", data, assumptions).source).toBe("schablonantagande (data saknas)");
   });
 

@@ -7,8 +7,6 @@ import type { ExtractedCompanyData } from "@/lib/ai/extract";
 import { NotValuableError } from "@/lib/errors";
 import { computeCagr } from "@/lib/valuation/cagr";
 
-const CAGR_BASIS = "historisk CAGR ur rapporterna";
-
 /** Cost-of-capital assumptions exist for USD and SEK; other currencies use the US set as a global baseline. */
 function marketFor(currency: string): Market {
   return currency.toUpperCase() === "SEK" ? "SE" : "US";
@@ -22,6 +20,7 @@ export function buildManualFinancialData(extracted: ExtractedCompanyData, compan
   const shares = latest.sharesOutstanding;
   const perShare = (value: number | undefined) => (value != null && shares ? value / shares : undefined);
   const name = companyName ?? extracted.companyName;
+  const revenueCagr = computeCagr(years.map((y) => y.revenue));
 
   const notes = [
     `Källa: ${years.length} räkenskapsår ur uppladdade dokument (${years[0].fiscalYear}–${latest.fiscalYear}).`,
@@ -61,11 +60,9 @@ export function buildManualFinancialData(extracted: ExtractedCompanyData, compan
     roe: latest.netIncome != null && latest.totalEquity ? latest.netIncome / latest.totalEquity : undefined,
     netMargin: latest.netIncome != null && latest.revenue ? latest.netIncome / latest.revenue : undefined,
 
-    revenueGrowth: computeCagr(years.map((y) => y.revenue)) ?? undefined,
-    epsGrowth: computeCagr(years.map((y) => y.eps)) ?? computeCagr(years.map((y) => y.netIncome)) ?? undefined,
-    ebitdaGrowth: computeCagr(years.map((y) => y.ebitda)) ?? undefined,
-    fcfGrowth: computeCagr(years.map((y) => y.fcf)) ?? undefined,
-    growthBasis: { revenueGrowth: CAGR_BASIS, epsGrowth: CAGR_BASIS, ebitdaGrowth: CAGR_BASIS, fcfGrowth: CAGR_BASIS },
+    // Only revenue gets a historical rate; the other drivers follow it (see growth.ts).
+    revenueGrowth: revenueCagr ?? undefined,
+    growthBasis: revenueCagr != null ? { revenueGrowth: `historisk CAGR ur rapporterna (${years.length} år)` } : undefined,
 
     history: years,
     dataQuality: { source: `Uppladdade dokument (${years.length} år, AI-extraherat)`, notes },

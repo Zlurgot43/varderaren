@@ -34,9 +34,11 @@ afterEach(() => {
 });
 
 describe("Avanza", () => {
+  // The analysis fixture keeps only the sections the provider reads.
   const volvo: Route[] = [
     ["/search/filtered-search", fixture("avanza-search-volv-b")],
     ["/market-guide/stock/5269/details", fixture("avanza-details-5269")],
+    ["/market-guide/stock/5269/analysis", fixture("avanza-analysis-5269")],
     ["/market-guide/stock/5269", fixture("avanza-guide-5269")],
   ];
 
@@ -61,10 +63,29 @@ describe("Avanza", () => {
     expect(data.ebitdaTtm).toBeUndefined();
   });
 
+  it("builds yearly history and revenue growth from the analysis tab", async () => {
+    stubFetch(volvo);
+    const data = await fetchAvanzaData("VOLV-B.ST");
+    expect(data.history?.map((year) => year.fiscalYear)).toEqual(
+      ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    );
+    expect(data.history?.[0]).toMatchObject({ revenue: 301_914_000_000, eps: 6.48 });
+    // Revenue CAGR 2016–2025; earnings growth then follows it (no forecasts on Avanza).
+    expect(data.revenueGrowth).toBeCloseTo((data.history![9].revenue! / 301_914_000_000) ** (1 / 9) - 1);
+    expect(data.epsGrowth).toBeUndefined();
+  });
+
+  it("still works when the analysis tab is unavailable", async () => {
+    stubFetch([volvo[0], volvo[1], ["/market-guide/stock/5269/analysis", "error", 500], volvo[3]]);
+    const data = await fetchAvanzaData("VOLV-B.ST");
+    expect(data.history).toBeUndefined();
+    expect(data.epsTtm).toBe(19.21);
+  });
+
   it("fails loudly when Avanza changes its format", async () => {
     const guide = fixture("avanza-guide-5269");
     delete guide.quote;
-    stubFetch([volvo[0], volvo[1], ["/market-guide/stock/5269", guide]]);
+    stubFetch([volvo[0], volvo[1], volvo[2], ["/market-guide/stock/5269", guide]]);
     await expect(fetchAvanzaData("VOLV-B.ST")).rejects.toThrow(/ändrat formatet/);
   });
 

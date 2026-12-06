@@ -6,13 +6,15 @@
 // pages. They are undocumented and may change; failures surface as errors
 // rather than silently missing data.
 //
-// The data is a current snapshot: there is no multi-year history, EBITDA or
-// debt/cash split without logging in. The models that need those inputs are
+// The key figures are a current snapshot, plus yearly revenue, profit and
+// EPS from the stock page's analysis tab. There is no EBITDA or debt/cash
+// split without logging in, so the models that need those inputs are
 // excluded instead of being fed guesses.
 
 import { z, type ZodType } from "zod";
-import type { FinancialData, Market } from "@/lib/types";
+import type { FinancialData, Market, YearlyFinancials } from "@/lib/types";
 import { NotValuableError } from "@/lib/errors";
+import { computeCagr } from "@/lib/valuation/cagr";
 
 const BASE = "https://www.avanza.se/_api";
 const HEADERS = {
@@ -55,6 +57,17 @@ export const StockGuideSchema = z.object({
     earningsPerShare: Amount,
   }),
   quote: z.object({ last: z.number(), changePercent: z.number() }),
+});
+
+/** A yearly series: one point per fiscal year, value null when not reported. */
+const YearlySeries = z
+  .array(z.object({ financialYear: z.number(), value: z.number().nullish() }))
+  .optional();
+
+/** Multi-year history from the "analysis" tab of Avanza's stock pages. */
+export const StockAnalysisSchema = z.object({
+  companyFinancialsByYear: z.object({ sales: YearlySeries, netProfit: YearlySeries }).partial().optional(),
+  companyKeyRatiosByYear: z.object({ earningsPerShare: YearlySeries }).partial().optional(),
 });
 
 export const StockDetailsSchema = z.object({
@@ -134,10 +147,13 @@ async function findOrderBookId(ticker: string, market: Market): Promise<string> 
 
 export async function fetchAvanzaData(ticker: string, market: Market = "SE"): Promise<FinancialData> {
   const id = await findOrderBookId(ticker, market);
-  const [guide, details] = await Promise.all([
+  const [guide, details, analysis] = await Promise.all([
     avanzaJson(`/market-guide/stock/${id}`, StockGuideSchema),
     avanzaJson(`/market-guide/stock/${id}/details`, StockDetailsSchema).catch(() => null),
+    avanzaJson(`/market-guide/stock/${id}/analysis`, StockAnalysisSchema).catch(() => null),
   ]);
+  const history = yearlyHistory(analysis);
+  const revenueCagr = computeCagr(history.map((year) => year.revenue));
 
   const ki = guide.keyIndicators;
   const price = guide.quote.last;
@@ -174,13 +190,36 @@ export async function fetchAvanzaData(ticker: string, market: Market = "SE"): Pr
     netMargin: ki.netMargin,
     payoutRatio,
 
+    revenueGrowth: revenueCagr ?? undefined,
+    growthBasis: revenueCagr != null ? { revenueGrowth: `historisk CAGR (${history.length} år)` } : undefined,
+    history: history.length ? history : undefined,
+
     dataQuality: {
       source: "Avanza (publik webbdata, ej officiellt API)",
       notes: [
         "Avanzas publika webbdata är inofficiell och kan ändras utan förvarning.",
-        "Historik och analytikerprognoser saknas, så tillväxten skattas som hållbar tillväxttakt (ROE × återinvesteringsgrad).",
+        history.length
+          ? `Analytikerprognoser saknas, så tillväxten bygger på omsättningens utveckling ${history[0].fiscalYear}–${history[history.length - 1].fiscalYear}.`
+          : "Historik och analytikerprognoser saknas, så tillväxten skattas som hållbar tillväxttakt (ROE × återinvesteringsgrad).",
         "EBITDA och skuld/kassa saknas, så DCF (fritt kassaflöde) och EV/EBITDA kan inte beräknas.",
       ],
     },
   };
+}
+
+/** Revenue, net profit and EPS per fiscal year, oldest first. */
+function yearlyHistory(analysis: z.infer<typeof StockAnalysisSchema> | null): YearlyFinancials[] {
+  const years = new Map<number, YearlyFinancials>();
+  const add = (series: { financialYear: number; value?: number | null }[] | undefined, field: "revenue" | "netIncome" | "eps") => {
+    for (const { financialYear, value } of series ?? []) {
+      if (value == null) continue;
+      const year = years.get(financialYear) ?? { fiscalYear: String(financialYear) };
+      year[field] = value;
+      years.set(financialYear, year);
+    }
+  };
+  add(analysis?.companyFinancialsByYear?.sales, "revenue");
+  add(analysis?.companyFinancialsByYear?.netProfit, "netIncome");
+  add(analysis?.companyKeyRatiosByYear?.earningsPerShare, "eps");
+  return [...years.entries()].sort(([a], [b]) => a - b).map(([, year]) => year);
 }

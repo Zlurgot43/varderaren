@@ -1,0 +1,186 @@
+{
+  "companyFinancialsByYear": {
+    "sales": [
+      {
+        "reportType": "FULL_YEAR",
+        "financialYear": 2016,
+        "value": 301914000000
+      },
+      {
+        "reportType": "FULL_YEAR",
+        "financialYear": 2017,
+        "value": 334748000000
+      },
+      {
+        "date": "2019-01-30",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2018,
+        "value": 390834000000
+      },
+      {
+        "date": "2020-01-30",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2019,
+        "value": 431980000000
+      },
+      {
+        "date": "2021-02-03",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2020,
+        "value": 338446000000
+      },
+      {
+        "date": "2022-01-28",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2021,
+        "value": 372216000000
+      },
+      {
+        "date": "2023-01-26",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2022,
+        "value": 473479000000
+      },
+      {
+        "date": "2024-01-26",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2023,
+        "value": 552764000000
+      },
+      {
+        "date": "2025-01-29",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2024,
+        "value": 526816000000
+      },
+      {
+        "date": "2026-01-28",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2025,
+        "value": 479183000000
+      }
+    ],
+    "netProfit": [
+      {
+        "reportType": "FULL_YEAR",
+        "financialYear": 2016,
+        "value": 13223000000
+      },
+      {
+        "reportType": "FULL_YEAR",
+        "financialYear": 2017,
+        "value": 21283000000
+      },
+      {
+        "date": "2019-01-30",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2018,
+        "value": 25363000000
+      },
+      {
+        "date": "2020-01-30",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2019,
+        "value": 36495000000
+      },
+      {
+        "date": "2021-02-03",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2020,
+        "value": 20074000000
+      },
+      {
+        "date": "2022-01-28",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2021,
+        "value": 33243000000
+      },
+      {
+        "date": "2023-01-26",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2022,
+        "value": 32969000000
+      },
+      {
+        "date": "2024-01-26",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2023,
+        "value": 49932000000
+      },
+      {
+        "date": "2025-01-29",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2024,
+        "value": 50576000000
+      },
+      {
+        "date": "2026-01-28",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2025,
+        "value": 34707000000
+      }
+    ]
+  },
+  "companyKeyRatiosByYear": {
+    "earningsPerShare": [
+      {
+        "reportType": "FULL_YEAR",
+        "financialYear": 2016,
+        "value": 6.48
+      },
+      {
+        "reportType": "FULL_YEAR",
+        "financialYear": 2017,
+        "value": 10.34
+      },
+      {
+        "date": "2019-01-30",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2018,
+        "value": 12.26
+      },
+      {
+        "date": "2020-01-30",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2019,
+        "value": 17.67
+      },
+      {
+        "date": "2021-02-03",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2020,
+        "value": 9.52
+      },
+      {
+        "date": "2022-01-28",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2021,
+        "value": 16.13
+      },
+      {
+        "date": "2023-01-26",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2022,
+        "value": 16.09
+      },
+      {
+        "date": "2024-01-26",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2023,
+        "value": 24.5
+      },
+      {
+        "date": "2025-01-29",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2024,
+        "value": 24.78
+      },
+      {
+        "date": "2026-01-28",
+        "reportType": "FULL_YEAR",
+        "financialYear": 2025,
+        "value": 16.94
+      }
+    ]
+  }
+}

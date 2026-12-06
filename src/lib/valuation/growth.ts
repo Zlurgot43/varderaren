@@ -5,6 +5,12 @@
 // on. The drivers genuinely diverge — a company that buys back stock grows
 // EPS faster than revenue — so one shared "growth" number would bias every
 // model built on the others.
+//
+// Earnings, EBITDA and cash-flow growth come from analyst forecasts. Without
+// one, every driver follows the company's historical revenue growth: Chan,
+// Karceski & Lakonishok (2003) find some persistence in sales growth but
+// essentially none in earnings growth, so a past earnings CAGR is close to
+// noise as a forecast. Providers therefore only set revenueGrowth from history.
 
 import type { FinancialData, GrowthEstimate, GrowthField, ValuationAssumptions } from "@/lib/types";
 import { clamp } from "@/lib/valuation/assumptions";
@@ -51,8 +57,8 @@ const IMPLAUSIBLE = -0.3;
 const EPS_CONTRADICTION = { eps: -0.05, ebitda: 0.03 };
 
 /**
- * Sustainable growth, ROE × retention ratio: the fallback when there is no
- * forecast or history, which is the case for every Swedish stock. Capped at
+ * Sustainable growth, ROE × retention ratio: the fallback when there is
+ * neither a forecast nor a revenue history. Capped at
  * 7 %, because from a single snapshot the formula can't tell a durable
  * competitive advantage from an ordinary capital structure.
  */
@@ -81,6 +87,11 @@ function baseGrowth(driver: GrowthDriver, data: FinancialData, assumptions: Valu
     return contradicted ? proxy : direct;
   }
   if (proxy) return proxy;
+
+  if (driver !== "revenue") {
+    const revenue = reported("revenue", driver, data);
+    if (revenue) return revenue;
+  }
 
   const sustainable = sustainableGrowth(data);
   if (sustainable != null) {

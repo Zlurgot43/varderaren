@@ -8,6 +8,7 @@ import { NotInFreePlanError, NotValuableError } from "@/lib/errors";
 import { computeCagr } from "@/lib/valuation/cagr";
 
 const BASE = "https://financialmodelingprep.com/stable";
+const FORECAST = "analytikerprognos";
 
 function apiKey(): string {
   const key = process.env.FMP_API_KEY;
@@ -171,24 +172,6 @@ function forwardGrowth(
   return growth != null && Number.isFinite(growth) ? growth : undefined;
 }
 
-/** Picks each growth rate (forward estimate, else the CAGR of the history) and records which one it was. */
-function growthEstimates(sources: Record<GrowthField, [number | undefined, (number | undefined)[]]>) {
-  const values: Partial<Record<GrowthField, number>> = {};
-  const basis: Partial<Record<GrowthField, string>> = {};
-  for (const field of ["revenueGrowth", "epsGrowth", "ebitdaGrowth", "fcfGrowth"] as const) {
-    const [forward, history] = sources[field];
-    const cagr = computeCagr(history);
-    if (forward != null) {
-      values[field] = forward;
-      basis[field] = field === "fcfGrowth" ? "analytikerprognos för EBITDA" : "analytikerprognos";
-    } else if (cagr != null) {
-      values[field] = cagr;
-      basis[field] = `historisk CAGR (${history.length} år)`;
-    }
-  }
-  return { values, basis };
-}
-
 /** Optional endpoints: a failure becomes a data-quality note instead of failing the analysis. */
 async function optional<T>(request: Promise<T>, notes: string[], label: string): Promise<T | null> {
   try {
@@ -233,18 +216,15 @@ export async function fetchFmpData(ticker: string): Promise<FinancialData> {
 
   const incomeOldestFirst = [...(incomes ?? [])].reverse();
   const cashFlowOldestFirst = [...(cashFlows ?? [])].reverse();
-  if (!estimates?.length) notes.push("Inga analytikerprognoser finns, så tillväxten bygger på historiken.");
+  if (!estimates?.length) notes.push("Inga analytikerprognoser finns, så tillväxten bygger på omsättningens historiska utveckling.");
 
-  // Forward consensus first, then the multi-year CAGR. Free cash flow has no
-  // estimate of its own; forward EBITDA growth tracks it better than a
-  // backward-looking CAGR does.
+  // Analyst forecasts where they exist; free cash flow has no estimate of its
+  // own and follows forward EBITDA. Without forecasts only revenue gets a
+  // historical rate, and the other drivers follow it (see growth.ts).
+  const revenueForward = forwardGrowth(inc?.revenue, inc?.date, estimates, "revenueAvg");
+  const epsForward = forwardGrowth(eps(inc), inc?.date, estimates, "epsAvg");
   const ebitdaForward = forwardGrowth(inc?.ebitda, inc?.date, estimates, "ebitdaAvg");
-  const growth = growthEstimates({
-    revenueGrowth: [forwardGrowth(inc?.revenue, inc?.date, estimates, "revenueAvg"), incomeOldestFirst.map((y) => y.revenue)],
-    epsGrowth: [forwardGrowth(eps(inc), inc?.date, estimates, "epsAvg"), incomeOldestFirst.map(eps)],
-    ebitdaGrowth: [ebitdaForward, incomeOldestFirst.map((y) => y.ebitda)],
-    fcfGrowth: [ebitdaForward, cashFlowOldestFirst.map(freeCashFlow)],
-  });
+  const revenueCagr = computeCagr(incomeOldestFirst.map((y) => y.revenue)) ?? undefined;
 
   const cashFlowByDate = new Map(cashFlowOldestFirst.map((c) => [c.date, c]));
   const history: YearlyFinancials[] = incomeOldestFirst
@@ -299,8 +279,17 @@ export async function fetchFmpData(ticker: string): Promise<FinancialData> {
     effectiveTaxRate:
       inc?.incomeTaxExpense != null && inc.incomeBeforeTax ? inc.incomeTaxExpense / inc.incomeBeforeTax : undefined,
 
-    ...growth.values,
-    growthBasis: growth.basis,
+    revenueGrowth: revenueForward ?? revenueCagr,
+    epsGrowth: epsForward,
+    ebitdaGrowth: ebitdaForward,
+    fcfGrowth: ebitdaForward,
+    growthBasis: {
+      revenueGrowth:
+        revenueForward != null ? FORECAST : revenueCagr != null ? `historisk CAGR (${incomeOldestFirst.length} år)` : undefined,
+      epsGrowth: epsForward != null ? FORECAST : undefined,
+      ebitdaGrowth: ebitdaForward != null ? FORECAST : undefined,
+      fcfGrowth: ebitdaForward != null ? `${FORECAST} för EBITDA` : undefined,
+    },
 
     analystPriceTarget:
       target?.targetLow != null && target.targetHigh != null && target.targetMedian != null
