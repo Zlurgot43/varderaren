@@ -19,12 +19,78 @@
     "roe": 0.5506,
     "netMargin": 0.1931,
     "payoutRatio": 0.24501788363920343,
+    "revenueGrowth": 0.06441479385185245,
+    "growthBasis": {
+      "revenueGrowth": "historisk CAGR (10 år)"
+    },
+    "history": [
+      {
+        "fiscalYear": "2016",
+        "revenue": 38537000000,
+        "netIncome": -59000000,
+        "eps": -0.11
+      },
+      {
+        "fiscalYear": "2017",
+        "revenue": 45462000000,
+        "netIncome": 759000000,
+        "eps": 1.27
+      },
+      {
+        "fiscalYear": "2018",
+        "revenue": 54722000000,
+        "netIncome": 6148000000,
+        "eps": 10.39
+      },
+      {
+        "fiscalYear": "2019",
+        "revenue": 53800000000,
+        "netIncome": 6094000000,
+        "eps": 10.85
+      },
+      {
+        "fiscalYear": "2020",
+        "revenue": 41748000000,
+        "netIncome": 3003000000,
+        "eps": 5.51
+      },
+      {
+        "fiscalYear": "2021",
+        "revenue": 50971000000,
+        "netIncome": 6493000000,
+        "eps": 11.93
+      },
+      {
+        "fiscalYear": "2022",
+        "revenue": 59427000000,
+        "netIncome": 6704000000,
+        "eps": 12.72
+      },
+      {
+        "fiscalYear": "2023",
+        "revenue": 67060000000,
+        "netIncome": 10332000000,
+        "eps": 20.24
+      },
+      {
+        "fiscalYear": "2024",
+        "revenue": 64809000000,
+        "netIncome": 10788000000,
+        "eps": 22.17
+      },
+      {
+        "fiscalYear": "2025",
+        "revenue": 67589000000,
+        "netIncome": 8882000000,
+        "eps": 18.9
+      }
+    ],
     "dataQuality": {
       "source": "Avanza (publik webbdata, ej officiellt API)",
       "notes": [
         "CAT ingår inte i Financial Modeling Prep:s gratisnivå. Uppgifterna kommer därför från Avanza.",
         "Avanzas publika webbdata är inofficiell och kan ändras utan förvarning.",
-        "Historik och analytikerprognoser saknas, så tillväxten skattas som hållbar tillväxttakt (ROE × återinvesteringsgrad).",
+        "Analytikerprognoser saknas, så tillväxten bygger på omsättningens utveckling 2016–2025.",
         "EBITDA och skuld/kassa saknas, så DCF (fritt kassaflöde) och EV/EBITDA kan inte beräknas."
       ]
     }
@@ -44,25 +110,16 @@
     {
       "ticker": "DE",
       "name": "Deere & Company",
-      "rationale": "Direkt konkurrent inom tunga anläggnings- och jordbruksmaskiner globalt.",
+      "rationale": "Direkt global konkurrent inom tunga anläggnings- och jordbruksmaskiner.",
       "resolved": true,
       "pe": 37.12797783933517,
       "evEbitda": null,
       "ps": 3.765790065183187
     },
     {
-      "ticker": "VOLV-B.ST",
-      "name": "AB Volvo",
-      "rationale": "Ledande tillverkare av tunga fordon och anläggningsmaskiner med global närvaro.",
-      "resolved": true,
-      "pe": 17.97501301405518,
-      "evEbitda": null,
-      "ps": 1.4617110443212125
-    },
-    {
       "ticker": "PCAR",
       "name": "PACCAR Inc",
-      "rationale": "Stor tillverkare av tunga lastbilar och relaterade komponenter.",
+      "rationale": "Betydande tillverkare av tunga fordon och motorer för industriellt bruk.",
       "resolved": true,
       "pe": 21.655238095238094,
       "evEbitda": null,
@@ -71,29 +128,39 @@
     {
       "ticker": "CMI",
       "name": "Cummins Inc.",
-      "rationale": "Tillverkar tunga motorer och drivsystem för anläggningsmaskiner och tunga fordon.",
+      "rationale": "Ledande tillverkare av diesel- och naturgasmotorer samt drivsystem för tunga fordon och maskiner.",
       "resolved": true,
       "pe": 18.448275862068964,
       "evEbitda": null,
       "ps": 1.6988675491621394
+    },
+    {
+      "ticker": "VOLV-B.ST",
+      "name": "Volvo AB",
+      "rationale": "Global tillverkare av lastbilar, anläggningsmaskiner och industrimotorer.",
+      "resolved": true,
+      "pe": 17.97501301405518,
+      "evEbitda": null,
+      "ps": 1.4617110443212125
     }
   ],
   "analysis": {
-    "summary": "Caterpillar (CAT) handlas för närvarande till 586,44 US$, vilket ligger över det sammanvägda teoretiska värdet på 397,01 US$. Bolaget uppvisar mycket starka lönsamhetsmått som en ROE på 55,1 % och en nettomarginal på 19,3 %, men dagens aktiekurs ställer höga krav på den framtida tillväxten.",
+    "summary": "Caterpillar (CAT) handlas för närvarande till 586,44 US$, vilket ligger över det sammanvägda modellvärdet på 394,25 US$ (en avvikelse på −32,8 %). Bolaget visar mycket stark lönsamhet med ett ROE på 55,1 % och en nettomarginal på 19,3 %, men den nuvarande aktiekursen kräver en betydligt högre tillväxt än vad de historiska och antagna modellerna räknar med.",
     "strengths": [
-      "Hög lönsamhet med en ROE på 55,1 %.",
+      "Hög avkastning på eget kapital (ROE) om 55,1 %.",
       "Stark nettomarginal på 19,3 %.",
-      "Relativvärderingen indikerar ett värde närmare aktiekursen (513,53 US$) baserat på branschens P/E-multipel på 20,1x."
+      "Relativvärderingen mot jämförelsebolag (median P/E 20,1x) ger det högsta motivvärdet på 513,53 US$."
     ],
     "risks": [
-      "Betydande skillnad mot DCF-modellen som ger ett värde på 294,76 US$ (-49,7 % mot kursen).",
-      "Marknaden kräver en hög genomsnittlig vinsttillväxt på 13,5 % per år i 10 år enligt den omvända DCF-modellen, jämfört med modellernas antagande om 4,0 %.",
-      "Systematisk risk i form av ett Beta på 1,31 och ett avkastningskrav på 12,0 %."
+      "Den omvända DCF-analysen visar att kursen kräver 13,5 % årlig vinsttillväxt i 10 år, vilket är avsevärt högre än modellernas antagande på 3,8 % i snitt.",
+      "Ett relativt högt beta på 1,31 samt ett avkastningskrav på 12,0 % ställer höga krav på framtida kassaflöden.",
+      "DCF- och P/E-modellerna indikerar en betydande övervärdering kring −50,0 % till −50,4 % i förhållande till dagens aktiekurs."
     ],
     "valuationComments": [
-      "De fundamentala modellerna (DCF, P/E och P/B) är samstämmiga och pekar på ett motiverat värde omkring 294,76 US$ till 300,42 US$.",
-      "Relativvärderingen sticker ut positivt på 513,53 US$, vilket visar att marknaden generellt värderar jämförbara bolag högre än vad de teoretiska modellerna gör utifrån avkastningskravet på 12,0 %."
+      "De fundamentala modellerna (DCF, P/E och P/B) ger en samstämmig bild med motiverade värden kring 290,86 US$ till 294,68 US$, vilket indikerar att aktien är övervärderad om man antar en lägre tillväxt på 3,8 % i snitt.",
+      "Relativvärderingen skiljer sig från de absoluta modellerna och pekar på ett högre värde om 513,53 US$, vilket innebär att branschen generellt handlas till högre multiplar.",
+      "Den viktade konsensusen hamnar på 394,25 US$ där spridningen mellan modellerna sträcker sig från 290,86 US$ till 513,53 US$."
     ],
-    "conclusion": "Värderingsmodellerna visar en klyfta mellan Caterpillars starka historiska nyckeltal och den tillväxt som krävs för att motivera dagens aktiekurs. Medan fundamentala modeller pekar på en övervärdering, ger relativvärderingen stöd för en kurs närmare dagens nivåer."
+    "conclusion": "Analysen visar att Caterpillars aktiekurs på 586,44 US$ överstiger det viktade konsensusvärdet på 394,25 US$. Dagens värdering kräver en fortsatt stark vinsttillväxt på 13,5 % per år, vilket är högre än de historiska tillväxtantagandena. Investerare bör därför ställa bolagets exceptionellt höga ROE mot de höga tillväxtförväntningar som marknaden prisar in."
   }
 }

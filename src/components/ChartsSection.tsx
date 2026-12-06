@@ -18,12 +18,9 @@ export default function ChartsSection({
     return built ? [{ label, color, data: built }] : [];
   };
 
+  const topLine = [...series("Omsättning", "var(--color-chart-1)", "revenue"), ...series("EBITDA", "var(--color-chart-2)", "ebitda")];
   const charts = [
-    {
-      title: "Omsättning och EBITDA",
-      unit: data.currency,
-      series: [...series("Omsättning", "var(--color-chart-1)", "revenue"), ...series("EBITDA", "var(--color-chart-2)", "ebitda")],
-    },
+    { title: topLine.map((s) => s.label).join(" och "), unit: data.currency, series: topLine },
     { title: "Vinst per aktie", unit: data.currency, series: series("Vinst per aktie", "var(--color-chart-3)", "earnings") },
     { title: "Fritt kassaflöde", unit: data.currency, series: series("Fritt kassaflöde", "var(--color-chart-4)", "fcf") },
   ].filter((chart) => chart.series.length);

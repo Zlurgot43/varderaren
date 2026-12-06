@@ -107,7 +107,7 @@
     {
       "ticker": "HPQ",
       "name": "HP Inc.",
-      "rationale": "Direkt konkurrent inom konsumentelektronik som persondatorer och tillbehör.",
+      "rationale": "Ledande global tillverkare av persondatorer och tillbehör med direkt konkurrens mot Apples Mac-segment.",
       "resolved": true,
       "pe": 11.931818181818182,
       "evEbitda": null,
@@ -116,62 +116,55 @@
     {
       "ticker": "DELL",
       "name": "Dell Technologies Inc.",
-      "rationale": "Tillverkar hårdvara och konsumentelektronik såsom bärbara datorer och skärmar.",
+      "rationale": "Betydande aktör inom konsumentelektronik och datorer med fokus på premiumsegmentet.",
       "resolved": true,
       "pe": 20.36525229357798,
       "evEbitda": null,
       "ps": 1.5033650793650795
     },
     {
-      "ticker": "GARMN",
-      "name": "Garmin Ltd.",
-      "rationale": "Konkurrerar direkt inom bärbar teknik och smartklockor (wearables).",
-      "resolved": false,
-      "unresolvedReason": "GARMN ingår inte i Financial Modeling Prep:s gratisnivå."
-    },
-    {
-      "ticker": "MSFT",
-      "name": "Microsoft Corporation",
-      "rationale": "Konkurrerar inom operativsystem, hårdvara (Surface) och digitala ekosystemtjänster.",
-      "resolved": true,
-      "pe": 25.069637883008358,
-      "evEbitda": 16.35392807405587,
-      "ps": 10.070502562989883
-    },
-    {
       "ticker": "SONY",
       "name": "Sony Group Corporation",
-      "rationale": "Globalt konsumentelektronikbolag med stark närvaro inom premiumhårdvara och underhållningstjänster.",
+      "rationale": "Global jätte inom konsumentelektronik, hårdvara och digital underhållning.",
       "resolved": false,
       "unresolvedReason": "SONY redovisar i JPY men handlas i USD. Valutaomräkning stöds inte, så bolaget kan inte värderas."
     },
     {
-      "ticker": "LOGI",
-      "name": "Logitech International S.A.",
-      "rationale": "Tillverkar tillbehör och kringenheter för datorer och konsumentelektronik.",
+      "ticker": "GRMN",
+      "name": "Garmin Ltd.",
+      "rationale": "Tillverkar bärbar teknik och smartklockor som konkurrerar direkt med Apple Watch.",
       "resolved": true,
-      "pe": 17.601785714285715,
+      "pe": 27.70009551098376,
       "evEbitda": null,
-      "ps": 2.8300315819695663
+      "ps": 7.089220239550232
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corporation",
+      "rationale": "Konkurrerar med Apple inom operatörssystem, hårdvara som Surface samt mobila ekosystem och molntjänster.",
+      "resolved": true,
+      "pe": 25.069637883008358,
+      "evEbitda": 16.35392807405587,
+      "ps": 10.070502562989883
     }
   ],
   "analysis": {
-    "summary": "Apple Inc. handlas för närvarande till 345,87 US$, vilket är avsevärt högre än det viktade konsensusvärdet på 155,50 US$ (-55,0 % mot kursen). Bolaget uppvisar mycket starka lönsamhetsmått med en ROE på 117,9 % och en nettomarginal på 27,6 %. Dagens aktiekurs återspeglar dock höga marknadsförväntningar; en omvänd DCF visar att nuvarande pris kräver en genomsnittlig vinsttillväxt per aktie på 17,4 % per år i tio år, medan värderingsmodellerna bygger på en mer dämpad tillväxt på i snitt 5,4 % per år.",
+    "summary": "Apple Inc. handlas för närvarande till 345,87 US$, vilket ligger avsevärt över det sammanvägda motiverade värdet på 166,08 US$ (-52,0 %). Värderingsmodellerna indikerar att dagens aktiekurs kräver en mycket hög framtida tillväxt. Bolaget uppvisar dock synnerligen starka nyckeltal med en ROE på 117,9 % och en nettomarginal på 27,6 %.",
     "strengths": [
-      "Exceptionellt hög avkastning på eget kapital (ROE) på 117,9 %.",
-      "Stark nettomarginal på 27,6 % vilket visar på hög lönsamhet.",
-      "Hög tillväxt i vinst per aktie på 11,4 % år 1 enligt analytikerprognos."
+      "Mycket hög avkastning på eget kapital (ROE) på 117,9 %.",
+      "Stark lönsamhet med en nettomarginal på 27,6 %.",
+      "Stabil kassaflödeskonvertering på 79 % som stödjer den operativa verksamheten."
     ],
     "risks": [
-      "Aktiekursen på 345,87 US$ ligger betydligt över samtliga värderingsmodellers estimat.",
-      "Den omvända DCF-analysen indikerar höga marknadsförväntningar om 17,4 % årlig vinsttillväxt i 10 år.",
-      "Ett relativt högt avkastningskrav på eget kapital (10,8 %) och WACC (10,7 %) i relation till den antagna långsiktiga tillväxten."
+      "Dagens aktiekurs kräver enligt den omvända DCF-modellen en vinsttillväxt på 17,4 % per år i 10 år, jämfört med modellernas antagande om 5,4 %.",
+      "Samtliga värderingsmodeller visar en negativ potential mot nuvarande kurs, från -41,0 % till -60,3 %.",
+      "Det höga avkastningskravet på eget kapital (10,8 %) och WACC (10,7 %) i förhållande till den riskfria räntan på 5,4 % sätter press på de motiverade multiplarna."
     ],
     "valuationComments": [
-      "Det råder en relativt stor samstämmighet bland de viktade modellerna, vilka spänner från DCF på vinst (137,18 US$) till relativvärdering (170,47 US$), där samtliga indikerar en övervärdering på mellan -50,7 % och -60,3 %.",
-      "Relativvärderingen ger det högsta värdet bland de viktade modellerna (170,47 US$) baserat på jämförelsebolagens median-P/E på 19,0x, medan kassaflödesbaserad DCF hamnar lägre på 137,18 US$.",
-      "Referensmodellerna (P/B-värdering och Graham-formeln) bekräftar bilden av en hög värdering, där P/B-värderingen ger det lägsta värdet på 115,70 US$ trots den höga ROE-nivån."
+      "Modellerna visar en relativt samlad bild där samtliga indikerar att aktien är övervärderad, med motiverade värden mellan 137,18 US$ och 204,00 US$.",
+      "DCF-modellerna ger de lägsta värdena (137,18 US$ och 140,85 US$) då de bygger på en lägre långsiktig tillväxt som avtar mot 2,5 %.",
+      "Relativvärderingen ger det högsta värdet bland de viktade modellerna (204,00 US$), baserat på en median-P/E-multipel om 22,7x hos fyra jämförelsebolag."
     ],
-    "conclusion": "Analysen visar på en tydlig skillnad mellan marknadens prissättning och de teoretiska värderingsmodellerna för Apple Inc. Medan bolagets underliggande fundamenta och lönsamhet är mycket starka, förutsätter den nuvarande aktiekursen en betydligt högre tillväxttakt än vad analytikernas basprognoser utgår ifrån."
+    "conclusion": "Analysen visar på en betydande skillnad mellan marknadens prissättning och modellernas teoretiska värden. Dagens kurs på 345,87 US$ förutsätter en betydligt högre tillväxttakt än de 5,4 % per år som analytikerprognoserna och modellerna lutar sig mot. Samtidigt understryker bolagets höga ROE och marginaler dess starka operativa ställning."
   }
 }

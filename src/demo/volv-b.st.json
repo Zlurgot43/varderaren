@@ -19,11 +19,77 @@
     "roe": 0.2041,
     "netMargin": 0.1062,
     "payoutRatio": 0.4421853201457574,
+    "revenueGrowth": 0.05266675056211234,
+    "growthBasis": {
+      "revenueGrowth": "historisk CAGR (10 år)"
+    },
+    "history": [
+      {
+        "fiscalYear": "2016",
+        "revenue": 301914000000,
+        "netIncome": 13223000000,
+        "eps": 6.48
+      },
+      {
+        "fiscalYear": "2017",
+        "revenue": 334748000000,
+        "netIncome": 21283000000,
+        "eps": 10.34
+      },
+      {
+        "fiscalYear": "2018",
+        "revenue": 390834000000,
+        "netIncome": 25363000000,
+        "eps": 12.26
+      },
+      {
+        "fiscalYear": "2019",
+        "revenue": 431980000000,
+        "netIncome": 36495000000,
+        "eps": 17.67
+      },
+      {
+        "fiscalYear": "2020",
+        "revenue": 338446000000,
+        "netIncome": 20074000000,
+        "eps": 9.52
+      },
+      {
+        "fiscalYear": "2021",
+        "revenue": 372216000000,
+        "netIncome": 33243000000,
+        "eps": 16.13
+      },
+      {
+        "fiscalYear": "2022",
+        "revenue": 473479000000,
+        "netIncome": 32969000000,
+        "eps": 16.09
+      },
+      {
+        "fiscalYear": "2023",
+        "revenue": 552764000000,
+        "netIncome": 49932000000,
+        "eps": 24.5
+      },
+      {
+        "fiscalYear": "2024",
+        "revenue": 526816000000,
+        "netIncome": 50576000000,
+        "eps": 24.78
+      },
+      {
+        "fiscalYear": "2025",
+        "revenue": 479183000000,
+        "netIncome": 34707000000,
+        "eps": 16.94
+      }
+    ],
     "dataQuality": {
       "source": "Avanza (publik webbdata, ej officiellt API)",
       "notes": [
         "Avanzas publika webbdata är inofficiell och kan ändras utan förvarning.",
-        "Historik och analytikerprognoser saknas, så tillväxten skattas som hållbar tillväxttakt (ROE × återinvesteringsgrad).",
+        "Analytikerprognoser saknas, så tillväxten bygger på omsättningens utveckling 2016–2025.",
         "EBITDA och skuld/kassa saknas, så DCF (fritt kassaflöde) och EV/EBITDA kan inte beräknas."
       ]
     }
@@ -41,66 +107,71 @@
   },
   "peers": [
     {
+      "ticker": "SCV-B.ST",
+      "name": "Scania AB",
+      "rationale": "Svensk tillverkare av tunga lastbilar och bussar med mycket liknande affärsmodell som Volvo.",
+      "resolved": false,
+      "unresolvedReason": "Hittade ingen aktie med tickern SCV-B.ST hos Avanza."
+    },
+    {
       "ticker": "PCAR",
       "name": "PACCAR Inc",
-      "rationale": "Global tillverkare av tunga lastbilar under varumärken som Kenworth, Peterbilt och DAF, vilket gör affärsmodellen mycket lik Volvos.",
+      "rationale": "Global tillverkare av tunga lastbilar under varumärken som Kenworth, Peterbilt och DAF.",
       "resolved": true,
       "pe": 21.655238095238094,
       "evEbitda": null,
       "ps": 2.0581100651701663
     },
     {
-      "ticker": "TRTN",
-      "name": "Traton SE",
-      "rationale": "Tung lastbilstillverkare (ägare av Scania och MAN) med direkt överlappande marknader och kundsegment.",
+      "ticker": "DTG.DE",
+      "name": "Daimler Truck Holding AG",
+      "rationale": "En av världens största tillverkare av tunga lastbilar och kommersiella fordon.",
       "resolved": false,
-      "unresolvedReason": "TRTN ingår inte i Financial Modeling Prep:s gratisnivå."
+      "unresolvedReason": "DTG.DE är noterad på en börs som inte stöds. Sök på amerikanska tickers (t.ex. AAPL) eller Stockholmsbörsen (t.ex. VOLV-B.ST)."
     },
     {
       "ticker": "CMI",
       "name": "Cummins Inc.",
-      "rationale": "Ledande tillverkare av diesel- och alternativmotorer samt drivlinor för tunga fordon och entreprenadmaskiner.",
+      "rationale": "Ledande global tillverkare av diesel- och alternativbränslemotorer för tunga fordon.",
       "resolved": true,
       "pe": 18.448275862068964,
       "evEbitda": null,
       "ps": 1.6988675491621394
     },
     {
+      "ticker": "NAV",
+      "name": "Navistar International Corporation",
+      "rationale": "Amerikansk tillverkare av tunga och medeltunga lastbilar samt bussar.",
+      "resolved": false,
+      "unresolvedReason": "NAV ingår inte i Financial Modeling Prep:s gratisnivå."
+    },
+    {
       "ticker": "CAT",
       "name": "Caterpillar Inc.",
-      "rationale": "Global tillverkare av entreprenadmaskiner och motorer som konkurrerar direkt med Volvo Construction Equipment.",
+      "rationale": "Global tillverkare av tunga anläggningsmaskiner och motorer, jämförbar med Volvos anläggningssegment.",
       "resolved": true,
       "pe": 22.8988676298321,
       "evEbitda": null,
       "ps": 3.4504589315132974
-    },
-    {
-      "ticker": "DE",
-      "name": "Deere & Company",
-      "rationale": "Tillverkar tunga maskiner inom anläggning och skogsbruk samt tunga drivlinor, vilket liknar Volvos maskindivision.",
-      "resolved": true,
-      "pe": 37.12797783933517,
-      "evEbitda": null,
-      "ps": 3.765790065183187
     }
   ],
   "analysis": {
-    "summary": "Volvo B handlas till 345,30 kr, vilket är nära den viktade konsensusvärderingen på 340,50 kr (-1,4 % mot kursen). Bilden är dock splittrad mellan fundamentalmodellerna (DCF, P/E och P/B) som indikerar en övervärdering kring 20–25 % och relativvärderingen samt Graham-formeln som tyder på en uppsida. En omvänd DCF visar att marknaden prisar in en snittillväxt i vinst per aktie på 8,2 % per år under tio år, vilket är högre än modellernas antagande om 3,6 %.",
+    "summary": "Volvo B handlas till 345,30 kr, vilket är något över den viktade konsensusvärderingen på 328,35 kr (-4,9 %). Bolaget visar god lönsamhet med en avkastning på eget kapital (ROE) på 20,4 % och en nettomarginal på 10,6 %. Den omvända DCF-analysen indikerar dock att marknaden just nu prisar in en årlig vinsttillväxt på 8,2 % under de kommande tio åren, vilket är avsevärt högre än de 3,1 % som används i grundmodellerna.",
     "strengths": [
       "Hög lönsamhet med en avkastning på eget kapital (ROE) på 20,4 % och en nettomarginal på 10,6 %.",
-      "Relativvärderingen mot fyra jämförelsebolag ger ett motiverat värde på 427,94 kr, vilket innebär en uppsida på 23,9 %.",
-      "Graham-formeln indikerar ett referensvärde på 528,42 kr (+53,0 % mot dagens aktiekurs)."
+      "Relativvärderingen mot tre jämförelsebolag (median-P/E 21,7x) indikerar en uppsida på 20,5 % till 416,00 kr.",
+      "Graham-formeln ger ett referensvärde på 447,01 kr (+29,5 %), vilket signalerar historisk styrka utifrån vinst och tillväxt."
     ],
     "risks": [
-      "DCF-modellen baserad på vinst visar ett motiverat värde på 259,35 kr (-24,9 % mot kursen).",
-      "Marknadens inprisade vinsttillväxt på 8,2 % per år kräver mer än dubbelt så hög tillväxt som modellernas antagna snitt på 3,6 %.",
-      "Ett relativt högt beta på 1,15 innebär en högre känslighet för övergripande marknadsrörelser."
+      "Kalkylmodellerna DCF och P/E visar på en övervärdering på mellan -24,8 % och -27,5 % baserat på ett avkastningskrav på 9,6 %.",
+      "Dagens aktiekurs kräver en vinsttillväxt på 8,2 % per år i tio år, jämfört med historisk intäktstillväxt på 5,3 % som avtar mot 2,0 %.",
+      "Ett beta på 1,15 innebär att aktien har en högre svängning och marknadsrisk än genomsnittet."
     ],
     "valuationComments": [
-      "De fundamentala modellerna DCF (259,35 kr), P/E (277,06 kr) och P/B (267,35 kr) ligger alla samlade under dagens kurs och visar en nedsida på mellan 19,8 % och 24,9 %.",
-      "Relativvärderingen skiljer sig från de fundamentala modellerna och värderar aktien till 427,94 kr, vilket förklaras av att sektorns median-P/E ligger på högre 22,3x jämfört med det motiverade P/E-talet på 14,4x.",
-      "Den sammantagna viktade konsensusen hamnar på 340,50 kr, vilket tyder på att aktien är rimligt värderad utifrån den valda modellmixen."
+      "De fundamentala och kassaflödesbaserade modellerna (DCF, P/E och P/B) är samstämmiga och indikerar ett motiverat värde i intervallet 250,28 kr till 259,72 kr.",
+      "Relativvärderingen skiljer sig markant från de fundamentala modellerna genom att peka på 416,00 kr, vilket förklaras av att sektorns jämförelsebolag värderas till höga P/E-multiplar (median 21,7x).",
+      "Spannet i modellerna är brett (250,28 kr till 416,00 kr), där det viktade snittet hamnar nära dagens kurs med en mindre övervärdering på 4,9 %."
     ],
-    "conclusion": "Analysen av Volvo B visar en balanserat värderad aktie nära konsensus om 340,50 kr. Medan bolagets starka kapitalavkastning ger stöd åt relativ- och Graham-värderingar, kräver dagens aktiekurs en högre historisk och framtida tillväxt än vad de klassiska kassaflödes- och substansmodellerna räknar med."
+    "conclusion": "Analysen visar ett balanserat läge där Volvo B värderas nära sitt viktade konsensusvärde på 328,35 kr. Bolagets starka kapitalavkastning ställs mot kalkylmodeller som visar lägre värden än dagens kurs. Aktiens vidare utveckling beror i hög grad på om bolaget kan nå den tillväxt på 8,2 % per år som marknaden för närvarande prisar in."
   }
 }
