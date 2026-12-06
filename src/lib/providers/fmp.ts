@@ -22,6 +22,10 @@ export async function fmpGet<T>(path: string, params: Record<string, string> = {
   url.searchParams.set("apikey", apiKey());
 
   const res = await fetch(url, { cache: "no-store" });
+  if (res.status === 429) {
+    // The daily request quota is used up; Avanza can still serve the company.
+    throw new NotInFreePlanError("Financial Modeling Prep har nått sin dagsgräns för i dag.");
+  }
   if (res.status === 402) {
     // The free plan only covers a subset of symbols.
     throw new NotInFreePlanError(`${params.symbol ?? "Datan"} ingår inte i Financial Modeling Prep:s gratisnivå.`);

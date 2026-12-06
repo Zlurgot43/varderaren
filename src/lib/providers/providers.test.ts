@@ -130,6 +130,13 @@ describe("Financial Modeling Prep", () => {
     await expect(fetchFmpData("CAT")).rejects.toBeInstanceOf(NotInFreePlanError);
   });
 
+  it("hands over to another source when the daily quota is used up", async () => {
+    stubFetch([["/stable/", "Limit Reach. Please upgrade your plan or visit our documentation", 429]]);
+    await expect(fetchFmpData("AAPL")).rejects.toThrow(
+      new NotInFreePlanError("Financial Modeling Prep har nått sin dagsgräns för i dag."),
+    );
+  });
+
   it("refuses to value an ADR whose statements are in another currency than its price", async () => {
     const income = fixture("fmp-aapl-income-statement").map((year: object) => ({ ...year, reportedCurrency: "JPY" }));
     stubFetch(apple({ "income-statement": income }));
