@@ -36,10 +36,18 @@ const PEER_GEMINI_SCHEMA: GeminiSchema = {
 
 const SYSTEM_INSTRUCTION = `You are an equity research analyst selecting peers for a relative valuation.
 Pick ${PEER_COUNT} publicly traded companies with the closest business model and industry, most comparable first;
-size matters less. Only use companies whose primary listing is on NYSE, Nasdaq (US) or Nasdaq Stockholm. Never pick
-ADRs or other secondary listings of foreign companies: their financial statements are in another currency than the
-share price. For a Swedish company, prefer peers listed on Nasdaq Stockholm. Never include the target company itself.
-Write each rationale in Swedish.`;
+size matters less. Judge the business model from the description when one is given, since sector labels can be
+coarse. Only use companies whose primary listing is on NYSE, Nasdaq (US) or Nasdaq Stockholm. Never pick ADRs or
+other secondary listings of foreign companies: their financial statements are in another currency than the share
+price. For a Swedish company, prefer peers listed on Nasdaq Stockholm when their business model is as close. Never
+include the target company itself. Write each rationale in Swedish.`;
+
+/** Enough to say what the company does; some descriptions run to several paragraphs. */
+const DESCRIPTION_CHARS = 600;
+
+function brief(text: string): string {
+  return text.length > DESCRIPTION_CHARS ? `${text.slice(0, DESCRIPTION_CHARS).trimEnd()}…` : text;
+}
 
 /** Asks the model for comparable companies; their market data is fetched separately (providers/peers.ts). */
 export async function identifyPeers(data: FinancialData): Promise<PeerCompany[]> {
@@ -57,9 +65,12 @@ export async function identifyPeers(data: FinancialData): Promise<PeerCompany[]>
           `Target company: ${data.companyName}${data.ticker ? ` (${data.ticker})` : ""}`,
           `Sector: ${data.sector ?? "unknown"}`,
           `Industry: ${data.industry ?? "unknown"}`,
+          data.description ? `Business description: ${brief(data.description)}` : null,
           `Market capitalization: ${marketCap}`,
           `Listed in: ${data.hasMarketPrice ? (data.market === "SE" ? "Sweden (Nasdaq Stockholm)" : "USA") : "unlisted (valued from its annual reports)"}`,
-        ].join("\n"),
+        ]
+          .filter((line) => line != null)
+          .join("\n"),
       },
     ],
   });

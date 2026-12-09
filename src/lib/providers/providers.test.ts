@@ -61,6 +61,8 @@ describe("Avanza", () => {
     // Payout from the dividend yield: 345.30 × 2.46 % / 19.21
     expect(data.payoutRatio).toBeCloseTo((345.3 * 0.0246) / 19.21);
     expect(data.ebitdaTtm).toBeUndefined();
+    // The business description, for picking peers by what the company does.
+    expect(data.description).toBe(fixture("avanza-details-5269").company.description);
   });
 
   it("builds yearly history and revenue growth from the analysis tab", async () => {
@@ -117,6 +119,7 @@ describe("Financial Modeling Prep", () => {
     stubFetch(apple());
     const data = await fetchFmpData("aapl");
     expect(data).toMatchObject({ ticker: "AAPL", currency: "USD", market: "US", price: 345.87, epsTtm: 8.98 });
+    expect(data.description).toMatch(/^Apple Inc\. is a global technology corporation/);
     expect(data.sharesOutstanding).toBeCloseTo(5_026_252_014_000 / 345.87);
     expect(data.history?.map((year) => year.fiscalYear)).toEqual(["2022", "2023", "2024", "2025", "2026"]);
     // Estimate to estimate, for the first two fiscal years after the latest report (FY2027 → FY2028).

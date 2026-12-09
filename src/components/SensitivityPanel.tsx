@@ -71,6 +71,8 @@ export default function SensitivityPanel({
   onChange: (growthDeltaPp: number, discountDeltaPp: number) => void;
 }) {
   const adjusted = growthDeltaPp !== 0 || discountDeltaPp !== 0;
+  // A value at net asset value doesn't depend on earnings growth, so that slider would do nothing.
+  const atNetAssetValue = base.profile.id === "netAssetValue";
 
   return (
     <Card className="p-5">
@@ -93,17 +95,19 @@ export default function SensitivityPanel({
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Slider
-          id="growth-delta"
-          label="Vinsttillväxt år 1"
-          value={growthDeltaPp}
-          min={-10}
-          max={10}
-          step={0.5}
-          base={pct(base.epsGrowth?.rate)}
-          current={pct(current.epsGrowth?.rate)}
-          onChange={(value) => onChange(value, discountDeltaPp)}
-        />
+        {!atNetAssetValue && (
+          <Slider
+            id="growth-delta"
+            label="Vinsttillväxt år 1"
+            value={growthDeltaPp}
+            min={-10}
+            max={10}
+            step={0.5}
+            base={pct(base.epsGrowth?.rate)}
+            current={pct(current.epsGrowth?.rate)}
+            onChange={(value) => onChange(value, discountDeltaPp)}
+          />
+        )}
         <Slider
           id="discount-delta"
           label="Avkastningskrav på eget kapital"
@@ -118,11 +122,15 @@ export default function SensitivityPanel({
       </div>
 
       <p className="mt-4 border-t pt-3 text-xs leading-relaxed text-faint">
-        Tillväxtreglaget flyttar alla modellers tillväxt lika mycket; avkastningskravet flyttar både avkastningskravet
-        och WACC. Basantaganden: riskfri ränta {pct(assumptions.riskFreeRate, 2)} ({assumptions.riskFreeSource}),
+        {atNetAssetValue
+          ? "Tillgångarna förväntas avkasta basscenariots avkastningskrav, så ett högre krav ger en rabatt mot substansvärdet och ett lägre en premie."
+          : "Tillväxtreglaget flyttar alla modellers tillväxt lika mycket; avkastningskravet flyttar både avkastningskravet och WACC."}{" "}
+        Basantaganden: riskfri ränta {pct(assumptions.riskFreeRate, 2)} ({assumptions.riskFreeSource}),
         riskpremie {pct(assumptions.equityRiskPremium)} ({assumptions.equityRiskPremiumSource}), beta{" "}
-        {data.beta != null ? formatNumber(data.beta, 2) : "1,00 (saknas, marknadssnitt)"}, evig tillväxt{" "}
-        {pct(assumptions.terminalGrowth)}. AI-analysen nedan beskriver alltid basscenariot.
+        {data.beta != null
+          ? `${formatNumber(base.capital.beta, 2)} (rapporterat ${formatNumber(data.beta, 2)}, justerat mot 1 enligt Blume)`
+          : "1,00 (saknas, marknadssnitt)"}
+        , evig tillväxt {pct(assumptions.terminalGrowth)}. AI-analysen nedan beskriver alltid basscenariot.
       </p>
     </Card>
   );

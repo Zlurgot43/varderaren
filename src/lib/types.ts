@@ -24,6 +24,8 @@ export interface FinancialData {
   currency: string;
   sector?: string;
   industry?: string;
+  /** The data source's own description of the business; sector labels alone can be coarse. */
+  description?: string;
 
   /** 0 when there is no market price, i.e. a company valued from uploaded reports. */
   price: number;
@@ -134,8 +136,10 @@ export interface ConsensusResult {
 /**
  * Which set of weights applies. Banks and insurers ("bank") and property and
  * investment companies ("netAssetValue") are valued mainly on book value.
+ * Investment companies that run businesses of their own
+ * ("holdingWithOperations") are valued on earnings like other companies.
  */
-export type SectorProfileId = "general" | "technology" | "bank" | "netAssetValue";
+export type SectorProfileId = "general" | "technology" | "bank" | "netAssetValue" | "holdingWithOperations";
 
 /** The reverse DCF, translated into what the share price assumes about earnings. */
 export interface MarketExpectation {
@@ -157,6 +161,8 @@ export interface GrowthEstimate {
 }
 
 export interface CostOfCapital {
+  /** The beta behind the cost of equity: the reported one adjusted toward 1, or 1 when none is reported. */
+  beta: number;
   costOfEquity: number;
   wacc: number;
   /** True when debt or market value is unknown and the WACC falls back to the cost of equity. */

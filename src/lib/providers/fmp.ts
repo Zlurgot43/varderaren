@@ -52,6 +52,7 @@ interface FmpProfile {
   currency: string;
   industry: string;
   sector: string;
+  description?: string;
   isEtf?: boolean;
   isFund?: boolean;
 }
@@ -259,6 +260,7 @@ export async function fetchFmpData(ticker: string): Promise<FinancialData> {
     currency,
     sector: profile.sector,
     industry: profile.industry,
+    description: profile.description || undefined,
 
     price,
     hasMarketPrice: true,

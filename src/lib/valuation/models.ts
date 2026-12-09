@@ -18,6 +18,11 @@ export interface ModelContext {
   capital: CostOfCapital;
   /** Sensitivity slider, in percentage points. */
   growthDeltaPp: number;
+  /**
+   * Set when the assets are carried at fair value: the return they are
+   * expected to earn, which is the base-case cost of equity.
+   */
+  fairValueReturn?: number;
 }
 
 export type ModelOutcome =
@@ -303,6 +308,33 @@ const relative: ValuationModel = {
 
 const PB_BOUNDS = [0.5, 15] as const;
 
+/**
+ * P/B when the assets are carried at fair value. They are then expected to
+ * earn what the market requires of them, so there is no residual income to
+ * capitalize, and book value is the value: P/B is 1 in the base case and
+ * moves only when the required return does. Growth is the terminal rate,
+ * as the reported profit is mostly value changes.
+ */
+function pbAtFairValue(ctx: ModelContext, expectedReturn: number): ModelOutcome {
+  const { data, assumptions, capital } = ctx;
+  if (!isPositive(data.bookValuePerShare)) return { excluded: "Eget kapital per aktie saknas." };
+  const r = capital.costOfEquity;
+  const g = assumptions.terminalGrowth;
+  if (r - g < MIN_SPREAD) return { excluded: "Avkastningskravet ligger för nära den eviga tillväxttakten." };
+  const raw = (expectedReturn - g) / (r - g);
+  const { multiple, note } = boundedMultiple(raw, PB_BOUNDS);
+  const value = data.bookValuePerShare * multiple;
+  return {
+    value,
+    inputs: `Motiverat P/B ${formatMultiple(multiple, 2)}${note}: tillgångarna redovisas till verkligt värde och förväntas avkasta basscenariots avkastningskrav ${pct(expectedReturn)}. Avkastningskrav ${pct(r)}, evig tillväxt ${pct(g)}.`,
+    calculation: [
+      `Förväntad avkastning på eget kapital = basscenariots avkastningskrav ${pct(expectedReturn)}, eftersom tillgångarna redovisas till verkligt värde`,
+      `P/B = (${pct(expectedReturn)} − ${pct(g)}) / (${pct(r)} − ${pct(g)}) = ${formatMultiple(raw, 2)}${note}`,
+      `Värde = eget kapital per aktie ${num(data.bookValuePerShare)} × ${formatMultiple(multiple, 2)} = ${num(value)}`,
+    ],
+  };
+}
+
 /** Justified P/B: (ROE − g) / (r − g). Book value compounds through retained earnings, so g follows earnings growth. */
 const pb: ValuationModel = {
   id: "pb",
@@ -310,6 +342,7 @@ const pb: ValuationModel = {
   methodology: "Motiverat P/B-tal: (ROE − g) / (avkastningskrav − g), applicerat på eget kapital per aktie.",
   evaluate(ctx) {
     const { data, assumptions, capital } = ctx;
+    if (ctx.fairValueReturn != null) return pbAtFairValue(ctx, ctx.fairValueReturn);
     if (!isPositive(data.bookValuePerShare) || data.roe == null) {
       return { excluded: "Eget kapital per aktie eller ROE saknas." };
     }

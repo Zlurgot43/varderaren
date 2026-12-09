@@ -72,7 +72,7 @@ export const StockAnalysisSchema = z.object({
 
 export const StockDetailsSchema = z.object({
   stock: z.object({ numberOfShares: z.number().optional() }).optional(),
-  company: z.object({ totalNumberOfShares: z.number().optional() }).optional(),
+  company: z.object({ totalNumberOfShares: z.number().optional(), description: z.string().optional() }).optional(),
 });
 
 export interface StockMatch {
@@ -174,6 +174,7 @@ export async function fetchAvanzaData(ticker: string, market: Market = "SE"): Pr
     currency: guide.listing.currency || (market === "SE" ? "SEK" : "USD"),
     sector: sectors.at(-1),
     industry: sectors.length > 1 ? sectors[0] : undefined,
+    description: details?.company?.description || undefined,
 
     price,
     hasMarketPrice: true,

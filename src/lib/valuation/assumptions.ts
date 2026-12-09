@@ -41,10 +41,22 @@ export function isPositive(value: number | null | undefined): value is number {
   return value != null && Number.isFinite(value) && value > 0;
 }
 
-/** CAPM: risk-free rate + beta × equity risk premium. A missing beta counts as the market average (1.0). */
-export function costOfEquity(assumptions: ValuationAssumptions, beta: number | undefined): number {
-  const b = beta != null && Number.isFinite(beta) ? beta : 1;
-  return assumptions.riskFreeRate + b * assumptions.equityRiskPremium;
+/** Weight on the reported beta; the rest goes to the market average of 1. */
+const BETA_WEIGHT = 0.67;
+
+/**
+ * A reported beta is one regression's noisy estimate, and extreme betas
+ * drift toward the market average of 1 over time (Blume 1975). Shrinking it
+ * toward 1 the way Bloomberg's adjusted beta does, 0.67 × beta + 0.33, cuts
+ * the estimation error. A missing beta counts as the market average.
+ */
+export function adjustedBeta(reported: number | undefined): number {
+  return reported != null && Number.isFinite(reported) ? BETA_WEIGHT * reported + (1 - BETA_WEIGHT) : 1;
+}
+
+/** CAPM: risk-free rate + beta × equity risk premium. */
+export function costOfEquity(assumptions: ValuationAssumptions, beta: number): number {
+  return assumptions.riskFreeRate + beta * assumptions.equityRiskPremium;
 }
 
 /** The company's own effective tax rate where reported (bounded to 0–50 %), otherwise the statutory rate. */
@@ -56,14 +68,16 @@ export function taxRate(data: FinancialData, assumptions: ValuationAssumptions):
 const MIN_RATE = 0.001;
 
 /**
- * Cost of equity and WACC. Debt is weighted at book value against market
- * capitalization; without both, the WACC falls back to the cost of equity
- * (flagged by `equityOnly`). `discountDeltaPp` is the sensitivity slider and
- * shifts both rates by the same number of percentage points.
+ * Cost of equity, on the adjusted beta, and WACC. Debt is weighted at book
+ * value against market capitalization; without both, the WACC falls back to
+ * the cost of equity (flagged by `equityOnly`). `discountDeltaPp` is the
+ * sensitivity slider and shifts both rates by the same number of percentage
+ * points.
  */
 export function costOfCapital(data: FinancialData, assumptions: ValuationAssumptions, discountDeltaPp = 0): CostOfCapital {
   const shift = discountDeltaPp / 100;
-  const ke = costOfEquity(assumptions, data.beta);
+  const beta = adjustedBeta(data.beta);
+  const ke = costOfEquity(assumptions, beta);
   const { totalDebt, marketCap } = data;
 
   let wacc = ke;
@@ -76,6 +90,7 @@ export function costOfCapital(data: FinancialData, assumptions: ValuationAssumpt
   }
 
   return {
+    beta,
     costOfEquity: Math.max(MIN_RATE, ke + shift),
     wacc: Math.max(MIN_RATE, wacc + shift),
     equityOnly,

@@ -79,12 +79,21 @@ The decisions behind it:
   growth rather than its past EPS growth.
 - **Each model uses its own driver**: EPS growth for the EPS models, EBITDA growth for EV/EBITDA. Buybacks make EPS
   outgrow revenue, so one shared growth rate would bias the models built on the others.
-- **Sector profiles.** Banks and insurers, and property and investment companies, are valued mainly on book value
-  against ROE, since free cash flow and EV/EBITDA say little when debt is part of the business; the app says so. For
-  technology companies P/B becomes a reference, as buybacks and unbooked intangibles distort book value.
+- **Sector profiles.** Banks and insurers are valued mainly on book value against ROE, since free cash flow and
+  EV/EBITDA say little when debt is part of the business. For technology companies P/B becomes a reference, as
+  buybacks and unbooked intangibles distort book value. The app says which profile applies and why.
+- **Net asset value where the books are at fair value.** Property companies and investment companies that only hold
+  stakes carry their assets at fair value, so their profit is mostly unrealized value changes and the earnings models
+  would mistake a good year on the market for earnings power. Assets at fair value are expected to earn what the
+  market requires of them, which leaves no residual income: they are valued at book value, P/B 1, and a stricter
+  required return turns that into a discount. An investment company that reports revenue of its own (Avanza files
+  EQT, a private equity manager, and industrial groups such as Latour under the same label) carries its businesses
+  at cost instead, so it is valued on earnings like any other company.
 - **Sourced cost of capital.** CAPM with a live risk-free rate: the 20-year US Treasury (floored at 3.5 %) paired with
   Kroll's recommended 5.0 % equity risk premium, and Riksbanken's 10-year government bond yield paired with the 5.7 %
-  Swedish market risk premium from PwC's Riskpremiestudien 2026. Every assumption and its source is shown in the app.
+  Swedish market risk premium from PwC's Riskpremiestudien 2026. A reported beta is one regression's noisy estimate
+  (EQT's ranges from 0.4 to 1.7 depending on the period measured), so it is shrunk toward 1 the way Bloomberg's
+  adjusted beta is, 0.67 × beta + 0.33 (Blume, 1975). Every assumption and its source is shown in the app.
 - **Bounded where formulas explode.** Justified multiples and yearly payouts are bounded to plausible ranges, and the
   app says when a bound applies.
 - **Honest output.** The consensus shows the range between the weighted models, values are rounded to the precision a

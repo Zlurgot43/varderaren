@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-06",
+  "recordedAt": "2026-12-09",
   "data": {
     "ticker": "VOLV-B.ST",
     "companyName": "Volvo B",
@@ -7,18 +7,19 @@
     "currency": "SEK",
     "sector": "Industri",
     "industry": "Lastbilar & Tunga Fordon",
-    "price": 345.3,
+    "description": "Volvo är verksamt inom fordonsindustrin och fokuserar på utveckling, tillverkning och distribution av lastbilar, bussar, anläggningsmaskiner och marina motorer. Bolagets produkter riktar sig till kommersiella och industriella kunder. Verksamheten är global med störst närvaro i Europa, Nordamerika och Asien. Volvo grundades år 1927 och har sitt huvudkontor i Göteborg.",
+    "price": 348.7,
     "hasMarketPrice": true,
-    "priceChangePct": 0.52,
-    "marketCap": 702371023270,
+    "priceChangePct": 1.6,
+    "marketCap": 709284760356,
     "sharesOutstanding": 2033452084,
-    "beta": 1.15,
+    "beta": 1.16,
     "epsTtm": 19.21,
     "revenuePerShare": 236.23,
     "bookValuePerShare": 94.14,
     "roe": 0.2041,
     "netMargin": 0.1062,
-    "payoutRatio": 0.4421853201457574,
+    "payoutRatio": 0.44290890161374286,
     "revenueGrowth": 0.05266675056211234,
     "growthBasis": {
       "revenueGrowth": "historisk CAGR (10 år)"
@@ -96,8 +97,8 @@
   },
   "assumptions": {
     "market": "SE",
-    "riskFreeRate": 0.029990000000000003,
-    "riskFreeSource": "10-årig svensk statsobligation, 2026-12-04 (Riksbanken)",
+    "riskFreeRate": 0.0294,
+    "riskFreeSource": "10-årig svensk statsobligation, 2026-12-08 (Riksbanken)",
     "equityRiskPremium": 0.057,
     "equityRiskPremiumSource": "PwC Riskpremiestudien 2026",
     "terminalGrowth": 0.02,
@@ -108,8 +109,8 @@
   "peers": [
     {
       "ticker": "SCV-B.ST",
-      "name": "Scania AB",
-      "rationale": "Svensk tillverkare av tunga lastbilar och bussar med mycket liknande affärsmodell som Volvo.",
+      "name": "Scania",
+      "rationale": "Svensk tillverkare av tung lastbil och buss med mycket liknande affärsmodell och marknadsposition.",
       "resolved": false,
       "unresolvedReason": "Hittade ingen aktie med tickern SCV-B.ST hos Avanza."
     },
@@ -118,60 +119,55 @@
       "name": "PACCAR Inc",
       "rationale": "Global tillverkare av tunga lastbilar under varumärken som Kenworth, Peterbilt och DAF.",
       "resolved": true,
-      "pe": 21.655238095238094,
+      "pe": 21.121904761904762,
       "evEbitda": null,
-      "ps": 2.0581100651701663
-    },
-    {
-      "ticker": "DTG.DE",
-      "name": "Daimler Truck Holding AG",
-      "rationale": "En av världens största tillverkare av tunga lastbilar och kommersiella fordon.",
-      "resolved": false,
-      "unresolvedReason": "DTG.DE är noterad på en börs som inte stöds. Sök på amerikanska tickers (t.ex. AAPL) eller Stockholmsbörsen (t.ex. VOLV-B.ST)."
-    },
-    {
-      "ticker": "CMI",
-      "name": "Cummins Inc.",
-      "rationale": "Ledande global tillverkare av diesel- och alternativbränslemotorer för tunga fordon.",
-      "resolved": true,
-      "pe": 18.448275862068964,
-      "evEbitda": null,
-      "ps": 1.6988675491621394
-    },
-    {
-      "ticker": "NAV",
-      "name": "Navistar International Corporation",
-      "rationale": "Amerikansk tillverkare av tunga och medeltunga lastbilar samt bussar.",
-      "resolved": false,
-      "unresolvedReason": "NAV ingår inte i Financial Modeling Prep:s gratisnivå."
+      "ps": 2.0074221578566256
     },
     {
       "ticker": "CAT",
       "name": "Caterpillar Inc.",
-      "rationale": "Global tillverkare av tunga anläggningsmaskiner och motorer, jämförbar med Volvos anläggningssegment.",
+      "rationale": "Världsledande inom anläggningsmaskiner och tunga fordon, direkt konkurrent till Volvos anläggningssegment.",
       "resolved": true,
-      "pe": 22.8988676298321,
+      "pe": 22.205778992581024,
       "evEbitda": null,
-      "ps": 3.4504589315132974
+      "ps": 3.346022593551424
+    },
+    {
+      "ticker": "CMI",
+      "name": "Cummins Inc.",
+      "rationale": "Tillverkar tunga motorer och drivlinor för lastbilar, bussar och anläggningsmaskiner.",
+      "resolved": true,
+      "pe": 18.356875778977983,
+      "evEbitda": null,
+      "ps": 1.6904506848266891
+    },
+    {
+      "ticker": "DE",
+      "name": "Deere & Company",
+      "rationale": "Global producent av tunga maskiner och utrustning för anläggning och jordbruk.",
+      "resolved": true,
+      "pe": 36.50969529085872,
+      "evEbitda": null,
+      "ps": 3.7030793436727354
     }
   ],
   "analysis": {
-    "summary": "Volvo B handlas till 345,30 kr, vilket är något över den viktade konsensusvärderingen på 328,35 kr (-4,9 %). Bolaget visar god lönsamhet med en avkastning på eget kapital (ROE) på 20,4 % och en nettomarginal på 10,6 %. Den omvända DCF-analysen indikerar dock att marknaden just nu prisar in en årlig vinsttillväxt på 8,2 % under de kommande tio åren, vilket är avsevärt högre än de 3,1 % som används i grundmodellerna.",
+    "summary": "Volvo B handlas till 348,70 kr, medan det viktade konsensusvärdet från de fyra beräknade modellerna uppgår till 334,66 kr (−4,0 % mot kursen). Bilden är splittrad där fundamentala avkastningsmodeller indikerar en lägre värdering, medan jämförelse med sektorn och Graham-formeln pekar på högre nivåer. Dagens aktiekurs kräver enligt en omvänd DCF en genomsnittlig vinsttillväxt på 7,6 % per år i tio år, vilket kan jämföras med modellernas antagande om i snitt 3,1 %.",
     "strengths": [
       "Hög lönsamhet med en avkastning på eget kapital (ROE) på 20,4 % och en nettomarginal på 10,6 %.",
-      "Relativvärderingen mot tre jämförelsebolag (median-P/E 21,7x) indikerar en uppsida på 20,5 % till 416,00 kr.",
-      "Graham-formeln ger ett referensvärde på 447,01 kr (+29,5 %), vilket signalerar historisk styrka utifrån vinst och tillväxt."
+      "Stark relativ värdering jämfört med sektorn, där jämförelsebolagens median-P/E på 21,7x ger ett värde på 416,16 kr (+19,3 % mot kursen).",
+      "Positivt utslag i Graham-formeln som ger ett referensvärde på 454,46 kr (+30,3 % mot kursen)."
     ],
     "risks": [
-      "Kalkylmodellerna DCF och P/E visar på en övervärdering på mellan -24,8 % och -27,5 % baserat på ett avkastningskrav på 9,6 %.",
-      "Dagens aktiekurs kräver en vinsttillväxt på 8,2 % per år i tio år, jämfört med historisk intäktstillväxt på 5,3 % som avtar mot 2,0 %.",
-      "Ett beta på 1,15 innebär att aktien har en högre svängning och marknadsrisk än genomsnittet."
+      "Stora skillnader mot DCF-modellen (vinst per aktie) som ger ett värde på 261,07 kr (−25,1 % mot kursen).",
+      "Marknadens implicit förväntade vinsttillväxt på 7,6 % per år är avsevärt högre än modellernas antagna snitt på 3,1 %.",
+      "Fundamentala modeller såsom P/E- och P/B-värderingen visar värden betydligt under dagens kurs (−21,9 % respektive −24,2 %)."
     ],
     "valuationComments": [
-      "De fundamentala och kassaflödesbaserade modellerna (DCF, P/E och P/B) är samstämmiga och indikerar ett motiverat värde i intervallet 250,28 kr till 259,72 kr.",
-      "Relativvärderingen skiljer sig markant från de fundamentala modellerna genom att peka på 416,00 kr, vilket förklaras av att sektorns jämförelsebolag värderas till höga P/E-multiplar (median 21,7x).",
-      "Spannet i modellerna är brett (250,28 kr till 416,00 kr), där det viktade snittet hamnar nära dagens kurs med en mindre övervärdering på 4,9 %."
+      "De kassaflödes- och avkastningsbaserade modellerna (DCF, P/E och P/B) visar en samstämmig bild där värdena ligger mellan 261,07 kr och 272,47 kr, det vill säga 21,9 % till 25,1 % under aktiekursen.",
+      "Relativvärderingen skiljer ut sig åt det högre hållet med 416,16 kr (+19,3 % mot kursen), vilket förklaras av att sektorns median-P/E på 21,7x är väsentligt högre än Volvos egna motiverade P/E på 14,2x.",
+      "Spannet mellan lägsta och högsta modellvärde är brett (261,07 kr till 416,16 kr), men den sammantagna viktningen leder till en konsensus nära dagens marknadskurs."
     ],
-    "conclusion": "Analysen visar ett balanserat läge där Volvo B värderas nära sitt viktade konsensusvärde på 328,35 kr. Bolagets starka kapitalavkastning ställs mot kalkylmodeller som visar lägre värden än dagens kurs. Aktiens vidare utveckling beror i hög grad på om bolaget kan nå den tillväxt på 8,2 % per år som marknaden för närvarande prisar in."
+    "conclusion": "Värderingsanalysen av Volvo B visar att aktien är nära sin viktade konsensus (−4,0 % mot kursen), men vägarna dit skiljer sig åt. Investerare måste ställa de höga multiplarna hos jämförelsebolag mot de mer försiktiga antagandena i de fundamentala modellerna samt avgöra om bolaget kan nå den tillväxt på 7,6 % per år som marknaden för närvarande prisar in."
   }
 }

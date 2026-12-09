@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ModelId, ValuationResult } from "@/lib/types";
 import { assumptions, company, peer } from "@/test/fixtures";
-import { costOfCapital, costOfEquity } from "@/lib/valuation/assumptions";
+import { adjustedBeta, costOfCapital, costOfEquity } from "@/lib/valuation/assumptions";
 import { runValuation, sectorProfile, signalFor } from "@/lib/valuation/consensus";
 import { averageGrowth, compoundGrowth, presentValue } from "@/lib/valuation/dcf";
 
@@ -19,6 +19,15 @@ describe("cost of capital", () => {
     expect(capital.costOfEquity).toBeCloseTo(0.1);
     expect(capital.wacc).toBeCloseTo(WACC);
     expect(capital.equityOnly).toBe(false);
+  });
+
+  it("shrinks the reported beta toward 1 before pricing equity", () => {
+    expect(adjustedBeta(1.6)).toBeCloseTo(1.402);
+    expect(adjustedBeta(0.4)).toBeCloseTo(0.598);
+    expect(adjustedBeta(undefined)).toBe(1);
+    const capital = costOfCapital(company({ beta: 1.6 }), assumptions);
+    expect(capital.beta).toBeCloseTo(1.402);
+    expect(capital.costOfEquity).toBeCloseTo(0.05 + 1.402 * 0.05);
   });
 
   it("falls back to the cost of equity without debt data", () => {
@@ -161,6 +170,33 @@ describe("consensus", () => {
     expect(model(result, "pb").normalizedWeight).toBeCloseTo(0.3 / 0.7);
   });
 
+  it("values property companies at book value, their net asset value, and nothing else", () => {
+    const property = company({ sector: "Fastigheter", industry: "Kommersiella Fastigheter" });
+    const result = runValuation(property, [peer(), peer(), peer()], assumptions);
+    expect(result.profile.id).toBe("netAssetValue");
+    expect(result.consensus.includedModels).toEqual(["pb"]);
+    expect(result.consensus.fairValue).toBeCloseTo(30);
+    // Their profit is mostly value changes, so the earnings models and the reverse DCF stay out.
+    for (const id of ["dcf_eps", "pe", "relative", "graham"] as const) expect(model(result, id).excluded).toBe(true);
+    expect(result.expectation).toBeNull();
+  });
+
+  it("discounts a holding company's net asset value when investors demand more than the holdings earn", () => {
+    const holding = company({ sector: "Finans", industry: "Investmentbolag", revenuePerShare: 0 });
+    const result = runValuation(holding, [], assumptions, { discountDeltaPp: 1 });
+    // Holdings expected to earn the base 10 %, investors demand 11 %: P/B = (10 % − 2 %) / (11 % − 2 %).
+    expect(result.consensus.fairValue).toBeCloseTo((30 * 0.08) / 0.09);
+  });
+
+  it("values an investment company with its own operations on earnings, not book value", () => {
+    const result = runValuation(company({ sector: "Finans", industry: "Investmentbolag" }), [], assumptions);
+    expect(result.profile.id).toBe("holdingWithOperations");
+    expect(result.profile.note).toBeTruthy();
+    expect(model(result, "dcf_fcf").excluded).toBe(false);
+    // The standard weights: P/B 5 of the 70 base points left without peers.
+    expect(model(result, "pb").normalizedWeight).toBeCloseTo(0.05 / 0.7);
+  });
+
   it("translates the reverse DCF into ten-year earnings growth", () => {
     const result = runValuation(company(), [], assumptions);
     const { impliedNearTerm, impliedCagr, impliedEps, eps } = result.expectation!;
@@ -219,5 +255,21 @@ describe("sectorProfile", () => {
     ["Industri", "Lastbilar & Tunga Fordon"],
   ])("treats %s / %s as a general company (no substring matches)", (sector, industry) => {
     expect(sectorProfile({ sector, industry })).toBe("general");
+  });
+
+  // Revenue and equity per share as Avanza reports them (December 2026).
+  it.each([
+    ["Investor", 0, 358.83, "netAssetValue"],
+    ["Spiltan", 3.41, 274.78, "netAssetValue"],
+    ["Lundbergs", 114.58, 780.97, "holdingWithOperations"],
+    ["EQT", 27.39, 73.21, "holdingWithOperations"],
+    ["Latour", 44.64, 73.15, "holdingWithOperations"],
+  ] as const)("tells a pure holding company from one with operations: %s", (_, revenuePerShare, bookValuePerShare, profile) => {
+    expect(sectorProfile({ sector: "Finans", industry: "Investmentbolag", revenuePerShare, bookValuePerShare })).toBe(profile);
+  });
+
+  it("keeps property companies on net asset value although they have revenue", () => {
+    const castellum = { sector: "Fastigheter", industry: "Kommersiella Fastigheter", revenuePerShare: 21.8, bookValuePerShare: 172.93 };
+    expect(sectorProfile(castellum)).toBe("netAssetValue");
   });
 });

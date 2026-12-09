@@ -22,12 +22,13 @@ import ValuationSummary from "@/components/ValuationSummary";
  */
 export default function Results({ state, company }: { state: AnalysisState; company: CompanyAnalysis }) {
   const { data, assumptions } = company;
-  const peersPending = state.peers === null;
   const [growthDeltaPp, setGrowthDeltaPp] = useState(0);
   const [discountDeltaPp, setDiscountDeltaPp] = useState(0);
   const adjusted = growthDeltaPp !== 0 || discountDeltaPp !== 0;
 
   const base = useMemo(() => runValuation(data, state.peers ?? [], assumptions), [data, state.peers, assumptions]);
+  // The peers only change the valuation when this kind of company is valued against them.
+  const peersPending = state.peers === null && base.models.some((m) => m.id === "relative" && m.baseWeight > 0);
   const valuation = useMemo(
     () => (adjusted ? runValuation(data, state.peers ?? [], assumptions, { growthDeltaPp, discountDeltaPp }) : base),
     [adjusted, base, data, state.peers, assumptions, growthDeltaPp, discountDeltaPp],

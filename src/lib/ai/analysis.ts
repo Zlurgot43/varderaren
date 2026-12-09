@@ -34,7 +34,8 @@ const ANALYSIS_GEMINI_SCHEMA: GeminiSchema = {
 const SYSTEM_INSTRUCTION = `Du är aktieanalytiker och skriver korta, balanserade analyser på svenska för privatpersoner
 som lär sig aktievärdering. Skriv sakligt och utan överdrifter. Ge ingen köp- eller säljrekommendation; beskriv vad
 värderingen visar och vad som talar för och emot. Använd bara siffrorna du får och hitta inte på nya.
-Skriv siffror på svenskt vis (decimalkomma).`;
+Procentsatserna mot kursen anger modellvärdet jämfört med kursen (−20 % betyder att värdet ligger 20 % under kursen);
+återge dem så och räkna inte om dem till premier eller rabatter. Skriv siffror på svenskt vis (decimalkomma).`;
 
 /** The model only sees figures the engine has already calculated; it explains them, it doesn't produce them. */
 export async function generateAnalysis(
@@ -62,7 +63,11 @@ export async function generateAnalysis(
       ? `Aktiekurs: ${money(data.price)}`
       : "Ingen aktiekurs finns (värderat från uppladdade årsredovisningar). Jämför inte mot någon kurs.",
     listed && data.marketCap ? `Marknadsvärde: ${formatNumber(data.marketCap / 1e9)} miljarder ${data.currency}` : null,
-    `ROE: ${pct(data.roe)}. Nettomarginal: ${pct(data.netMargin)}. Beta: ${formatNumber(data.beta, 2)}.`,
+    `ROE: ${pct(data.roe)}. Nettomarginal: ${pct(data.netMargin)}. Beta: ${
+      data.beta != null
+        ? `${formatNumber(capital.beta, 2)} (rapporterat ${formatNumber(data.beta, 2)}, justerat mot 1 enligt Blume)`
+        : "saknas, marknadssnittet 1,00 används"
+    }.`,
     `Avkastningskrav på eget kapital: ${pct(capital.costOfEquity)}. WACC: ${pct(capital.wacc)}. Riskfri ränta: ${pct(assumptions.riskFreeRate)}.`,
     epsGrowth ? `Antagen vinsttillväxt år 1: ${pct(epsGrowth.rate)} (${epsGrowth.source}), avtar mot ${pct(assumptions.terminalGrowth)}.` : null,
     expectation
